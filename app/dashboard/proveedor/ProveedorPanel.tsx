@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 import ImportarStock from "./ImportarStock";
 import SeccionDevoluciones from "./SeccionDevoluciones";
+import { buscarCP } from "../../lib/codigosPostales";
+import { tieneFacturacionPropia } from "../../lib/direcciones";
 
 /* ═══════════════════════════════════════════
    PROVEEDOR DASHBOARD — Recambio Directo
@@ -79,7 +81,20 @@ export default function ProveedorDashboard() {
 
   // Cuenta
   const [editAlias, setEditAlias] = useState("");
-  const [editDireccion, setEditDireccion] = useState("");
+  // Dirección de recogida y entrega de material (columnas de siempre)
+  const [recDireccion, setRecDireccion] = useState("");
+  const [recCP, setRecCP] = useState("");
+  const [recCiudad, setRecCiudad] = useState("");
+  const [recProvincia, setRecProvincia] = useState("");
+  const [recCPError, setRecCPError] = useState("");
+  // Dirección de facturación (sale en los albaranes)
+  const [factIgual, setFactIgual] = useState(true);
+  const [factDireccion, setFactDireccion] = useState("");
+  const [factCP, setFactCP] = useState("");
+  const [factCiudad, setFactCiudad] = useState("");
+  const [factProvincia, setFactProvincia] = useState("");
+  const [factCPError, setFactCPError] = useState("");
+  const [guardandoDireccion, setGuardandoDireccion] = useState<"" | "recogida" | "facturacion">("");
   const [editIban, setEditIban] = useState("");
   const [editEmail, setEditEmail] = useState("");
   const [passActual, setPassActual] = useState("");
@@ -114,7 +129,16 @@ export default function ProveedorDashboard() {
     setIban(perfil.iban || "");
     setTelefono(perfil.telefono || "");
     setEditAlias(perfil.alias || "");
-    setEditDireccion(perfil.direccion || "");
+    setRecDireccion(perfil.direccion || "");
+    setRecCP(perfil.codigo_postal || "");
+    setRecCiudad(perfil.ciudad || "");
+    setRecProvincia(perfil.provincia || "");
+    const conFacturacion = tieneFacturacionPropia(perfil);
+    setFactIgual(!conFacturacion);
+    setFactDireccion(conFacturacion ? perfil.facturacion_direccion || "" : "");
+    setFactCP(conFacturacion ? perfil.facturacion_codigo_postal || "" : "");
+    setFactCiudad(conFacturacion ? perfil.facturacion_ciudad || "" : "");
+    setFactProvincia(conFacturacion ? perfil.facturacion_provincia || "" : "");
     setEditIban(perfil.iban || "");
     setEditEmail(user.email || "");
     setLogoUrl(perfil.logo_url || null);
@@ -242,6 +266,68 @@ export default function ProveedorDashboard() {
     setSubiendoLogo(false);
   }
 
+  // Al escribir el CP se rellenan población y provincia (misma tabla que el registro)
+  async function cambiarCP(valor: string, tipo: "recogida" | "facturacion") {
+    const cp = valor.replace(/\D/g, "").slice(0, 5);
+    const setCP = tipo === "recogida" ? setRecCP : setFactCP;
+    const setCiudad = tipo === "recogida" ? setRecCiudad : setFactCiudad;
+    const setProv = tipo === "recogida" ? setRecProvincia : setFactProvincia;
+    const setErr = tipo === "recogida" ? setRecCPError : setFactCPError;
+    setCP(cp);
+    setErr("");
+    if (cp.length < 5) { setProv(""); return; }
+    const datos = await buscarCP(cp);
+    if (datos) { setCiudad(datos.poblacion); setProv(datos.provincia); }
+    else { setProv(""); setErr("CP no encontrado — revisa el código postal"); }
+  }
+
+  async function guardarDireccion(tipo: "recogida" | "facturacion") {
+    if (!userId) return;
+    setMsgCuenta("");
+    const igual = tipo === "facturacion" && factIgual;
+    const datos = tipo === "recogida"
+      ? { direccion: recDireccion, codigo_postal: recCP, ciudad: recCiudad }
+      : { direccion: factDireccion, codigo_postal: factCP, ciudad: factCiudad };
+    if (!igual) {
+      if (datos.direccion.trim().length < 3) { setMsgCuenta("❌ Escribe la dirección (calle y número)"); return; }
+      if (!/^\d{5}$/.test(datos.codigo_postal)) { setMsgCuenta("❌ El código postal debe tener 5 cifras"); return; }
+    }
+    if (tipo === "recogida" && recProvincia && provincia && recProvincia.toUpperCase() !== provincia.toUpperCase()) {
+      const ok = window.confirm(`Vas a cambiar la provincia de recogida de ${provincia} a ${recProvincia}.\n\nLas agencias recogerán en la nueva dirección, los portes se calcularán desde ahí y tus piezas publicadas pasarán a mostrar ${recProvincia}.\n\n¿Continuar?`);
+      if (!ok) return;
+    }
+    setGuardandoDireccion(tipo);
+    try {
+      const res = await fetch("/api/proveedor/direcciones", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(igual ? { tipo, igualQueRecogida: true } : { tipo, ...datos }),
+      });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok || !r.ok) { setMsgCuenta("❌ " + (r.error || "No se pudo guardar la dirección")); return; }
+      if (tipo === "recogida") {
+        const d = r.recogida || {};
+        setRecDireccion(d.direccion || ""); setRecCP(d.codigo_postal || ""); setRecCiudad(d.ciudad || ""); setRecProvincia(d.provincia || "");
+        setDireccion(d.direccion || "");
+        setProvincia(d.provincia || "");
+        let msg = "✅ Dirección de recogida actualizada";
+        if (r.piezasActualizadas > 0) msg += ` · ${Number(r.piezasActualizadas).toLocaleString("es-ES")} piezas pasan a ${d.provincia}`;
+        if (r.avisoPiezas) msg = "❌ " + r.avisoPiezas;
+        setMsgCuenta(msg);
+      } else if (r.igualQueRecogida) {
+        setFactDireccion(""); setFactCP(""); setFactCiudad(""); setFactProvincia("");
+        setMsgCuenta("✅ Los albaranes usarán la dirección de recogida");
+      } else {
+        const d = r.facturacion || {};
+        setFactDireccion(d.direccion || ""); setFactCP(d.codigo_postal || ""); setFactCiudad(d.ciudad || ""); setFactProvincia(d.provincia || "");
+        setMsgCuenta("✅ Dirección de facturación actualizada");
+      }
+    } catch {
+      setMsgCuenta("❌ Error de conexión. Inténtalo de nuevo.");
+    } finally {
+      setGuardandoDireccion("");
+    }
+  }
+
   async function guardarCuenta(campo: string) {
     if (!userId) return;
     setMsgCuenta("");
@@ -249,10 +335,6 @@ export default function ProveedorDashboard() {
       await supabase.from("usuarios").update({ alias: editAlias.trim() }).eq("id", userId);
       setAlias(editAlias.trim());
       setMsgCuenta("✅ Alias actualizado");
-    } else if (campo === "direccion") {
-      await supabase.from("usuarios").update({ direccion: editDireccion.trim() }).eq("id", userId);
-      setDireccion(editDireccion.trim());
-      setMsgCuenta("✅ Dirección actualizada");
     } else if (campo === "iban") {
       await supabase.from("usuarios").update({ iban: editIban.trim() }).eq("id", userId);
       setIban(editIban.trim());
@@ -778,19 +860,55 @@ export default function ProveedorDashboard() {
                   </div>
                 </div>
               </div>
+              {/* Dirección de recogida y entrega de material */}
+              <div style={S.cuentaCard}>
+                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>📦 Dirección de recogida y entrega</div>
+                <p style={{ color: "#64748b", fontSize: 11, marginBottom: 8 }}>Donde las agencias recogen tus pedidos y entregan las devoluciones. Desde aquí se calculan los portes.</p>
+                <input style={S.formInput} value={recDireccion} onChange={e => setRecDireccion(e.target.value)} placeholder="Calle y número (ej: Avda. Libertad, 15)" />
+                <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 6, marginTop: 6 }}>
+                  <input style={{ ...S.formInput, borderColor: recCPError ? "rgba(239,68,68,0.5)" : recCP.length === 5 && recProvincia ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.1)" }} value={recCP} onChange={e => cambiarCP(e.target.value, "recogida")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
+                  <input style={S.formInput} value={recCiudad} onChange={e => setRecCiudad(e.target.value)} placeholder="Población (automática con el CP)" />
+                </div>
+                <input style={{ ...S.formInput, marginTop: 6, color: "#94a3b8" }} value={recProvincia} readOnly placeholder="Provincia (automática con el CP)" />
+                {recCPError && <p style={{ color: "#f87171", fontSize: 11, margin: "4px 0 0" }}>{recCPError}</p>}
+                <button style={{ ...S.addButton, marginTop: 6, width: "100%", opacity: guardandoDireccion === "recogida" ? 0.5 : 1 }} disabled={!!guardandoDireccion || !!recCPError} onClick={() => guardarDireccion("recogida")}>{guardandoDireccion === "recogida" ? "Guardando…" : "Guardar"}</button>
+              </div>
+              {/* Dirección de facturación */}
+              <div style={S.cuentaCard}>
+                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>🧾 Dirección de facturación</div>
+                <p style={{ color: "#64748b", fontSize: 11, marginBottom: 8 }}>Es la que aparece en los albaranes de tus pedidos.</p>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#cbd5e1", cursor: "pointer", marginBottom: 6 }}>
+                  <input type="checkbox" checked={factIgual} onChange={e => {
+                    const igual = e.target.checked;
+                    setFactIgual(igual); setFactCPError("");
+                    // Al desmarcar, se parte de la dirección de recogida para no escribir todo de cero
+                    if (!igual && !factDireccion && !factCP) { setFactDireccion(recDireccion); setFactCP(recCP); setFactCiudad(recCiudad); setFactProvincia(recProvincia); }
+                  }} />
+                  Igual que la dirección de recogida
+                </label>
+                {factIgual ? (
+                  <div style={{ background: "rgba(255,255,255,0.03)", border: "1px dashed rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 12, color: "#94a3b8" }}>
+                    {recDireccion ? <>{recDireccion}<br />{[recCP, recCiudad].filter(Boolean).join(" ")}{recProvincia ? ` (${recProvincia})` : ""}</> : "Completa primero la dirección de recogida"}
+                  </div>
+                ) : (
+                  <>
+                    <input style={S.formInput} value={factDireccion} onChange={e => setFactDireccion(e.target.value)} placeholder="Calle y número de facturación" />
+                    <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 6, marginTop: 6 }}>
+                      <input style={{ ...S.formInput, borderColor: factCPError ? "rgba(239,68,68,0.5)" : factCP.length === 5 && factProvincia ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.1)" }} value={factCP} onChange={e => cambiarCP(e.target.value, "facturacion")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
+                      <input style={S.formInput} value={factCiudad} onChange={e => setFactCiudad(e.target.value)} placeholder="Población (automática con el CP)" />
+                    </div>
+                    <input style={{ ...S.formInput, marginTop: 6, color: "#94a3b8" }} value={factProvincia} readOnly placeholder="Provincia (automática con el CP)" />
+                    {factCPError && <p style={{ color: "#f87171", fontSize: 11, margin: "4px 0 0" }}>{factCPError}</p>}
+                  </>
+                )}
+                <button style={{ ...S.addButton, marginTop: 6, width: "100%", opacity: guardandoDireccion === "facturacion" ? 0.5 : 1 }} disabled={!!guardandoDireccion || (!factIgual && !!factCPError)} onClick={() => guardarDireccion("facturacion")}>{guardandoDireccion === "facturacion" ? "Guardando…" : "Guardar"}</button>
+              </div>
               {/* Alias */}
               <div style={S.cuentaCard}>
                 <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Alias (nombre visible)</div>
                 <p style={{ color: "#64748b", fontSize: 11, marginBottom: 6 }}>Se muestra EN MAYÚSCULAS en tus publicaciones</p>
                 <input style={S.formInput} value={editAlias} onChange={e => setEditAlias(e.target.value)} placeholder={nombreEmpresa} />
                 <button style={{ ...S.addButton, marginTop: 6, width: "100%" }} onClick={() => guardarCuenta("alias")}>Guardar</button>
-              </div>
-              {/* Dirección */}
-              <div style={S.cuentaCard}>
-                <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Dirección</div>
-                <p style={{ color: "#64748b", fontSize: 11, marginBottom: 6 }}>Dirección para recogidas y envíos</p>
-                <input style={S.formInput} value={editDireccion} onChange={e => setEditDireccion(e.target.value)} placeholder="Calle, nº, CP, Ciudad" />
-                <button style={{ ...S.addButton, marginTop: 6, width: "100%" }} onClick={() => guardarCuenta("direccion")}>Guardar</button>
               </div>
               {/* IBAN */}
               <div style={S.cuentaCard}>

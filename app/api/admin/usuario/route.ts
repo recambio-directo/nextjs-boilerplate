@@ -6,6 +6,7 @@
 //   accion "confirmar_email" → marca el email como verificado
 import { sbAdmin } from "@/app/lib/envios";
 import { verificarAdmin } from "@/app/lib/adminAuth";
+import { sincronizarProvinciaPiezas } from "@/app/lib/direcciones";
 
 const supabase = sbAdmin();
 
@@ -14,6 +15,8 @@ const CAMPOS_EDITABLES = [
   "nombre_empresa", "cif", "telefono", "direccion", "ciudad", "codigo_postal", "provincia",
   "tipo", "suscripcion", "activo", "iban", "notas_admin",
   "credito_rd", "credito_rd_maximo", "rd_pago_activo", "vehiculo_activo", "email_facturas",
+  // Dirección de facturación del proveedor (albaranes). Vacía = la de recogida
+  "facturacion_direccion", "facturacion_codigo_postal", "facturacion_ciudad", "facturacion_provincia",
 ];
 
 export async function POST(request: Request) {
@@ -37,6 +40,7 @@ export async function POST(request: Request) {
       for (const k of CAMPOS_EDITABLES) if (k in entrada) campos[k] = entrada[k] === "" ? null : entrada[k];
       if ("tipo" in campos && !["taller", "proveedor"].includes(campos.tipo)) return Response.json({ ok: false, error: "Tipo de usuario no válido" }, { status: 400 });
       if (campos.codigo_postal && !/^\d{5}$/.test(String(campos.codigo_postal))) return Response.json({ ok: false, error: "El código postal debe tener 5 cifras" }, { status: 400 });
+      if (campos.facturacion_codigo_postal && !/^\d{5}$/.test(String(campos.facturacion_codigo_postal))) return Response.json({ ok: false, error: "El código postal de facturación debe tener 5 cifras" }, { status: 400 });
       for (const k of ["credito_rd", "credito_rd_maximo"]) {
         if (k in campos && campos[k] !== null) {
           const n = Number(campos[k]);
@@ -61,7 +65,14 @@ export async function POST(request: Request) {
       const descartados: string[] = [];
       for (let i = 0; i < 6; i++) {
         const { data, error } = await supabase.from("usuarios").update(campos).eq("id", userId).select("*").maybeSingle();
-        if (!error) return Response.json({ ok: true, usuario: data, descartados });
+        if (!error) {
+          // Si cambia la provincia de recogida de un proveedor, sus piezas pasan a la nueva
+          if ("provincia" in campos && campos.provincia && (data?.tipo || perfil.tipo) === "proveedor") {
+            const sync = await sincronizarProvinciaPiezas(supabase, userId, String(perfil.provincia || ""), String(campos.provincia));
+            if (sync.error) console.error("[admin/usuario] provincia piezas", userId, sync.error);
+          }
+          return Response.json({ ok: true, usuario: data, descartados });
+        }
         const col = /'([a-z0-9_]+)' column/i.exec(error.message || "")?.[1];
         if (col && col in campos) { delete campos[col]; descartados.push(col); continue; }
         return Response.json({ ok: false, error: error.message }, { status: 500 });

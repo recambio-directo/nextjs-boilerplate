@@ -34,7 +34,7 @@ export default function SeccionUsuarios({ usuarios, setSeccion, setFtpProveedorI
     ["telefono", "Teléfono", "auto"],
     ["cif", "CIF / NIF", "auto"],
     ["email_facturas", "Email para facturas", "auto"],
-    ["direccion", "Dirección (calle y número)", "1/-1"],
+    ["direccion", "Dirección de recogida (calle y número)", "1/-1"],
     ["ciudad", "Ciudad", "auto"],
     ["codigo_postal", "Código postal", "auto"],
     ["provincia", "Provincia", "auto"],
@@ -42,10 +42,18 @@ export default function SeccionUsuarios({ usuarios, setSeccion, setFtpProveedorI
     ["credito_rd", "Crédito RD actual (€)", "auto"],
     ["credito_rd_maximo", "Crédito RD máximo (€)", "auto"],
   ];
+  // Solo proveedores: dirección de facturación (albaranes). Vacía = la de recogida
+  const CAMPOS_FACTURACION: [string, string, string][] = [
+    ["facturacion_direccion", "Facturación: dirección (vacío = igual que recogida)", "1/-1"],
+    ["facturacion_ciudad", "Facturación: ciudad", "auto"],
+    ["facturacion_codigo_postal", "Facturación: código postal", "auto"],
+    ["facturacion_provincia", "Facturación: provincia", "auto"],
+  ];
+  const camposFicha = (tipo?: string) => tipo === "proveedor" ? [...CAMPOS_FICHA, ...CAMPOS_FACTURACION] : CAMPOS_FICHA;
 
   function abrirFicha(u: Usuario) {
     const f: Record<string, string> = {};
-    for (const [k] of CAMPOS_FICHA) f[k] = (u as any)[k] === null || (u as any)[k] === undefined ? "" : String((u as any)[k]);
+    for (const [k] of camposFicha(u.tipo)) f[k] = (u as any)[k] === null || (u as any)[k] === undefined ? "" : String((u as any)[k]);
     f.notas_admin = u.notas_admin || "";
     setForm(f); setFicha(u); setMsgFicha(null); setEnlacePassword("");
   }
@@ -237,11 +245,11 @@ export default function SeccionUsuarios({ usuarios, setSeccion, setFtpProveedorI
             </div>
           )}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            {CAMPOS_FICHA.map(([k, label, col]) => (
+            {camposFicha(ficha.tipo).map(([k, label, col]) => (
               <label key={k} style={{ gridColumn: col === "auto" ? undefined : col, display: "flex", flexDirection: "column" as const, gap: 4, fontSize: 12, color: "#94a3b8", fontWeight: 700 }}>{label}
                 <input
                   value={form[k] ?? ""}
-                  onChange={e => setForm(prev => ({ ...prev, [k]: k === "codigo_postal" ? e.target.value.replace(/\D/g, "").slice(0, 5) : e.target.value }))}
+                  onChange={e => setForm(prev => ({ ...prev, [k]: k === "codigo_postal" || k === "facturacion_codigo_postal" ? e.target.value.replace(/\D/g, "").slice(0, 5) : e.target.value }))}
                   style={{ background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 12px", fontSize: 14, fontWeight: 500, outline: "none" }}
                 />
               </label>
@@ -271,4 +279,4 @@ export default function SeccionUsuarios({ usuarios, setSeccion, setFtpProveedorI
     )}
     </>
   );
-}
+}

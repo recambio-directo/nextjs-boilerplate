@@ -1,4 +1,5 @@
 import * as XLSX from "xlsx";
+import { leerFacturacionProveedor } from "../lib/direcciones";
 import { Usuario, Pedido, SUSCRIPCION_LABELS, tipoBadge, subBadge, selectSub, tableContainer, tableStyle, thStyle, trStyle, tdStyle, kpiCard, kpiLabel, kpiNum, btnExportar } from "./types";
 
 type Props = {
@@ -27,6 +28,9 @@ export default function SeccionCobros({ usuarios, pedidos, cambiarSuscripcion }:
       if (productos.length > 0 && productos[0].proveedor_id) {
         const { data: prov } = await supabase.from("usuarios").select("nombre_empresa, cif, direccion, ciudad, codigo_postal, provincia").eq("id", productos[0].proveedor_id).single();
         proveedorData = prov;
+        // Datos fiscales: dirección de facturación si el proveedor la tiene
+        const fact = prov ? await leerFacturacionProveedor(supabase, productos[0].proveedor_id) : null;
+        if (fact) proveedorData = { ...prov, ...fact };
       }
       rows.push({ "Fecha Ingreso": p.created_at ? new Date(p.created_at).toLocaleDateString("es-ES") : "-", "Cod. Transporte": p.agencia || p.transporte || "-", "Cod. Pedido": p.codigo || String(p.id), "Fecha Pedido": p.created_at ? new Date(p.created_at).toLocaleDateString("es-ES") : "-", "Nombre Fiscal": proveedorData?.nombre_empresa || p.cliente_nombre || "-", "NIF": proveedorData?.cif || "-", "Direccion": proveedorData?.direccion || p.direccion || "-", "Poblacion": proveedorData?.ciudad || "-", "Cod. Postal": proveedorData?.codigo_postal || "-", "Provincia": proveedorData?.provincia || "-", "Importe Venta": Number(p.subtotal || 0).toFixed(2), "Impuesto Venta (21%)": (Number(p.subtotal || 0) * 0.21).toFixed(2), "Total Venta": Number(p.total || 0).toFixed(2) });
     }
@@ -93,4 +97,4 @@ export default function SeccionCobros({ usuarios, pedidos, cambiarSuscripcion }:
       </div>
     </div>
   );
-}
+}

@@ -7,6 +7,7 @@ import React from "react";
 import { AlbaranPDF, EtiquetaEnvioPDF } from "../lib/AlbaranPDF";
 import StripeCheckout, { calcularRecargo } from "../components/StripeCheckout";
 import { calcularPreciosAgencias, calcularPreciosInsulares, detectarTipoInsularEnvio } from "../lib/motorPrecios";
+import { leerFacturacionProveedor, type DireccionPostal } from "../lib/direcciones";
 
 type Producto = {
   id: number;
@@ -318,6 +319,10 @@ function calcularImpuestoPedido(cpOrigen?: string | null, cpDestino?: string | n
   return { tipo: "EXENTO", pct: 0, etiqueta: "Exento", nota: "Envío desde Ceuta/Melilla. Los impuestos de importación corren a cargo del destinatario." };
 }
 
+// Dirección de facturación de cada proveedor por código de pedido: solo para el albarán
+// (la etiqueta y las agencias siguen usando la dirección de recogida)
+const factPorCodigo: Record<string, DireccionPostal> = {};
+
 export default function CheckoutPage() {
   const [paso, setPaso] = useState<1 | 2 | 3 | 4>(1);
   const [empresa, setEmpresa] = useState("");
@@ -512,8 +517,12 @@ export default function CheckoutPage() {
     try {
       const gastosGestion = formaPago === "tarjeta" ? calcularRecargo(totalGrupo).recargo : 0;
       const props = { codigo, fecha, proveedorNombre, proveedorEmail, proveedorCif, proveedorTelefono, proveedorDireccion, proveedorCiudad, proveedorCodigoPostal, proveedorProvincia, cliente: empresa, clienteEmail, telefono, cif, direccion, ciudad, codigoPostal, provincia, agencia: transporte || "", formaPago, productos: productosGrupo, subtotal: subtotalGrupo, iva: ivaGrupo, total: totalGrupo, gastosGestion, numeroEnvio, numeroSolicitud, impuestoTipo: impuestoGrupo.tipo, impuestoEtiqueta: impuestoGrupo.etiqueta, impuestoNota: impuestoGrupo.nota };
-      const albaranTallerBlob = await pdf(React.createElement(AlbaranPDF, { ...props, destinatario: "taller" }) as any).toBlob();
-      const albaranProvBlob = await pdf(React.createElement(AlbaranPDF, { ...props, destinatario: "proveedor" }) as any).toBlob();
+      const fact = factPorCodigo[codigo];
+      const propsAlbaran = fact
+        ? { ...props, proveedorDireccion: fact.direccion, proveedorCiudad: fact.ciudad, proveedorCodigoPostal: fact.codigo_postal, proveedorProvincia: fact.provincia }
+        : props;
+      const albaranTallerBlob = await pdf(React.createElement(AlbaranPDF, { ...propsAlbaran, destinatario: "taller" }) as any).toBlob();
+      const albaranProvBlob = await pdf(React.createElement(AlbaranPDF, { ...propsAlbaran, destinatario: "proveedor" }) as any).toBlob();
       const etiquetaBlob = await pdf(React.createElement(EtiquetaEnvioPDF, props) as any).toBlob();
       const albaranPath = `documentos/${codigo}/albaran-${codigo}.pdf`;
       const albaranProvPath = `documentos/${codigo}/albaran-proveedor-${codigo}.pdf`;
@@ -574,6 +583,8 @@ export default function CheckoutPage() {
         proveedorCif = prov?.cif || ""; proveedorTelefono = prov?.telefono || "";
         proveedorDireccion = prov?.direccion || ""; proveedorCiudad = prov?.ciudad || "";
         proveedorCodigoPostal = prov?.codigo_postal || ""; proveedorProvincia = prov?.provincia || "";
+        const fact = await leerFacturacionProveedor(supabase, provId);
+        if (fact) factPorCodigo[codigo] = fact;
       }
       const productosConCantidad = grupo.productos.map(p => ({ ...p, cantidad: cantidades[p.referencia] || 1 }));
       const gastosGestionPedido = formaPago === "tarjeta" ? calcularRecargo(totalGrupo).recargo : 0;
@@ -1059,4 +1070,4 @@ export default function CheckoutPage() {
       {mostrarStripe && <StripeCheckout total={total} metadata={{ cliente_nombre: empresa, cliente_email: clienteEmail, pedido_codigo: "RD-" + Date.now().toString().slice(-7) }} onSuccess={async () => { setMostrarStripe(false); await procesarPedido(); }} onCancel={() => setMostrarStripe(false)} />}
     </main>
   );
-}
+}

@@ -6,6 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PDFDocument, rgb, StandardFonts, type PDFFont, type PDFPage, type RGB } from "pdf-lib";
 import { guardarPedido } from "@/app/lib/envios";
+import { leerFacturacionProveedor } from "@/app/lib/direcciones";
 
 const FORMA_PAGO: Record<string, string> = {
   rd_pago: "RD Pago (crédito plataforma)",
@@ -63,6 +64,10 @@ export async function generarAlbaranes(supabase: SupabaseClient, pedidoId: unkno
       provCiudad = prov.ciudad || "";
       provCP = prov.codigo_postal || "";
     }
+    // En el albarán va la dirección de FACTURACIÓN del proveedor (si la tiene);
+    // si no, se queda la de recogida, como hasta ahora
+    const fact = await leerFacturacionProveedor(supabase, provId);
+    if (fact) { provDir = fact.direccion; provCiudad = fact.ciudad; provCP = fact.codigo_postal; }
   }
 
   // Datos del cliente
