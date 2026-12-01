@@ -101,28 +101,11 @@ function BuscarPageInner() {
         return;
       }
       const data = await res.json();
-      let resultadoOEM: Oferta[] = data?.stock_oem?.proveedores || [];
-      let resultadoIAMRaw: Oferta[] = data?.stock_iam?.proveedores || [];
-      let resultadoCATVRaw: Oferta[] = data?.stock_catv?.proveedores || [];
+      const resultadoOEM: Oferta[] = data?.stock_oem?.proveedores || [];
+      const resultadoIAMRaw: Oferta[] = data?.stock_iam?.proveedores || [];
+      const resultadoCATVRaw: Oferta[] = data?.stock_catv?.proveedores || [];
 
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        const { data: perfil } = await supabase.from("usuarios").select("codigo_postal, email").eq("id", user.id).single();
-        const { data: exclusiones } = await supabase.from("exclusiones_proveedor").select("*");
-        if (perfil && exclusiones && exclusiones.length > 0) {
-          const aplicarExclusiones = (lista: Oferta[]) =>
-            lista.filter(oferta => {
-              const excluidoPorCp = exclusiones.some((exc: any) => exc.proveedor_id === oferta.proveedor_id && exc.tipo === "cp" && perfil.codigo_postal && exc.valor === perfil.codigo_postal);
-              if (excluidoPorCp) return false;
-              const excluidoPorCliente = exclusiones.some((exc: any) => exc.proveedor_id === oferta.proveedor_id && exc.tipo === "cliente" && exc.valor === perfil.email);
-              if (excluidoPorCliente) return false;
-              return true;
-            });
-          resultadoOEM = aplicarExclusiones(resultadoOEM);
-          resultadoIAMRaw = aplicarExclusiones(resultadoIAMRaw);
-          resultadoCATVRaw = aplicarExclusiones(resultadoCATVRaw);
-        }
-      }
+      // Las exclusiones del proveedor (provincia, CP, taller, CIF) ya las aplica /api/buscar-pieza en el servidor
 
       const resultadoIAM = resultadoIAMRaw;
 

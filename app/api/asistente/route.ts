@@ -21,6 +21,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { proveedoresExcluidosParaUsuario } from "@/app/lib/exclusiones";
 import {
   buscarVehiculo,
   obtenerCategorias,
@@ -116,11 +117,9 @@ type Ctx = {
   herramientas: string[];
 };
 
-async function proveedoresExcluidos(cp: string, email: string): Promise<string[]> {
-  const { data } = await db.from("exclusiones_proveedor").select("proveedor_id, tipo, valor");
-  return (data || [])
-    .filter((e: any) => (e.tipo === "cp" && cp && e.valor === cp) || (e.tipo === "cliente" && email && e.valor === email))
-    .map((e: any) => e.proveedor_id);
+// Exclusiones de los proveedores para este taller (provincia, CP, taller, CIF y email)
+async function proveedoresExcluidos(userId: string): Promise<string[]> {
+  return proveedoresExcluidosParaUsuario(db, userId);
 }
 
 // Busca stock real en piezas_publicadas para una lista de referencias
@@ -595,7 +594,7 @@ export async function POST(req: NextRequest) {
 
   const ctx: Ctx = {
     usuario: { id: usuario.id, email: usuario.email, codigo_postal: usuario.codigo_postal || "" },
-    excluidos: await proveedoresExcluidos(usuario.codigo_postal || "", usuario.email || ""),
+    excluidos: await proveedoresExcluidos(usuario.id),
     productosVistos: new Map(),
     vehiculosVistos: new Map(vehiculoPrevio ? [[vehiculoPrevio.id, vehiculoPrevio]] : []),
     vehiculoUsado: null,

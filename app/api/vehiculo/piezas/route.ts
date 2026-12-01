@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { obtenerReferencias, obtenerReferenciasPorNodo, obtenerCategorias } from "../../../lib/ipda";
+import { quienLlama } from "@/app/lib/seguridad";
+import { proveedoresExcluidosParaUsuario } from "@/app/lib/exclusiones";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -479,7 +481,9 @@ export async function GET(req: NextRequest) {
 
     // Lotes pequeños: cada consulta devuelve como máximo 1000 filas y algunos proveedores
     // tienen la misma referencia en muchas delegaciones (Elektra: hasta 10 filas por referencia)
-    const todasLasPiezas: any[] = await enBloques<string, any>(refsABuscar, 40, 8, async (lote) => {
+    // Exclusiones de los proveedores para este taller (provincia, CP, taller, CIF)
+    const excluidos = new Set(await proveedoresExcluidosParaUsuario(supabase, quienLlama(req).userId));
+    const todasLasPiezasSinFiltrar: any[] = await enBloques<string, any>(refsABuscar, 40, 8, async (lote) => {
       const { data, error } = await supabase
         .from("piezas_publicadas")
         .select(COLUMNAS_PIEZA)
@@ -489,6 +493,8 @@ export async function GET(req: NextRequest) {
       if (error) { console.error("[Piezas] Error Supabase lote:", error.message); return []; }
       return data || [];
     });
+
+    const todasLasPiezas = excluidos.size ? todasLasPiezasSinFiltrar.filter(p => !excluidos.has(p.proveedor_id)) : todasLasPiezasSinFiltrar;
 
     // Índice por referencia normalizada
     const piezasPorRef = new Map<string, any[]>();

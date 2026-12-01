@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { buscarEquivalenciasIPDA } from "../../lib/ipda";
+import { quienLlama } from "@/app/lib/seguridad";
+import { proveedoresExcluidosPara, proveedoresExcluidosParaUsuario } from "@/app/lib/exclusiones";
 
 const IPDA_BASE = "https://rgranvia-backend.isicondal.com/public/api/v1";
 
@@ -155,26 +157,16 @@ export async function GET(request: NextRequest) {
   // -----------------------------------------------------------
   // OBTENER EXCLUSIONES
   // -----------------------------------------------------------
+  // El taller es quien hace la búsqueda (sesión verificada por proxy.ts).
+  // Se aplican todas sus exclusiones: provincia, CP, taller, CIF y email.
   const cpCliente = searchParams.get("cp") || "";
   const emailCliente = searchParams.get("email") || "";
+  const { userId } = quienLlama(request);
   let proveedoresExcluidos: string[] = [];
-
-  if (cpCliente || emailCliente) {
-    const { data: exclusiones } = await supabase
-      .from("exclusiones_proveedor")
-      .select("proveedor_id, tipo, valor");
-
-    if (exclusiones && exclusiones.length > 0) {
-      proveedoresExcluidos = exclusiones
-        .filter(
-          (exc: any) =>
-            (exc.tipo === "cp" && cpCliente && exc.valor === cpCliente) ||
-            (exc.tipo === "cliente" &&
-              emailCliente &&
-              exc.valor === emailCliente)
-        )
-        .map((exc: any) => exc.proveedor_id);
-    }
+  if (userId) {
+    proveedoresExcluidos = await proveedoresExcluidosParaUsuario(supabase, userId);
+  } else if (cpCliente || emailCliente) {
+    proveedoresExcluidos = await proveedoresExcluidosPara(supabase, { codigo_postal: cpCliente, email: emailCliente });
   }
 
   // -----------------------------------------------------------

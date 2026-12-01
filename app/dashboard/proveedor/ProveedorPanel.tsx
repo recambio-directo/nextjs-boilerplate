@@ -7,6 +7,7 @@ import ImportarStock from "./ImportarStock";
 import SeccionDevoluciones from "./SeccionDevoluciones";
 import { buscarCP } from "../../lib/codigosPostales";
 import { tieneFacturacionPropia } from "../../lib/direcciones";
+import { PROVINCIAS, canonProvincia, buscarProvincia, normalizarCIF, pareceCIF } from "../../lib/exclusiones";
 
 /* ═══════════════════════════════════════════
    PROVEEDOR DASHBOARD — Recambio Directo
@@ -76,8 +77,14 @@ export default function ProveedorDashboard() {
 
   // Exclusiones
   const [exclusiones, setExclusiones] = useState<any[]>([]);
-  const [nuevaExclusion, setNuevaExclusion] = useState("");
-  const [tipoExclusion, setTipoExclusion] = useState<"provincia" | "cp">("provincia");
+  const [tabExcl, setTabExcl] = useState<"provincia" | "cp" | "taller">("provincia");
+  const [qExcl, setQExcl] = useState("");
+  const [resultadosTaller, setResultadosTaller] = useState<any[]>([]);
+  const [buscandoTaller, setBuscandoTaller] = useState(false);
+  const [guardandoExcl, setGuardandoExcl] = useState(false);
+  const [msgExcl, setMsgExcl] = useState("");
+  const [filtroExcl, setFiltroExcl] = useState("");
+  const busquedaTallerRef = useRef<{ timer?: ReturnType<typeof setTimeout>; n: number }>({ n: 0 });
 
   // Cuenta
   const [editAlias, setEditAlias] = useState("");
@@ -165,8 +172,7 @@ export default function ProveedorDashboard() {
     if (h?.horarios) setHorarios(h.horarios);
 
     // Exclusiones
-    const { data: excl } = await supabase.from("exclusiones_proveedor").select("*").eq("proveedor_id", uid);
-    setExclusiones(excl || []);
+    cargarExclusiones();
   }
 
   async function cargarPiezasAlmacen() {
@@ -222,20 +228,84 @@ export default function ProveedorDashboard() {
     setGuardandoHorarios(false);
   }
 
-  async function agregarExclusion() {
-    if (!userId || !nuevaExclusion.trim()) return;
-    const { data, error } = await supabase.from("exclusiones_proveedor").insert({
-      proveedor_id: userId,
-      tipo: tipoExclusion,
-      valor: nuevaExclusion.trim(),
-    }).select().single();
-    if (data) setExclusiones(prev => [...prev, data]);
-    setNuevaExclusion("");
+  // ── Exclusiones: todo pasa por /api/proveedor/exclusiones (valida y añade nombres)
+  async function cargarExclusiones() {
+    try {
+      const res = await fetch("/api/proveedor/exclusiones");
+      const r = await res.json().catch(() => ({}));
+      if (r.ok) setExclusiones(r.exclusiones || []);
+    } catch { /* sin conexión: se queda la lista anterior */ }
   }
 
-  async function eliminarExclusion(id: number) {
-    await supabase.from("exclusiones_proveedor").delete().eq("id", id);
-    setExclusiones(prev => prev.filter(e => e.id !== id));
+  async function anadirExclusion(tipo: "provincia" | "cp" | "usuario" | "cif", valores: string[]) {
+    if (!valores.length || guardandoExcl) return;
+    setGuardandoExcl(true); setMsgExcl("");
+    try {
+      const res = await fetch("/api/proveedor/exclusiones", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accion: "anadir", tipo, valores }),
+      });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok || !r.ok) { setMsgExcl("❌ " + (r.error || "No se pudo añadir")); return; }
+      const nuevas = r.insertadas || [];
+      if (nuevas.length) setExclusiones(prev => [...prev, ...nuevas]);
+      const partes: string[] = [];
+      if (nuevas.length) partes.push(nuevas.length === 1 ? `${nuevas[0].titulo} excluido` : `${nuevas.length} exclusiones añadidas`);
+      if (r.repetidos) partes.push(`${r.repetidos} ya estaba${r.repetidos > 1 ? "n" : ""}`);
+      if (r.rechazados?.length) partes.push(`no válido${r.rechazados.length > 1 ? "s" : ""}: ${r.rechazados.slice(0, 5).join(", ")}${r.rechazados.length > 5 ? "…" : ""}`);
+      setMsgExcl((nuevas.length ? "✅ " : "❌ ") + partes.join(" · "));
+      if (nuevas.length && tipo !== "usuario" && tipo !== "cif") setQExcl("");
+    } catch {
+      setMsgExcl("❌ Error de conexión. Inténtalo de nuevo.");
+    } finally {
+      setGuardandoExcl(false);
+    }
+  }
+
+  async function quitarExclusiones(ids: number[], confirmar?: string) {
+    if (!ids.length) return;
+    if (confirmar && !window.confirm(confirmar)) return;
+    setMsgExcl("");
+    try {
+      const res = await fetch("/api/proveedor/exclusiones", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accion: "eliminar", ids }),
+      });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok || !r.ok) { setMsgExcl("❌ " + (r.error || "No se pudo quitar")); return; }
+      const fuera = new Set(ids);
+      setExclusiones(prev => prev.filter(e => !fuera.has(e.id)));
+    } catch {
+      setMsgExcl("❌ Error de conexión. Inténtalo de nuevo.");
+    }
+  }
+
+  // Buscador de talleres: espera a que el usuario deje de escribir y descarta respuestas antiguas
+  function cambiarBusquedaExcl(valor: string) {
+    setQExcl(valor);
+    if (tabExcl !== "taller") return;
+    const ref = busquedaTallerRef.current;
+    if (ref.timer) clearTimeout(ref.timer);
+    const q = valor.trim();
+    if (q.length < 2) { setResultadosTaller([]); setBuscandoTaller(false); return; }
+    setBuscandoTaller(true);
+    const n = ++ref.n;
+    ref.timer = setTimeout(async () => {
+      try {
+        const res = await fetch("/api/proveedor/exclusiones", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accion: "buscar", q }),
+        });
+        const r = await res.json().catch(() => ({}));
+        if (n === busquedaTallerRef.current.n) setResultadosTaller(r.ok ? r.talleres || [] : []);
+      } finally {
+        if (n === busquedaTallerRef.current.n) setBuscandoTaller(false);
+      }
+    }, 300);
+  }
+
+  function cambiarTabExcl(tab: "provincia" | "cp" | "taller") {
+    setTabExcl(tab); setQExcl(""); setResultadosTaller([]); setBuscandoTaller(false); setMsgExcl("");
   }
 
   async function subirLogo(e: React.ChangeEvent<HTMLInputElement>) {
@@ -807,30 +877,156 @@ export default function ProveedorDashboard() {
           </div>
         );
 
-      case "exclusiones":
+      case "exclusiones": {
+        const yaProvincia = new Set(exclusiones.filter(e => e.tipo === "provincia").map(e => buscarProvincia(e.valor)?.pref).filter(Boolean));
+        const yaUsuario = new Set(exclusiones.filter(e => e.tipo === "usuario").map(e => e.valor));
+        const yaCif = new Set(exclusiones.filter(e => e.tipo === "cif").map(e => normalizarCIF(e.valor)));
+        const qCanon = canonProvincia(qExcl);
+        const provinciasSugeridas = qCanon ? PROVINCIAS.filter(p => canonProvincia(p.etiqueta).includes(qCanon) || canonProvincia(p.valor).includes(qCanon)).slice(0, 8) : [];
+        const cpsEscritos = Array.from(new Set(qExcl.match(/\d{5}/g) || []));
+        const cifEscrito = pareceCIF(qExcl) ? normalizarCIF(qExcl) : "";
+        const f = filtroExcl.trim().toLowerCase();
+        const visibles = f ? exclusiones.filter(e => `${e.titulo || ""} ${e.detalle || ""} ${e.valor || ""}`.toLowerCase().includes(f)) : exclusiones;
+        const grupos = [
+          { clave: "provincia", titulo: "Provincias", icono: "🗺️", filas: visibles.filter(e => e.tipo === "provincia") },
+          { clave: "cp", titulo: "Códigos postales", icono: "📮", filas: visibles.filter(e => e.tipo === "cp") },
+          { clave: "taller", titulo: "Talleres", icono: "🏢", filas: visibles.filter(e => e.tipo === "usuario" || e.tipo === "cif" || e.tipo === "cliente") },
+        ];
+        const tabs: { id: "provincia" | "cp" | "taller"; label: string; icono: string }[] = [
+          { id: "provincia", label: "Provincia", icono: "🗺️" },
+          { id: "cp", label: "Código postal", icono: "📮" },
+          { id: "taller", label: "Taller o CIF", icono: "🏢" },
+        ];
+        const fila: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "9px 12px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" };
+        const btnExcluir: React.CSSProperties = { background: "rgba(239,68,68,0.12)", color: "#f87171", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" };
+        const etiquetaYa: React.CSSProperties = { color: "#64748b", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" };
         return (
-          <div style={S.formCard}>
-            <h2 style={{ ...S.title, marginBottom: 4 }}>Exclusiones de envío</h2>
-            <p style={{ ...S.desc, marginBottom: 12 }}>Provincias o códigos postales donde no envías</p>
-            <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
-              <select style={{ ...S.formInput, width: 120 }} value={tipoExclusion} onChange={e => setTipoExclusion(e.target.value as "provincia" | "cp")}>
-                <option value="provincia">Provincia</option>
-                <option value="cp">Código postal</option>
-              </select>
-              <input style={{ ...S.formInput, flex: 1 }} value={nuevaExclusion} onChange={e => setNuevaExclusion(e.target.value)} placeholder={tipoExclusion === "provincia" ? "Ej: Las Palmas" : "Ej: 35001"} />
-              <button style={S.addButton} onClick={agregarExclusion}>Añadir</button>
-            </div>
-            <div style={{ maxHeight: 200, overflowY: "auto" }}>
-              {exclusiones.length === 0 && <p style={{ color: "#64748b", fontSize: 12, textAlign: "center", padding: 16 }}>No hay exclusiones configuradas</p>}
-              {exclusiones.map(e => (
-                <div key={e.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 10px", background: "rgba(255,255,255,0.03)", borderRadius: 8, marginBottom: 4, border: "1px solid rgba(255,255,255,0.06)" }}>
-                  <span style={{ fontSize: 12 }}><span style={{ background: e.tipo === "provincia" ? "rgba(59,130,246,0.15)" : "rgba(168,85,247,0.15)", color: e.tipo === "provincia" ? "#60a5fa" : "#c084fc", padding: "1px 6px", borderRadius: 4, fontSize: 10, marginRight: 6 }}>{e.tipo}</span>{e.valor}</span>
-                  <button onClick={() => eliminarExclusion(e.id)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", fontSize: 12 }}>✕</button>
+          <div style={{ maxWidth: 900 }}>
+            <h2 style={{ ...S.title, marginBottom: 4 }}>Exclusiones</h2>
+            <p style={{ ...S.desc, marginBottom: 16 }}>Los talleres que cumplan alguna de estas reglas no verán tus piezas en las búsquedas.</p>
+
+            {/* Añadir */}
+            <div style={{ ...S.cuentaCard, marginBottom: 14 }}>
+              <div style={{ display: "inline-flex", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: 4, gap: 4, marginBottom: 14, flexWrap: "wrap" }}>
+                {tabs.map(t => (
+                  <button key={t.id} onClick={() => cambiarTabExcl(t.id)} style={{ border: "none", borderRadius: 9, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", background: tabExcl === t.id ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "transparent", color: tabExcl === t.id ? "white" : "#94a3b8" }}>
+                    {t.icono} {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ position: "relative" }}>
+                <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#64748b", fontSize: 14, pointerEvents: "none" }}>🔍</span>
+                <input
+                  style={{ ...S.formInput, paddingLeft: 40 }}
+                  value={qExcl}
+                  onChange={e => cambiarBusquedaExcl(e.target.value)}
+                  onKeyDown={e => { if (e.key === "Enter" && tabExcl === "cp" && cpsEscritos.length) anadirExclusion("cp", cpsEscritos); }}
+                  placeholder={tabExcl === "provincia" ? "Escribe una provincia (ej: Málaga)" : tabExcl === "cp" ? "Uno o varios códigos postales (ej: 30430, 30420 30400)" : "Busca un taller por nombre, CIF o email"}
+                  autoComplete="off"
+                />
+              </div>
+
+              {/* Provincia */}
+              {tabExcl === "provincia" && (
+                <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+                  {!qCanon && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Se excluye a todos los talleres cuyo código postal pertenezca a esa provincia.</p>}
+                  {qCanon && provinciasSugeridas.length === 0 && <p style={{ color: "#f87171", fontSize: 12, margin: "4px 2px 0" }}>No hay ninguna provincia con ese nombre.</p>}
+                  {provinciasSugeridas.map(p => (
+                    <div key={p.pref} style={fila}>
+                      <span style={{ fontSize: 13, fontWeight: 600 }}>{p.etiqueta} <span style={{ color: "#64748b", fontWeight: 500, fontSize: 12 }}>· CP {p.pref}xxx</span></span>
+                      {yaProvincia.has(p.pref) ? <span style={etiquetaYa}>Ya excluida</span> : <button style={btnExcluir} disabled={guardandoExcl} onClick={() => anadirExclusion("provincia", [p.valor])}>Excluir</button>}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
+
+              {/* Código postal */}
+              {tabExcl === "cp" && (
+                <div style={{ marginTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                  <p style={{ color: "#64748b", fontSize: 12, margin: "0 2px" }}>
+                    {cpsEscritos.length ? `${cpsEscritos.length} código${cpsEscritos.length > 1 ? "s" : ""} postal${cpsEscritos.length > 1 ? "es" : ""} listo${cpsEscritos.length > 1 ? "s" : ""} para añadir` : "Puedes pegar varios códigos separados por comas, espacios o saltos de línea."}
+                  </p>
+                  <button style={{ ...S.addButton, opacity: cpsEscritos.length && !guardandoExcl ? 1 : 0.5 }} disabled={!cpsEscritos.length || guardandoExcl} onClick={() => anadirExclusion("cp", cpsEscritos)}>
+                    {guardandoExcl ? "Añadiendo…" : cpsEscritos.length > 1 ? `Excluir ${cpsEscritos.length} códigos` : "Excluir código"}
+                  </button>
+                </div>
+              )}
+
+              {/* Taller o CIF */}
+              {tabExcl === "taller" && (
+                <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+                  {qExcl.trim().length < 2 && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Escribe al menos 2 letras. Si pones un CIF puedes excluir todas las cuentas de esa empresa, también las que se registren más adelante.</p>}
+                  {buscandoTaller && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Buscando…</p>}
+                  {!buscandoTaller && qExcl.trim().length >= 2 && resultadosTaller.length === 0 && !cifEscrito && <p style={{ color: "#94a3b8", fontSize: 12, margin: "4px 2px 0" }}>No hay ningún taller registrado con ese nombre, CIF o email.</p>}
+                  {resultadosTaller.map(t => (
+                    <div key={t.id} style={fila}>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.nombre_empresa || "Sin nombre"}</div>
+                        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{[t.cif && `CIF ${t.cif}`, [t.ciudad, t.provincia].filter(Boolean).join(", ")].filter(Boolean).join(" · ") || "—"}</div>
+                      </div>
+                      {yaUsuario.has(t.id) || (t.cif && yaCif.has(normalizarCIF(t.cif))) ? <span style={etiquetaYa}>Ya excluido</span> : <button style={btnExcluir} disabled={guardandoExcl} onClick={() => anadirExclusion("usuario", [t.id])}>Excluir</button>}
+                    </div>
+                  ))}
+                  {cifEscrito && !buscandoTaller && (
+                    <div style={{ ...fila, borderStyle: "dashed" }}>
+                      <div>
+                        <div style={{ fontSize: 13, fontWeight: 700 }}>CIF {cifEscrito}</div>
+                        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>Todas las cuentas con este CIF, también las futuras</div>
+                      </div>
+                      {yaCif.has(cifEscrito) ? <span style={etiquetaYa}>Ya excluido</span> : <button style={btnExcluir} disabled={guardandoExcl} onClick={() => anadirExclusion("cif", [cifEscrito])}>Excluir CIF</button>}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {msgExcl && <div style={{ marginTop: 10, background: msgExcl.startsWith("✅") ? "rgba(34,197,94,0.1)" : "rgba(239,68,68,0.1)", border: `1px solid ${msgExcl.startsWith("✅") ? "rgba(34,197,94,0.3)" : "rgba(239,68,68,0.3)"}`, borderRadius: 8, padding: "6px 12px", fontSize: 12 }}>{msgExcl}</div>}
+            </div>
+
+            {/* Activas */}
+            <div style={S.cuentaCard}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 12, flexWrap: "wrap" }}>
+                <div style={{ fontSize: 14, fontWeight: 800 }}>Exclusiones activas <span style={{ color: "#64748b", fontWeight: 600 }}>({exclusiones.length})</span></div>
+                {exclusiones.length > 8 && <input style={{ ...S.formInput, width: 240, padding: "7px 12px", fontSize: 13 }} value={filtroExcl} onChange={e => setFiltroExcl(e.target.value)} placeholder="Filtrar…" />}
+              </div>
+              {exclusiones.length === 0 && <p style={{ color: "#64748b", fontSize: 13, textAlign: "center", padding: "18px 0", margin: 0 }}>No tienes exclusiones: todos los talleres ven tus piezas.</p>}
+              {exclusiones.length > 0 && visibles.length === 0 && <p style={{ color: "#64748b", fontSize: 13, textAlign: "center", padding: "12px 0", margin: 0 }}>Nada coincide con el filtro.</p>}
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                {grupos.filter(g => g.filas.length).map(g => (
+                  <div key={g.clave}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+                      <span style={{ fontSize: 11, fontWeight: 800, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em" }}>{g.icono} {g.titulo} · {g.filas.length}</span>
+                      {g.filas.length > 1 && <button onClick={() => quitarExclusiones(g.filas.map(e => e.id), `¿Quitar ${g.filas.length} exclusiones de "${g.titulo}"?`)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Quitar todas</button>}
+                    </div>
+                    {g.clave === "cp" ? (
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, maxHeight: 220, overflowY: "auto" }}>
+                        {g.filas.map(e => (
+                          <span key={e.id} title={e.detalle || ""} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 6px 5px 10px", borderRadius: 999, background: e.invalida ? "rgba(239,68,68,0.08)" : "rgba(168,85,247,0.1)", border: `1px solid ${e.invalida ? "rgba(239,68,68,0.3)" : "rgba(168,85,247,0.25)"}`, fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>
+                            {e.titulo}{e.detalle && <span style={{ color: "#94a3b8", fontWeight: 500, fontSize: 11 }}>{String(e.detalle).split(" · ")[0]}</span>}
+                            <button onClick={() => quitarExclusiones([e.id])} aria-label="Quitar" style={{ background: "rgba(255,255,255,0.06)", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 10, width: 18, height: 18, borderRadius: 999, lineHeight: "18px", padding: 0 }}>✕</button>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 260, overflowY: "auto" }}>
+                        {g.filas.map(e => (
+                          <div key={e.id} style={{ ...fila, borderColor: e.invalida ? "rgba(239,68,68,0.3)" : "rgba(255,255,255,0.06)" }}>
+                            <div style={{ minWidth: 0 }}>
+                              <div style={{ fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.titulo}</div>
+                              {e.detalle && <div style={{ fontSize: 11, color: e.invalida ? "#f87171" : "#94a3b8", marginTop: 2 }}>{e.invalida ? "⚠️ " : ""}{e.detalle}</div>}
+                            </div>
+                            <button onClick={() => quitarExclusiones([e.id])} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>Quitar</button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         );
+      }
 
       case "cuenta":
         return (
