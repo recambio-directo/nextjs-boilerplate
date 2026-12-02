@@ -272,28 +272,37 @@ export async function GET(request: NextRequest) {
 
   const stockIAMEnriquecido = stockIAM.map((pieza) => {
     const marcaPieza = normalizar(pieza.marca || "");
+    // Extraer palabras significativas de la marca (3+ chars) para comparación flexible
+    const palabrasMarcaPieza = marcaPieza.match(/[A-Z0-9]{3,}/g) || [];
     const infoEquivalencia = equivalenciasIAM.find((e) => {
       const refCoincide =
         normalizar(e.articulo_no) === normalizar(pieza.referencia);
+      if (!refCoincide) return false;
       const marcaEquivalencia = normalizar(e.marca);
-      const marcaCoincide =
-        marcaEquivalencia.includes(marcaPieza) ||
-        marcaPieza.includes(marcaEquivalencia);
-      return refCoincide && marcaCoincide;
+      // Coincidencia directa (includes)
+      if (marcaEquivalencia.includes(marcaPieza) || marcaPieza.includes(marcaEquivalencia)) return true;
+      // Coincidencia por palabras: si alguna palabra significativa de la marca de la pieza
+      // aparece en la marca de IPDA o viceversa
+      const palabrasMarcaEq = marcaEquivalencia.match(/[A-Z0-9]{3,}/g) || [];
+      return palabrasMarcaPieza.some((p) => palabrasMarcaEq.some((q) => p.includes(q) || q.includes(p)));
     });
+    // Fallback: si no encontró match por marca, buscar solo por referencia (primera coincidencia con gráfico)
+    const infoFinal = infoEquivalencia || equivalenciasIAM.find((e) =>
+      normalizar(e.articulo_no) === normalizar(pieza.referencia) && e.grafico
+    );
     // Construir URLs de imágenes desde los tokens de IPDA
     const imagenes: string[] = [];
-    if (infoEquivalencia?.grafico) {
-      imagenes.push(`/api/tecdoc-img?img=${encodeURIComponent(infoEquivalencia.grafico)}`);
+    if (infoFinal?.grafico) {
+      imagenes.push(`/api/tecdoc-img?img=${encodeURIComponent(infoFinal.grafico)}`);
     }
-    if (infoEquivalencia?.graficoLogo) {
-      imagenes.push(`/api/tecdoc-img?img=${encodeURIComponent(infoEquivalencia.graficoLogo)}`);
+    if (infoFinal?.graficoLogo) {
+      imagenes.push(`/api/tecdoc-img?img=${encodeURIComponent(infoFinal.graficoLogo)}`);
     }
 
     return {
       ...pieza,
-      marca_iam: infoEquivalencia?.marca || null,
-      descripcion_iam: infoEquivalencia?.descripcion || null,
+      marca_iam: infoFinal?.marca || null,
+      descripcion_iam: infoFinal?.descripcion || null,
       imagenes_tecdoc: imagenes.length > 0 ? imagenes : null,
     };
   });
