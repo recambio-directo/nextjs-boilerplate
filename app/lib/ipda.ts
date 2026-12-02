@@ -498,7 +498,7 @@ export async function buscarEquivalenciasIPDA(
       dlnrLista: null,
       groups: null,
       partial: false,
-      showAll: 0,
+      showAll: 1,
     });
 
     const refs = data?.refs;
