@@ -16,7 +16,7 @@ const CRONS = [
   { agencia: "CTT Express",      endpoint: "/api/ctt/cron",              trackingEndpoint: "/api/ctt/tracking" },
   { agencia: "GLS",              endpoint: "/api/gls/cron",              trackingEndpoint: "/api/gls/tracking" },
   { agencia: "Correos Express",  endpoint: "/api/correos-express/cron",  trackingEndpoint: "/api/correos-express/tracking" },
-  { agencia: "DHL",              endpoint: "/api/dhl/cron",              trackingEndpoint: "/api/dhl/tracking" },
+  { agencia: "DHL",              endpoint: "/api/dhl/cron-tracking",      trackingEndpoint: "/api/dhl/tracking" },
   { agencia: "Devoluciones",     endpoint: "/api/devolucion/crear-envio/cron",       trackingEndpoint: null },
 ];
 

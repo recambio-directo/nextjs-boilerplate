@@ -1,4 +1,5 @@
 import { soloInternoOAdmin } from "@/app/lib/seguridad";
+import { textoEsEntregado, textoEsPendienteRecogida, type EstadoRD } from "@/app/lib/estadoEnvio";
 // app/api/mrw/tracking/route.ts
 // Consulta el estado de un envío MRW por número de envío (albarán).
 //
@@ -7,8 +8,13 @@ import { soloInternoOAdmin } from "@/app/lib/seguridad";
 //   https://trackingservice.mrw.es/TrackingService.svc  →  operación GetEnvios (SOAP 1.1)
 // Usa el mismo usuario/contraseña de MRW (MRW_USERNAME / MRW_PASSWORD), franquicia y abonado.
 //
-// Si MRW no devuelve un estado claro → ok:false, y el cron deja el pedido como estaba
-// (antes se ponía "enviado" por defecto, lo que nunca marcaba entregas y pasaba "preparando" a "enviado").
+// Reglas (corregidas el 02/12/2026, los pedidos MRW salían "entregado" recién hechos):
+//   · Solo se usa el bloque <Seguimiento> cuyo <NumAlbaran> es ESTE envío. Antes, si no coincidía,
+//     se cogía el último bloque de la respuesta, que podía ser OTRO envío ya entregado.
+//   · "Entregado" solo si la DESCRIPCIÓN de MRW lo dice expresamente. <FechaEntrega> ya no basta:
+//     MRW la rellena también con la fecha prevista.
+//   · Pendiente de recogida / grabado → "preparando". Resto de estados conocidos → "enviado".
+//   · Si MRW no devuelve estado claro → ok:false y el cron deja el pedido como estaba.
 
 const TRACKING_URL = "https://trackingservice.mrw.es/TrackingService.svc/TrackingServices";
 const SOAP_ACTION = "http://tempuri.org/ITrackingService/GetEnvios";
@@ -22,14 +28,27 @@ function tag(xml: string, nombre: string): string {
   return (m?.[1] || "").trim();
 }
 
-function mapearEstado(estado: string, descripcion: string, fechaEntrega: string): string | null {
-  const d = `${estado} ${descripcion}`.toLowerCase();
-  if (d.includes("no entregad") || d.includes("devuelt") || d.includes("devoluc") || d.includes("incidencia") || d.includes("ausente")) {
-    return "enviado"; // sigue en curso (con incidencia), no entregado
-  }
-  if (d.includes("entregad") || fechaEntrega) return "entregado";
-  if (d.trim()) return "enviado"; // cualquier otro estado conocido de MRW = en manos de MRW
-  return null; // sin información → no tocar el pedido
+const soloAlfanum = (s: string) => s.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+
+function mapearEstadoMRW(estado: string, descripcion: string): EstadoRD | null {
+  const texto = descripcion || estado;
+  if (!texto.trim()) return null;                    // sin información → no tocar el pedido
+  if (textoEsEntregado(texto)) return "entregado";   // solo si MRW lo dice expresamente
+  if (textoEsPendienteRecogida(texto)) return "preparando";
+  return "enviado";                                  // recogido, en tránsito, en reparto, incidencia…
+}
+
+/** Elige el bloque <Seguimiento> de este envío. Nunca devuelve el de otro envío. */
+function elegirBloqueMRW(xml: string, numero: string): string {
+  const bloques = [...xml.matchAll(/<(?:\w+:)?Seguimiento(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?Seguimiento>/g)]
+    .map((m) => m[1])
+    .filter((b) => tag(b, "Estado") || tag(b, "EstadoDescripcion"));
+  const buscado = soloAlfanum(numero);
+  const propio = bloques.find((b) => soloAlfanum(tag(b, "NumAlbaran")) === buscado);
+  if (propio) return propio;
+  // Único bloque y sin número de albarán en la respuesta → es el consultado
+  if (bloques.length === 1 && !tag(bloques[0], "NumAlbaran")) return bloques[0];
+  return "";
 }
 
 async function llamarMRW(body: string): Promise<string> {
@@ -97,12 +116,7 @@ export async function POST(request: Request) {
 </s:Envelope>`;
 
     const xml = await llamarMRW(soapBody);
-
-    // Puede venir más de un <Seguimiento>; nos quedamos con el de este albarán (o el último)
-    const bloques = [...xml.matchAll(/<(?:\w+:)?Seguimiento(?:\s[^>]*)?>([\s\S]*?)<\/(?:\w+:)?Seguimiento>/g)]
-      .map((m) => m[1])
-      .filter((b) => tag(b, "Estado") || tag(b, "EstadoDescripcion"));
-    const bloque = bloques.find((b) => tag(b, "NumAlbaran").replace(/\s/g, "") === numero) || bloques[bloques.length - 1] || "";
+    const bloque = elegirBloqueMRW(xml, numero);
 
     const estadoMRW = tag(bloque, "Estado");
     const descripcion = tag(bloque, "EstadoDescripcion");
@@ -110,14 +124,14 @@ export async function POST(request: Request) {
     const horaEntrega = tag(bloque, "HoraEntrega");
     const mensaje = tag(xml, "MensajeSeguimiento") || tag(xml, "faultstring");
 
-    console.log(`MRW tracking ${numero}: estado="${estadoMRW}" desc="${descripcion}" entrega="${fechaEntrega} ${horaEntrega}" msg="${mensaje}"`);
+    console.log(`MRW tracking ${numero}: estado="${estadoMRW}" desc="${descripcion}" entrega="${fechaEntrega} ${horaEntrega}" msg="${mensaje}" bloque=${bloque ? "propio" : "NINGUNO"}`);
 
-    const estadoRD = mapearEstado(estadoMRW, descripcion, fechaEntrega);
+    const estadoRD = bloque ? mapearEstadoMRW(estadoMRW, descripcion) : null;
     if (!estadoRD) {
       return Response.json({
         ok: false,
         numeroEnvio: numero,
-        error: mensaje || "MRW no devolvió estado para este envío",
+        error: mensaje || (bloque ? "MRW no devolvió estado para este envío" : "La respuesta de MRW no trae este número de envío"),
       });
     }
 
@@ -127,6 +141,8 @@ export async function POST(request: Request) {
       estadoMRW,
       estadoRD,
       descripcion,
+      texto: descripcion || estadoMRW,
+      fechaEntrega: estadoRD === "entregado" ? fechaEntrega || null : null,
       fecha: [fechaEntrega, horaEntrega].filter(Boolean).join(" "),
     });
   } catch (error) {

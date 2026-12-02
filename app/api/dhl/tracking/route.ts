@@ -1,6 +1,7 @@
 // app/api/dhl/tracking/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { soloInternoOAdmin, accesoPedido } from "@/app/lib/seguridad";
+import { soloInternoOAdmin } from "@/app/lib/seguridad";
+import { textoEsEntregado, textoEsPendienteRecogida, type EstadoRD } from "@/app/lib/estadoEnvio";
 
 const DHL_USER = process.env.DHL_USER!;
 const DHL_KEY = process.env.DHL_KEY!;
@@ -21,33 +22,47 @@ async function getToken(): Promise<string | null> {
   }
 }
 
-// Mapear estado DHL España a estado interno RD
-function mapearEstado(data: any): string {
-  if (!data) return "preparando";
+// Mapear estado DHL España a estado interno RD (preparando / enviado / entregado).
+// Antes cualquier evento con la palabra "entrega" ("pendiente de entrega", "entrega prevista"…)
+// marcaba el pedido como entregado. Ahora solo cuenta un evento que diga ENTREGADO/DELIVERED.
+function textoEvento(ev: any): string {
+  return String(ev?.description || ev?.Description || ev?.statusDescription || ev?.status || ev?.StatusCode || "").trim();
+}
+function fechaEvento(ev: any): string {
+  return String(ev?.date || ev?.Date || ev?.timestamp || ev?.eventDate || "").trim();
+}
+
+function mapearEstado(data: any): { estadoRD: EstadoRD | null; texto: string; fechaEntrega: string | null } {
+  if (!data) return { estadoRD: null, texto: "", fechaEntrega: null };
 
   // DHL España API devuelve distintos formatos
   const eventos = data.events || data.Tracking?.Events || data.shipments?.[0]?.events || [];
 
   if (Array.isArray(eventos) && eventos.length > 0) {
-    for (const evento of eventos) {
-      const desc = (evento.description || evento.Description || evento.statusDescription || "").toLowerCase();
-      const status = (evento.status || evento.StatusCode || "").toLowerCase();
+    const entrega = eventos.find((ev: any) => {
+      const st = String(ev?.status || ev?.StatusCode || "").toLowerCase().trim();
+      return textoEsEntregado(textoEvento(ev)) || st === "delivered";
+    });
+    if (entrega) return { estadoRD: "entregado", texto: textoEvento(entrega), fechaEntrega: fechaEvento(entrega) || null };
 
-      if (desc.includes("entregado") || desc.includes("entrega") || desc.includes("delivered") ||
-          status.includes("delivered") || status === "ok") {
-        return "entregado";
-      }
+    // El más reciente: si traen fecha se ordena; si no, DHL los manda del más reciente al más antiguo
+    const conFecha = eventos.filter((ev: any) => Date.parse(fechaEvento(ev)));
+    const ultimo = conFecha.length === eventos.length
+      ? [...eventos].sort((a: any, b: any) => Date.parse(fechaEvento(b)) - Date.parse(fechaEvento(a)))[0]
+      : eventos[0];
+    const texto = textoEvento(ultimo);
+    if (eventos.every((ev: any) => textoEsPendienteRecogida(textoEvento(ev)))) {
+      return { estadoRD: "preparando", texto, fechaEntrega: null };
     }
-    // Si hay eventos pero ninguno es entrega → en tránsito
-    return "enviado";
+    return { estadoRD: "enviado", texto, fechaEntrega: null };
   }
 
-  // Fallback: comprobar campos de nivel superior
-  const estado = (data.Status || data.status || data.estadoEnvio || "").toLowerCase();
-  if (estado.includes("entregado") || estado.includes("delivered")) return "entregado";
-  if (estado.includes("tránsito") || estado.includes("transit") || estado.includes("reparto")) return "enviado";
-
-  return "preparando";
+  // Fallback: campos de nivel superior
+  const estado = String(data.Status || data.status || data.estadoEnvio || "").trim();
+  if (!estado) return { estadoRD: null, texto: "", fechaEntrega: null };
+  if (textoEsEntregado(estado)) return { estadoRD: "entregado", texto: estado, fechaEntrega: null };
+  if (textoEsPendienteRecogida(estado)) return { estadoRD: "preparando", texto: estado, fechaEntrega: null };
+  return { estadoRD: "enviado", texto: estado, fechaEntrega: null };
 }
 
 export async function GET(req: NextRequest) {
@@ -60,7 +75,7 @@ export async function GET(req: NextRequest) {
     if (!token) return NextResponse.json({ ok: false, error: "Error autenticación DHL" }, { status: 500 });
 
     const res = await fetch(
-      `${DHL_BASE}/track?id=${tracking}&idioma=es&show=both`,
+      `${DHL_BASE}/track?id=${encodeURIComponent(tracking)}&idioma=es&show=both`,
       {
         method: "GET",
         headers: {
@@ -76,9 +91,10 @@ export async function GET(req: NextRequest) {
     }
 
     const data = await res.json();
-    const estadoRD = mapearEstado(data);
+    const { estadoRD, texto, fechaEntrega } = mapearEstado(data);
+    if (!estadoRD) return NextResponse.json({ ok: false, error: "DHL no devolvió estado", data });
 
-    return NextResponse.json({ ok: true, estadoRD, data });
+    return NextResponse.json({ ok: true, estadoRD, texto, fechaEntrega, data });
 
   } catch (e: any) {
     console.error("Error DHL tracking:", e);

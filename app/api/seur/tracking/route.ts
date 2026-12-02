@@ -1,10 +1,13 @@
-import { soloInternoOAdmin, accesoPedido } from "@/app/lib/seguridad";
+import { soloInternoOAdmin } from "@/app/lib/seguridad";
+import { textoEsEntregado, textoEsPendienteRecogida, type EstadoRD } from "@/app/lib/estadoEnvio";
 // app/api/seur/tracking/route.ts
-// Consulta el estado de una recogida/envío SEUR
-
-// Reutiliza la misma cache de token que crear-envio
-// En Next.js cada route.ts tiene su propio módulo, así que duplicamos
-// la lógica del token aquí también (es pequeña)
+// Consulta el estado de una recogida/envío SEUR (método seguimiento_todas_situaciones).
+//
+// Reglas (corregidas el 02/12/2026):
+//   · Sin situaciones todavía → "preparando" (antes salía "enviado" sin que SEUR hubiera recogido nada).
+//   · "Entregado" solo si alguna situación lo dice expresamente ("ENTREGADO", "ENTREGA EFECTUADA").
+//     Ya no se usa el código "101" a ciegas ni textos como "No entregado" cuentan como entrega.
+//   · Pendiente de recogida / grabado → "preparando". Resto → "enviado".
 
 let cachedToken: string | null = null;
 let tokenExpiresAt: number = 0;
@@ -34,19 +37,34 @@ async function getSeurToken(): Promise<string> {
   return cachedToken!;
 }
 
-// Mapear estados SEUR → estados internos RD
-function mapearEstado(situaciones: any[]): string {
-  if (!situaciones || situaciones.length === 0) return "enviado";
-  // Tomar el último estado
-  const ultimo = situaciones[situaciones.length - 1];
-  const desc = (ultimo.description || ultimo.situationDescription || "").toLowerCase();
-  const code = String(ultimo.situationCode || ultimo.code || "");
+const descSituacion = (s: any) => String(s?.description || s?.situationDescription || s?.situation || "").trim();
+const fechaSituacion = (s: any) => String(s?.date || s?.situationDate || "").trim();
+const horaSituacion = (s: any) => String(s?.time || s?.situationTime || "").trim();
 
-  if (desc.includes("entregad") || desc.includes("delivered") || code === "101") return "entregado";
-  if (desc.includes("repartid") || desc.includes("salida reparto") || code === "400") return "enviado";
-  if (desc.includes("recogid") || desc.includes("en tr") || code === "200") return "preparando";
-  if (desc.includes("incidencia") || desc.includes("intento")) return "enviado";
-  return "enviado";
+function ordenSituacion(s: any): number {
+  const f = fechaSituacion(s);
+  const h = horaSituacion(s) || "00:00";
+  let m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(f);
+  if (m) return Date.parse(`${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}T${h.slice(0, 5)}:00Z`) || 0;
+  m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f);
+  if (m) return Date.parse(`${m[1]}-${m[2]}-${m[3]}T${h.slice(0, 5)}:00Z`) || 0;
+  return Date.parse(f) || 0;
+}
+
+function mapearEstado(situaciones: any[]): { estadoRD: EstadoRD; ultima: any; entrega: any } {
+  if (!situaciones || situaciones.length === 0) return { estadoRD: "preparando", ultima: null, entrega: null };
+  // Ordenar por fecha/hora si la traen; si no, se respeta el orden de SEUR
+  const conIndice = situaciones.map((s, i) => ({ s, i, t: ordenSituacion(s) }));
+  conIndice.sort((a, b) => (a.t && b.t ? a.t - b.t : a.i - b.i));
+  const lista = conIndice.map((x) => x.s);
+  const ultima = lista[lista.length - 1];
+
+  const entrega = lista.find((s) => textoEsEntregado(descSituacion(s)));
+  if (entrega) return { estadoRD: "entregado", ultima: entrega, entrega };
+
+  const texto = descSituacion(ultima);
+  if (!texto || textoEsPendienteRecogida(texto)) return { estadoRD: "preparando", ultima, entrega: null };
+  return { estadoRD: "enviado", ultima, entrega: null };
 }
 
 export async function POST(request: Request) {
@@ -60,7 +78,7 @@ export async function POST(request: Request) {
 
     const token = await getSeurToken();
 
-    // Buscar por referencia del pedido (más fiable que el collectionRef para seguimiento)
+    // Buscar por referencia del pedido (es la "ref" que se manda al crear la recogida)
     const ref = referencia || collectionRef;
     const refType = referencia ? "REFERENCE" : "COLLECTION_REF";
 
@@ -71,35 +89,40 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`,
       },
+      cache: "no-store",
     });
 
     const rawText = await res.text();
     console.log("SEUR tracking response:", rawText.substring(0, 300));
 
     if (!res.ok) {
-      return Response.json({ ok: false, error: `SEUR tracking error ${res.status}`, rawResponse: rawText }, { status: 400 });
+      return Response.json({ ok: false, error: `SEUR tracking error ${res.status}`, rawResponse: rawText.substring(0, 1000) }, { status: 400 });
     }
 
-    const data = JSON.parse(rawText);
+    let data: any = null;
+    try { data = JSON.parse(rawText); } catch { data = null; }
+    if (!data) return Response.json({ ok: false, error: "SEUR devolvió una respuesta no válida" }, { status: 400 });
 
-    // La respuesta puede ser array o objeto con expeditions
-    const expeditions = data.expeditions || data.expedition || (Array.isArray(data) ? data : [data]);
-    const expedicion = expeditions[0] || {};
+    // La respuesta puede ser array o objeto con expeditions (o dentro de data)
+    const raiz = data.data ?? data;
+    const expeditions = raiz.expeditions || raiz.expedition || (Array.isArray(raiz) ? raiz : [raiz]);
+    const expedicion = (Array.isArray(expeditions) ? expeditions[0] : expeditions) || {};
     const situaciones = expedicion.situations || expedicion.situationList || [];
 
-    const estadoRD = mapearEstado(situaciones);
-    const ultimaSituacion = situaciones[situaciones.length - 1] || {};
+    const { estadoRD, ultima, entrega } = mapearEstado(situaciones);
+    const texto = ultima ? descSituacion(ultima) : "Pendiente de recogida (sin situaciones en SEUR)";
 
     return Response.json({
       ok: true,
       collectionRef,
       referencia: ref,
-      estadoSeur: ultimaSituacion.description || ultimaSituacion.situationDescription || "",
+      estadoSeur: texto,
       estadoRD,
-      fecha: ultimaSituacion.date || ultimaSituacion.situationDate || "",
-      hora: ultimaSituacion.time || ultimaSituacion.situationTime || "",
-      esIncidencia: (ultimaSituacion.description || "").toLowerCase().includes("incidencia"),
-      rawResponse: rawText,
+      texto,
+      fechaEntrega: entrega ? fechaSituacion(entrega) || null : null,
+      fecha: ultima ? fechaSituacion(ultima) : "",
+      hora: ultima ? horaSituacion(ultima) : "",
+      esIncidencia: texto.toLowerCase().includes("incidencia"),
     });
 
   } catch (error) {

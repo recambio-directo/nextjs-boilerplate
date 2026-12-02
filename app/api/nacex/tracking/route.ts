@@ -1,4 +1,5 @@
-import { soloInternoOAdmin, accesoPedido } from "@/app/lib/seguridad";
+import { soloInternoOAdmin } from "@/app/lib/seguridad";
+import { textoEsEntregado, type EstadoRD } from "@/app/lib/estadoEnvio";
 // app/api/nacex/tracking/route.ts
 // Consulta el estado de un envío NACEX usando getEstadoExpedicion3
 // (origen + albarán + código postal destino). Documentación:
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
 
     const url = `${baseUrl}?method=getEstadoExpedicion3&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}&data=${encodeURIComponent(dataString)}`;
 
-    const response = await fetch(url, { method: "GET" });
+    const response = await fetch(url, { method: "GET", cache: "no-store" });
     const rawText = await response.text();
 
     // Formato esperado:
@@ -56,23 +57,30 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
-    // Mapear estado NACEX -> estado interno RD (mismo patrón que MRW)
-    function mapearEstado(estado: string): string {
-      const e = estado.toUpperCase();
+    // Mapear estado NACEX -> estado interno RD (preparando / enviado / entregado)
+    //   OK = entregado · RECOGIDO, TRANSITO, REPARTO, INCIDENCIA = en manos de NACEX · resto = pendiente de recogida
+    //   ANULADA → null (no se toca el pedido)
+    function mapearEstado(estado: string, observaciones: string): EstadoRD | null {
+      const e = estado.toUpperCase().trim();
       if (e === "OK") return "entregado";
-      if (e === "REPARTO" || e === "TRANSITO") return "en_transito";
-      if (e === "RECOGIDO") return "recogido";
-      if (e === "INCIDENCIA") return "incidencia";
-      return "en_transito";
+      if (e.includes("ANUL")) return null;
+      if (["RECOGIDO", "TRANSITO", "REPARTO", "INCIDENCIA"].includes(e)) return "enviado";
+      if (textoEsEntregado(observaciones)) return "entregado";
+      return "preparando";
     }
 
-    const estadoRD = mapearEstado(estadoNacex);
+    const estadoRD = mapearEstado(estadoNacex, partes[3] || "");
+    if (!estadoRD) {
+      return Response.json({ ok: false, error: `NACEX: expedición en estado ${estadoNacex}`, rawResponse: rawText });
+    }
 
     return Response.json({
       ok: true,
       localizador,
       estadoNacex,
       estadoRD,
+      texto: [estadoNacex, partes[3]].filter(Boolean).join(" — "),
+      fechaEntrega: estadoRD === "entregado" ? (partes[1] || null) : null,
       observaciones: partes[3] || "",
       fecha: partes[1] || "",
       hora: partes[2] || "",

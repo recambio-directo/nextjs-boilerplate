@@ -1,19 +1,21 @@
 // app/api/gls/tracking/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { soloInternoOAdmin, accesoPedido } from "@/app/lib/seguridad";
+import { soloInternoOAdmin } from "@/app/lib/seguridad";
+import { textoEsEntregado, textoEsPendienteRecogida, type EstadoRD } from "@/app/lib/estadoEnvio";
 
 const GLS_URL  = "https://ws-customer.gls-spain.es/b2b.asmx";
 const GLS_GUID = process.env.GLS_GUID || "";
 
-// Mapear codEstado GLS a estado interno RD
-// GLS Spain: 0=sin info, 1=grabado, 2=en tránsito, 3=en reparto, 7=entregado, 8=incidencia
-function mapearEstado(codEstado: string | null): string {
-  if (!codEstado) return "preparando";
+// Mapear el estado GLS a estado interno RD (preparando / enviado / entregado).
+// GLS Spain (GetExpCli): codestado 7 = ENTREGADO; -10/-1/0/1 = grabado / pendiente de recogida;
+// el resto (tránsito, delegación destino, reparto, incidencia…) = en manos de GLS.
+// "Entregado" exige el código 7 y que el texto de GLS no diga lo contrario.
+function mapearEstado(codEstado: string | null, texto: string): EstadoRD | null {
+  if (codEstado === null || codEstado === "") return null; // sin información → no tocar
   const cod = codEstado.trim();
-  if (cod === "7") return "entregado";
-  if (["2", "3", "5", "6"].includes(cod)) return "enviado";
-  if (["0", "1"].includes(cod)) return "preparando";
-  return "enviado"; // incidencia u otro = sigue en tránsito
+  if (cod === "7") return !texto || textoEsEntregado(texto) ? "entregado" : "enviado";
+  if (["-10", "-1", "0", "1"].includes(cod) || textoEsPendienteRecogida(texto)) return "preparando";
+  return "enviado";
 }
 
 export async function POST(req: NextRequest) {
@@ -38,14 +40,24 @@ export async function POST(req: NextRequest) {
       method: "POST",
       headers: { "Content-Type": "text/xml; charset=UTF-8" },
       body: xml,
+      cache: "no-store",
     });
 
     const rawText = await res.text();
 
-    const codEstadoMatch = rawText.match(/<codestado>([\s\S]*?)<\/codestado>/);
-    const codEstado = codEstadoMatch?.[1]?.trim() || null;
+    // Puede venir el historial completo: nos quedamos con el último <codestado>/<estado>
+    const codigos = [...rawText.matchAll(/<codestado>([\s\S]*?)<\/codestado>/gi)].map((m) => m[1].trim());
+    const textos = [...rawText.matchAll(/<estado>([\s\S]*?)<\/estado>/gi)].map((m) => m[1].trim());
+    // Si en el historial aparece el código 7 (ENTREGADO) se usa ese; si no, el último
+    const iEntregado = codigos.indexOf("7");
+    const i = iEntregado >= 0 ? iEntregado : codigos.length - 1;
+    const codEstado = i >= 0 ? codigos[i] : null;
+    const texto = (textos.length === codigos.length ? textos[i] : textos[textos.length - 1]) || "";
 
-    const estadoRD = mapearEstado(codEstado);
+    const estadoRD = mapearEstado(codEstado, texto);
+    if (!estadoRD) {
+      return NextResponse.json({ ok: false, codbarras, error: "GLS no devolvió estado", raw: rawText.substring(0, 600) });
+    }
 
     const trackingUrl = `https://mygls.gls-spain.es/es/seguimiento?referencia=${codbarras}`;
 
@@ -54,6 +66,8 @@ export async function POST(req: NextRequest) {
       codbarras,
       codEstado,
       estadoRD,
+      texto: texto || `código ${codEstado}`,
+      fechaEntrega: null,
       trackingUrl,
       raw: rawText.substring(0, 600),
     });
