@@ -121,9 +121,24 @@ async function buscarStockIAM(
     return [];
   }
   const piezas = (data as PiezaPublicada[]) || [];
+  // Filtrar por referencia Y marca para evitar cruzar piezas distintas
+  // que coinciden en número de referencia pero son de marcas diferentes
+  // Ej: FISPA 110025 (filtro) vs AMC 110025 (soporte de goma)
   return piezas.filter((pieza) => {
     const refPieza = normalizar(pieza.referencia);
-    return equivalencias.some((eq) => normalizar(eq.articulo_no) === refPieza);
+    const marcaPieza = (pieza.marca || "").toUpperCase();
+    const tokensPieza = marcaPieza.split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
+    const marcaPiezaNorm = normalizar(pieza.marca || "");
+    return equivalencias.some((eq) => {
+      if (normalizar(eq.articulo_no) !== refPieza) return false;
+      // Comprobar que la marca también coincide
+      const marcaEqNorm = normalizar(eq.marca);
+      // Coincidencia directa
+      if (marcaEqNorm.includes(marcaPiezaNorm) || marcaPiezaNorm.includes(marcaEqNorm)) return true;
+      // Coincidencia por tokens
+      const tokensEq = (eq.marca || "").toUpperCase().split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
+      return tokensPieza.some((p: string) => tokensEq.some((q: string) => p.includes(q) || q.includes(p)));
+    });
   });
 }
 
