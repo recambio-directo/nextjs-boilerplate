@@ -346,28 +346,28 @@ export default function AsistentePage() {
   /*  RENDER                                                       */
   /* ══════════════════════════════════════════════════════════════ */
   return (
-    <div style={{ display: "flex", height: "calc(100dvh - 130px)", background: "#020617", color: "#e2e8f0", fontFamily: "inherit", overflow: "hidden" }}>
+    <div style={{ display: "flex", height: "calc(100dvh - 130px)", background: "#EEF2F7", color: "#1E293B", fontFamily: "inherit", overflow: "hidden" }}>
 
       {/* ── Sidebar: historial ────────────────────────────────── */}
       {(!isMobile || sidebarAbierta) && (
         <aside style={{
           width: isMobile ? "100%" : 280,
           minWidth: isMobile ? undefined : 280,
-          background: "#0b1120",
-          borderRight: "1px solid #1e293b",
+          background: "#FFFFFF",
+          borderRight: "1px solid #E2E8F0",
           display: "flex",
           flexDirection: "column",
           position: isMobile ? "fixed" : "relative",
           inset: isMobile ? "72px 0 0 0" : undefined,
           zIndex: isMobile ? 100 : undefined,
         }}>
-          <div style={{ padding: "16px 14px", borderBottom: "1px solid #1e293b" }}>
+          <div style={{ padding: "16px 14px", borderBottom: "1px solid #E2E8F0" }}>
             <button
               type="button"
               onClick={nuevaConsulta}
               style={{
-                width: "100%", padding: "12px 14px", border: "1px solid #334155", borderRadius: 12,
-                background: "rgba(37,99,235,0.1)", color: "#93c5fd", cursor: "pointer",
+                width: "100%", padding: "12px 14px", border: "1px solid #E2E8F0", borderRadius: 12,
+                background: "rgba(37,99,235,0.1)", color: "#1D4ED8", cursor: "pointer",
                 fontWeight: 700, fontSize: 14, fontFamily: "inherit",
                 display: "flex", alignItems: "center", gap: 8,
               }}
@@ -397,7 +397,7 @@ export default function AsistentePage() {
                   borderLeft: consultaActiva === c.id ? "3px solid #3b82f6" : "3px solid transparent",
                 }}
               >
-                <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: consultaActiva === c.id ? "#93c5fd" : "#cbd5e1", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: consultaActiva === c.id ? "#1D4ED8" : "#334155", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {c.titulo}
                 </p>
                 <p style={{ margin: "2px 0 0", fontSize: 11, color: "#64748b" }}>
@@ -408,7 +408,7 @@ export default function AsistentePage() {
           </div>
 
           {restantes !== null && (
-            <div style={{ padding: "12px 16px", borderTop: "1px solid #1e293b", fontSize: 12, color: "#64748b" }}>
+            <div style={{ padding: "12px 16px", borderTop: "1px solid #E2E8F0", fontSize: 12, color: "#64748b" }}>
               Consultas de hoy: {40 - restantes} de 40
             </div>
           )}
@@ -422,7 +422,7 @@ export default function AsistentePage() {
         {isMobile && (
           <div style={{ padding: "10px 16px 0", flexShrink: 0 }}>
             <button type="button" onClick={() => setSidebarAbierta(!sidebarAbierta)}
-              style={{ background: "none", border: "none", color: "#cbd5e1", cursor: "pointer", fontSize: 20, padding: 4 }}>
+              style={{ background: "none", border: "none", color: "#334155", cursor: "pointer", fontSize: 20, padding: 4 }}>
               ☰
             </button>
           </div>
@@ -436,10 +436,10 @@ export default function AsistentePage() {
             {esNueva && (
               <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 28 }}>
                 <div style={{ textAlign: "center" }}>
-                  <h1 style={{ margin: 0, fontSize: isMobile ? 22 : 28, fontWeight: 800, color: "#fff" }}>
+                  <h1 style={{ margin: 0, fontSize: isMobile ? 22 : 28, fontWeight: 800, color: "#0F172A" }}>
                     ¿Qué pieza necesitas?
                   </h1>
-                  <p style={{ margin: "8px 0 0", fontSize: 15, color: "#94a3b8", maxWidth: 500, marginInline: "auto" }}>
+                  <p style={{ margin: "8px 0 0", fontSize: 15, color: "#64748B", maxWidth: 500, marginInline: "auto" }}>
                     Dime la matrícula, el bastidor o una referencia y te busco las piezas disponibles en stock.
                   </p>
                 </div>
@@ -455,10 +455,10 @@ export default function AsistentePage() {
                         setTimeout(() => entradaRef.current?.focus(), 50);
                       }}
                       style={{
-                        background: "#0f1d3d", border: "1px solid #1e3a8a", borderRadius: 12,
+                        background: "#FFFFFF", border: "1px solid #1e3a8a", borderRadius: 12,
                         padding: "14px 20px", cursor: "pointer", fontFamily: "inherit",
                         display: "flex", alignItems: "center", gap: 8,
-                        color: "#bfdbfe", fontWeight: 600, fontSize: 14,
+                        color: "#1E40AF", fontWeight: 600, fontSize: 14,
                       }}
                     >
                       <span>{s.icono}</span> {s.texto}
@@ -472,8 +472,8 @@ export default function AsistentePage() {
                     <button key={s} type="button"
                       onClick={() => (s.includes("1234ABC") || s.includes("esta referencia") ? setTexto(s) : enviar(s))}
                       style={{
-                        textAlign: "left", background: "#0b1736", border: "1px solid #1e293b",
-                        color: "#cbd5e1", borderRadius: 12, padding: "12px 16px",
+                        textAlign: "left", background: "#FFFFFF", border: "1px solid #E2E8F0",
+                        color: "#334155", borderRadius: 12, padding: "12px 16px",
                         fontSize: 14, fontWeight: 500, cursor: "pointer", fontFamily: "inherit",
                       }}
                     >
@@ -492,17 +492,17 @@ export default function AsistentePage() {
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <div style={{
                         width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                        background: p.completado ? "#16a34a" : "#1e293b", color: p.completado ? "#fff" : "#64748b",
+                        background: p.completado ? "#16a34a" : "#FFFFFF", color: p.completado ? "#fff" : "#64748b",
                         fontSize: 12, fontWeight: 700,
                       }}>
                         {p.completado ? "✓" : (i + 1)}
                       </div>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: p.completado ? "#86efac" : "#64748b", whiteSpace: "nowrap" }}>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: p.completado ? "#15803D" : "#64748b", whiteSpace: "nowrap" }}>
                         {p.label}
                       </span>
                     </div>
                     {i < pasos.length - 1 && (
-                      <div style={{ width: 32, height: 1, background: "#334155", margin: "0 8px" }} />
+                      <div style={{ width: 32, height: 1, background: "#E2E8F0", margin: "0 8px" }} />
                     )}
                   </div>
                 ))}
@@ -511,11 +511,11 @@ export default function AsistentePage() {
 
             {/* Tarjeta de vehículo */}
             {vehiculo && (
-              <div style={{ background: "#0b1736", border: "1px solid #1e293b", borderRadius: 14, padding: "14px 18px", display: "flex", alignItems: "center", gap: 14 }}>
+              <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "14px 18px", display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{ width: 42, height: 42, borderRadius: 10, background: "rgba(37,99,235,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🚗</div>
                 <div>
-                  <p style={{ margin: 0, fontWeight: 700, color: "#fff", fontSize: 15 }}>{vehiculo.nombre}</p>
-                  {vehiculo.detalle && <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>{vehiculo.detalle}</p>}
+                  <p style={{ margin: 0, fontWeight: 700, color: "#0F172A", fontSize: 15 }}>{vehiculo.nombre}</p>
+                  {vehiculo.detalle && <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>{vehiculo.detalle}</p>}
                 </div>
               </div>
             )}
@@ -530,15 +530,15 @@ export default function AsistentePage() {
               ) : (
                 <div key={i} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   {m.texto && (
-                    <div style={{ fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap", wordBreak: "break-word", color: m.error ? "#fca5a5" : "#e2e8f0" }}>
+                    <div style={{ fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap", wordBreak: "break-word", color: m.error ? "#B91C1C" : "#1E293B" }}>
                       {limpiarTexto(m.texto)}
                     </div>
                   )}
                   {/* Bloques de productos como tabla */}
                   {(m.bloques || []).map((b, j) => (
-                    <section key={j} aria-label={b.titulo} style={{ background: "#0b1736", border: "1px solid #1e293b", borderRadius: 14, overflow: "hidden" }}>
-                      <div style={{ padding: "12px 16px", borderBottom: "1px solid #1e293b", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "#fff" }}>{b.titulo}</p>
+                    <section key={j} aria-label={b.titulo} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, overflow: "hidden" }}>
+                      <div style={{ padding: "12px 16px", borderBottom: "1px solid #E2E8F0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: "#0F172A" }}>{b.titulo}</p>
                         <span style={{ fontSize: 12, color: "#64748b" }}>{b.items.length} resultados</span>
                       </div>
 
@@ -546,36 +546,36 @@ export default function AsistentePage() {
                       <div style={{ overflowX: "auto" }}>
                         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                           <thead>
-                            <tr style={{ background: "rgba(255,255,255,0.03)" }}>
-                              <th style={{ padding: "10px 14px", textAlign: "left", fontWeight: 700, color: "#94a3b8", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Marca / Ref.</th>
-                              <th style={{ padding: "10px 14px", textAlign: "left", fontWeight: 700, color: "#94a3b8", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Proveedor</th>
-                              <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 700, color: "#94a3b8", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Uds</th>
-                              <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#94a3b8", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Precio</th>
-                              <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 700, color: "#94a3b8", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}></th>
+                            <tr style={{ background: "rgba(15,23,42,0.03)" }}>
+                              <th style={{ padding: "10px 14px", textAlign: "left", fontWeight: 700, color: "#64748B", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Marca / Ref.</th>
+                              <th style={{ padding: "10px 14px", textAlign: "left", fontWeight: 700, color: "#64748B", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Proveedor</th>
+                              <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 700, color: "#64748B", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Uds</th>
+                              <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 700, color: "#64748B", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>Precio</th>
+                              <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 700, color: "#64748B", fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}></th>
                             </tr>
                           </thead>
                           <tbody>
                             {b.items.map((p) => {
                               const estado = anadidos[p.id];
                               return (
-                                <tr key={p.id} style={{ borderTop: "1px solid #1e293b" }}>
+                                <tr key={p.id} style={{ borderTop: "1px solid #E2E8F0" }}>
                                   <td style={{ padding: "12px 14px", verticalAlign: "top" }}>
-                                    <p style={{ margin: 0, fontWeight: 700, color: "#fff", fontSize: 14 }}>
+                                    <p style={{ margin: 0, fontWeight: 700, color: "#0F172A", fontSize: 14 }}>
                                       {p.marca || "Sin marca"}
-                                      {p.tipo === "OEM" && <span style={{ marginLeft: 6, fontSize: 10, color: "#93c5fd", background: "#0f2a5c", padding: "2px 6px", borderRadius: 6, verticalAlign: "middle" }}>OEM</span>}
+                                      {p.tipo === "OEM" && <span style={{ marginLeft: 6, fontSize: 10, color: "#1D4ED8", background: "#E7EDF9", padding: "2px 6px", borderRadius: 6, verticalAlign: "middle" }}>OEM</span>}
                                     </p>
-                                    <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>{p.referencia}</p>
+                                    <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>{p.referencia}</p>
                                     {p.descripcion && <p style={{ margin: "1px 0 0", fontSize: 11, color: "#64748b" }}>{p.descripcion}</p>}
                                   </td>
                                   <td style={{ padding: "12px 14px", verticalAlign: "top" }}>
-                                    <p style={{ margin: 0, fontSize: 13, color: "#cbd5e1" }}>{p.proveedor_nombre}</p>
+                                    <p style={{ margin: 0, fontSize: 13, color: "#334155" }}>{p.proveedor_nombre}</p>
                                     {p.poblacion && <p style={{ margin: "1px 0 0", fontSize: 11, color: "#64748b" }}>{p.poblacion}</p>}
                                   </td>
-                                  <td style={{ padding: "12px 14px", textAlign: "center", verticalAlign: "top", color: "#cbd5e1", fontWeight: 600 }}>
+                                  <td style={{ padding: "12px 14px", textAlign: "center", verticalAlign: "top", color: "#334155", fontWeight: 600 }}>
                                     {p.stock}
                                   </td>
                                   <td style={{ padding: "12px 14px", textAlign: "right", verticalAlign: "top" }}>
-                                    <p style={{ margin: 0, fontWeight: 800, color: "#fff", fontSize: 14 }}>{euros(p.precio)}</p>
+                                    <p style={{ margin: 0, fontWeight: 800, color: "#0F172A", fontSize: 14 }}>{euros(p.precio)}</p>
                                     <p style={{ margin: 0, fontSize: 10, color: "#64748b" }}>sin IVA</p>
                                   </td>
                                   <td style={{ padding: "12px 14px", textAlign: "center", verticalAlign: "top" }}>
@@ -584,7 +584,7 @@ export default function AsistentePage() {
                                       style={{
                                         border: "none", borderRadius: 8, padding: "8px 14px", cursor: estado === "ok" ? "default" : "pointer",
                                         fontWeight: 700, fontSize: 12, fontFamily: "inherit", color: "#fff", whiteSpace: "nowrap",
-                                        background: estado === "ok" ? "#14532d" : estado === "error" ? "#7f1d1d" : "#16a34a",
+                                        background: estado === "ok" ? "#E7F9EE" : estado === "error" ? "#7f1d1d" : "#16a34a",
                                       }}
                                     >
                                       {estado === "ok" ? "✓ Añadida" : estado === "cargando" ? "…" : estado === "error" ? "Reintentar" : "Añadir"}
@@ -604,7 +604,7 @@ export default function AsistentePage() {
 
             {/* Indicador de carga */}
             {cargando && (
-              <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#94a3b8", fontSize: 14, padding: "8px 0" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#64748B", fontSize: 14, padding: "8px 0" }}>
                 <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#3b82f6", display: "inline-block", animation: "pulse 1.5s infinite" }} />
                 Buscando en el catálogo y en el stock…
               </div>
@@ -618,14 +618,14 @@ export default function AsistentePage() {
         {cesta.unidades > 0 && (
           <div style={{
             display: "flex", alignItems: "center", gap: 10, padding: "10px 20px",
-            background: recienAnadida ? "#14532d" : "#052e1a", borderTop: "1px solid #166534",
+            background: recienAnadida ? "#BBF7D0" : "#ECFDF3", borderTop: "1px solid #166534",
             transition: "background 0.4s", flexShrink: 0,
           }}>
             <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "#fff" }}>
+              <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "#0F172A" }}>
                 {recienAnadida ? "¡Añadida! " : ""}{cesta.unidades} {cesta.unidades === 1 ? "pieza" : "piezas"} en tu cesta
               </p>
-              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#86efac" }}>{euros(cesta.total)} sin IVA ni portes</p>
+              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#15803D" }}>{euros(cesta.total)} sin IVA ni portes</p>
             </div>
             <Link href="/checkout"
               style={{ flexShrink: 0, background: "#16a34a", color: "#fff", textDecoration: "none", fontWeight: 800, fontSize: 13, borderRadius: 10, padding: "12px 16px", display: "flex", alignItems: "center" }}>
@@ -635,26 +635,26 @@ export default function AsistentePage() {
         )}
 
         {/* Entrada */}
-        <div style={{ padding: "12px 20px", borderTop: "1px solid #1e293b", background: "#020617", flexShrink: 0 }}>
+        <div style={{ padding: "12px 20px", borderTop: "1px solid #E2E8F0", background: "#EEF2F7", flexShrink: 0 }}>
           {!disponible && (
-            <div style={{ background: "#2a1d05", border: "1px solid #78350f", color: "#fde68a", borderRadius: 10, padding: 10, fontSize: 13, marginBottom: 10 }}>
+            <div style={{ background: "#F9F2E7", border: "1px solid #78350f", color: "#92400E", borderRadius: 10, padding: 10, fontSize: 13, marginBottom: 10 }}>
               El asistente no está disponible en este momento.
             </div>
           )}
           <form onSubmit={e => { e.preventDefault(); enviar(); }}
-            style={{ display: "flex", flexDirection: "column", gap: 0, background: "#0b1736", border: "1px solid #334155", borderRadius: 14, padding: "10px 10px 10px 16px", maxWidth: 900, marginInline: "auto" }}>
+            style={{ display: "flex", flexDirection: "column", gap: 0, background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "10px 10px 10px 16px", maxWidth: 900, marginInline: "auto" }}>
             {imagenPreview && (
               <div style={{ position: "relative", display: "inline-block", marginBottom: 8, maxWidth: 180 }}>
                 <img src={imagenPreview} alt="Vista previa" style={{ maxWidth: 180, maxHeight: 120, borderRadius: 8, display: "block" }} />
                 <button type="button" onClick={() => setImagenPreview(null)}
-                  style={{ position: "absolute", top: -6, right: -6, width: 22, height: 22, borderRadius: "50%", background: "#ef4444", border: "2px solid #0b1736", color: "#fff", fontSize: 12, fontWeight: 900, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>✕</button>
+                  style={{ position: "absolute", top: -6, right: -6, width: 22, height: 22, borderRadius: "50%", background: "#ef4444", border: "2px solid #E2E8F0", color: "#fff", fontSize: 12, fontWeight: 900, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>✕</button>
               </div>
             )}
             <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
               <input ref={archivoRef} type="file" accept="image/*" onChange={seleccionarImagen} style={{ display: "none" }} />
               <button type="button" aria-label="Adjuntar imagen" onClick={() => archivoRef.current?.click()} disabled={!disponible}
                 style={{ width: 40, height: 40, flexShrink: 0, border: "none", borderRadius: 10, background: imagenPreview ? "rgba(37,99,235,0.2)" : "transparent", cursor: disponible ? "pointer" : "default", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={imagenPreview ? "#60a5fa" : "#64748b"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" /></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={imagenPreview ? "#2563EB" : "#64748b"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" /></svg>
               </button>
               <textarea
                 ref={entradaRef}
@@ -664,7 +664,7 @@ export default function AsistentePage() {
                 onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } }}
                 placeholder="Matrícula, bastidor, referencia o describe la avería…"
                 disabled={!disponible}
-                style={{ flex: 1, minWidth: 0, resize: "none", background: "transparent", border: "none", outline: "none", color: "#e2e8f0", fontFamily: "inherit", fontSize: 15, lineHeight: 1.5 }}
+                style={{ flex: 1, minWidth: 0, resize: "none", background: "transparent", border: "none", outline: "none", color: "#1E293B", fontFamily: "inherit", fontSize: 15, lineHeight: 1.5 }}
               />
               <button type="submit" aria-label="Enviar consulta" disabled={cargando || (!texto.trim() && !imagenPreview) || !disponible}
                 style={{

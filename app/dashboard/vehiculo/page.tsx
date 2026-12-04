@@ -159,7 +159,7 @@ function ArbolCategorias({
                 }
               }}
               onMouseEnter={(e) => {
-                if (!seleccionado) e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                if (!seleccionado) e.currentTarget.style.background = "rgba(15,23,42,0.036)";
               }}
               onMouseLeave={(e) => {
                 if (!seleccionado) e.currentTarget.style.background = "transparent";
@@ -177,7 +177,7 @@ function ArbolCategorias({
                 <span style={{ width: "16px", flexShrink: 0 }} />
               )}
               <span style={{
-                color: seleccionado ? "#93c5fd" : esRaiz ? "#e2e8f0" : "#cbd5e1",
+                color: seleccionado ? "#1D4ED8" : esRaiz ? "#1E293B" : "#334155",
                 fontSize: esRaiz ? "14px" : "13px",
                 fontWeight: seleccionado ? 700 : esRaiz ? 600 : 500,
                 flex: 1,
@@ -226,7 +226,7 @@ function ArbolCategorias({
                         });
                       }}
                       onMouseEnter={(e) => {
-                        if (!genSeleccionado) e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                        if (!genSeleccionado) e.currentTarget.style.background = "rgba(15,23,42,0.036)";
                       }}
                       onMouseLeave={(e) => {
                         if (!genSeleccionado) e.currentTarget.style.background = "transparent";
@@ -234,7 +234,7 @@ function ArbolCategorias({
                     >
                       <span style={{ width: "16px", flexShrink: 0 }} />
                       <span style={{
-                        color: genSeleccionado ? "#93c5fd" : "#94a3b8",
+                        color: genSeleccionado ? "#1D4ED8" : "#64748B",
                         fontSize: "13px",
                         fontWeight: genSeleccionado ? 600 : 400,
                         flex: 1,
@@ -486,21 +486,21 @@ export default function VehiculoPage() {
   const Dato = ({ label, value, icon }: { label: string; value?: string | number | null; icon?: string }) => {
     if (!value && value !== 0) return null;
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", background: "rgba(255,255,255,0.03)", borderRadius: "8px", border: "1px solid #1e293b" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", background: "rgba(15,23,42,0.03)", borderRadius: "8px", border: "1px solid #E2E8F0" }}>
         {icon && <span style={{ fontSize: "18px" }}>{icon}</span>}
         <div>
           <div style={{ color: "#64748b", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.5px", fontWeight: 600 }}>{label}</div>
-          <div style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 600, marginTop: "1px" }}>{String(value)}</div>
+          <div style={{ color: "#1E293B", fontSize: "14px", fontWeight: 600, marginTop: "1px" }}>{String(value)}</div>
         </div>
       </div>
     );
   };
 
   return (
-    <div style={{ minHeight: "calc(100dvh - 90px)", background: "#020617", padding: "20px 28px" }}>
+    <div style={{ minHeight: "calc(100dvh - 90px)", background: "#EEF2F7", padding: "20px 28px" }}>
 
       {fotoVisor && (
-        <div onClick={() => setFotoVisor(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.92)", zIndex: 999999, display: "flex", alignItems: "center", justifyContent: "center", cursor: "zoom-out" }}>
+        <div onClick={() => setFotoVisor(null)} style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 999999, display: "flex", alignItems: "center", justifyContent: "center", cursor: "zoom-out" }}>
           <div onClick={e => e.stopPropagation()} style={{ position: "relative", maxWidth: "90vw", maxHeight: "90vh" }}>
             <img src={fotoVisor} alt="Foto pieza" style={{ maxWidth: "90vw", maxHeight: "85vh", objectFit: "contain", borderRadius: 16 }} />
             <button onClick={() => setFotoVisor(null)} style={{ position: "absolute", top: -16, right: -16, width: 36, height: 36, borderRadius: "50%", background: "rgba(239,68,68,0.9)", border: "none", color: "white", fontSize: 18, fontWeight: 900, cursor: "pointer" }}>✕</button>
@@ -514,7 +514,7 @@ export default function VehiculoPage() {
 
         {/* Header */}
         <div style={{ marginBottom: "24px" }}>
-          <h1 style={{ color: "#e2e8f0", fontSize: "28px", fontWeight: 800, margin: "0 0 8px" }}>
+          <h1 style={{ color: "#1E293B", fontSize: "28px", fontWeight: 800, margin: "0 0 8px" }}>
             🚗 Catalogo de Vehiculos
           </h1>
           <p style={{ color: "#64748b", fontSize: "14px", margin: 0 }}>
@@ -524,11 +524,11 @@ export default function VehiculoPage() {
 
         {/* Buscador con toggle VIN/Matrícula */}
         <div style={{
-          background: "rgba(255,255,255,0.03)", border: "1px solid #1e293b",
+          background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0",
           borderRadius: "16px", padding: "20px", marginBottom: "20px",
         }}>
           {/* Toggle tipo búsqueda */}
-          <div style={{ display: "flex", gap: "4px", marginBottom: "12px", background: "#0f172a", borderRadius: "10px", padding: "4px", width: "fit-content" }}>
+          <div style={{ display: "flex", gap: "4px", marginBottom: "12px", background: "#FFFFFF", borderRadius: "10px", padding: "4px", width: "fit-content" }}>
             <button
               onClick={() => { setTipoBusqueda("matricula"); setInput(""); }}
               style={{
@@ -566,7 +566,7 @@ export default function VehiculoPage() {
               maxLength={tipoBusqueda === "vin" ? 17 : 10}
               style={{
                 flex: 1, padding: "14px 16px", borderRadius: "10px",
-                border: "1px solid #334155", background: "#0f172a", color: "#e2e8f0",
+                border: "1px solid #E2E8F0", background: "#FFFFFF", color: "#1E293B",
                 fontSize: "16px", fontWeight: 600, letterSpacing: tipoBusqueda === "vin" ? "2px" : "3px",
                 outline: "none", textTransform: "uppercase", fontFamily: "monospace",
               }}
@@ -583,7 +583,7 @@ export default function VehiculoPage() {
               }}
             >
               {loading ? (
-                <span style={{ display: "inline-block", width: "18px", height: "18px", border: "2px solid rgba(255,255,255,0.3)", borderTop: "2px solid #fff", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+                <span style={{ display: "inline-block", width: "18px", height: "18px", border: "2px solid rgba(15,23,42,0.16)", borderTop: "2px solid #fff", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
               ) : "🔍"} Buscar
             </button>
           </div>
@@ -600,7 +600,7 @@ export default function VehiculoPage() {
           <div style={{
             background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)",
             borderRadius: "12px", padding: "16px 20px", marginBottom: "20px",
-            color: "#fca5a5", fontSize: "14px", display: "flex", alignItems: "center", gap: "10px",
+            color: "#B91C1C", fontSize: "14px", display: "flex", alignItems: "center", gap: "10px",
           }}>
             ⚠️ {error}
           </div>
@@ -610,20 +610,20 @@ export default function VehiculoPage() {
         {/* Info DGT del vehículo */}
         {infoVehiculo && (
           <div style={{
-            background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b",
+            background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0",
             borderRadius: "12px", padding: "16px 20px", marginBottom: "16px",
             display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center",
           }}>
             <span style={{ color: "#64748b", fontSize: "12px", fontWeight: 600 }}>📋 DGT:</span>
-            {infoVehiculo.marca_dgt && <span style={{ color: "#e2e8f0", fontSize: "13px", fontWeight: 600 }}>{infoVehiculo.marca_dgt}</span>}
-            {infoVehiculo.matricula_info && <span style={{ color: "#94a3b8", fontSize: "12px" }}>{infoVehiculo.matricula_info}</span>}
+            {infoVehiculo.marca_dgt && <span style={{ color: "#1E293B", fontSize: "13px", fontWeight: 600 }}>{infoVehiculo.marca_dgt}</span>}
+            {infoVehiculo.matricula_info && <span style={{ color: "#64748B", fontSize: "12px" }}>{infoVehiculo.matricula_info}</span>}
             {infoVehiculo.combustible_dgt && (
-              <span style={{ background: "rgba(37,99,235,0.1)", borderRadius: "6px", padding: "2px 8px", color: "#93c5fd", fontSize: "11px" }}>
+              <span style={{ background: "rgba(37,99,235,0.1)", borderRadius: "6px", padding: "2px 8px", color: "#1D4ED8", fontSize: "11px" }}>
                 ⛽ {infoVehiculo.combustible_dgt}
               </span>
             )}
             {infoVehiculo.cilindrada_dgt && (
-              <span style={{ background: "rgba(168,85,247,0.1)", borderRadius: "6px", padding: "2px 8px", color: "#c084fc", fontSize: "11px" }}>
+              <span style={{ background: "rgba(168,85,247,0.1)", borderRadius: "6px", padding: "2px 8px", color: "#9333EA", fontSize: "11px" }}>
                 📐 {infoVehiculo.cilindrada_dgt}cc
               </span>
             )}
@@ -642,10 +642,10 @@ export default function VehiculoPage() {
             background: "rgba(234,179,8,0.06)", border: "1px solid rgba(234,179,8,0.2)",
             borderRadius: "14px", padding: "20px", marginBottom: "20px",
           }}>
-            <h3 style={{ color: "#fde047", fontSize: "15px", fontWeight: 700, margin: "0 0 4px" }}>
+            <h3 style={{ color: "#A16207", fontSize: "15px", fontWeight: 700, margin: "0 0 4px" }}>
               ⚠️ Se encontraron {variantes.length} variantes
             </h3>
-            <p style={{ color: "#94a3b8", fontSize: "13px", margin: "0 0 16px" }}>
+            <p style={{ color: "#64748B", fontSize: "13px", margin: "0 0 16px" }}>
               Selecciona la variante exacta de tu vehiculo:
             </p>
             <div style={{ display: "grid", gap: "8px" }}>
@@ -656,8 +656,8 @@ export default function VehiculoPage() {
                   style={{
                     display: "flex", alignItems: "center", gap: "12px",
                     padding: "14px 18px", borderRadius: "10px",
-                    border: "1px solid #334155", background: "rgba(255,255,255,0.03)",
-                    color: "#e2e8f0", fontSize: "14px", cursor: "pointer",
+                    border: "1px solid #E2E8F0", background: "rgba(15,23,42,0.03)",
+                    color: "#1E293B", fontSize: "14px", cursor: "pointer",
                     textAlign: "left", width: "100%",
                     transition: "all 0.15s",
                   }}
@@ -666,35 +666,35 @@ export default function VehiculoPage() {
                     e.currentTarget.style.borderColor = "rgba(37,99,235,0.3)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "rgba(255,255,255,0.03)";
-                    e.currentTarget.style.borderColor = "#334155";
+                    e.currentTarget.style.background = "rgba(15,23,42,0.03)";
+                    e.currentTarget.style.borderColor = "#E2E8F0";
                   }}
                 >
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700, marginBottom: "4px" }}>{v.nombre_completo}</div>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                       {v.motor && (
-                        <span style={{ color: "#93c5fd", fontSize: "11px", background: "rgba(37,99,235,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
+                        <span style={{ color: "#1D4ED8", fontSize: "11px", background: "rgba(37,99,235,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
                           🔧 {v.motor}
                         </span>
                       )}
                       {v.combustible && (
-                        <span style={{ color: "#fde047", fontSize: "11px", background: "rgba(234,179,8,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
+                        <span style={{ color: "#A16207", fontSize: "11px", background: "rgba(234,179,8,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
                           ⛽ {v.combustible}
                         </span>
                       )}
                       {v.potencia_cv && (
-                        <span style={{ color: "#4ade80", fontSize: "11px", background: "rgba(22,163,74,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
+                        <span style={{ color: "#16A34A", fontSize: "11px", background: "rgba(22,163,74,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
                           ⚡ {v.potencia_cv} CV / {v.potencia_kw} kW
                         </span>
                       )}
                       {v.carroceria && (
-                        <span style={{ color: "#94a3b8", fontSize: "11px", background: "rgba(255,255,255,0.05)", borderRadius: "4px", padding: "1px 6px" }}>
+                        <span style={{ color: "#64748B", fontSize: "11px", background: "rgba(15,23,42,0.045)", borderRadius: "4px", padding: "1px 6px" }}>
                           🚘 {v.carroceria}
                         </span>
                       )}
                       {v.traccion && (
-                        <span style={{ color: "#c084fc", fontSize: "11px", background: "rgba(168,85,247,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
+                        <span style={{ color: "#9333EA", fontSize: "11px", background: "rgba(168,85,247,0.1)", borderRadius: "4px", padding: "1px 6px" }}>
                           🛞 {v.traccion}
                         </span>
                       )}
@@ -721,10 +721,10 @@ export default function VehiculoPage() {
             }}>
               <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
                 <div style={{ flex: 1 }}>
-                  <h2 style={{ color: "#e2e8f0", fontSize: "22px", fontWeight: 800, margin: "0 0 4px" }}>
+                  <h2 style={{ color: "#1E293B", fontSize: "22px", fontWeight: 800, margin: "0 0 4px" }}>
                     {varianteSeleccionada.nombre_completo}
                   </h2>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", margin: 0 }}>
+                  <p style={{ color: "#64748B", fontSize: "13px", margin: 0 }}>
                     Motor: {varianteSeleccionada.motor}
                     {varianteSeleccionada.desde && ` · Desde: ${varianteSeleccionada.desde}`}
                   </p>
@@ -738,8 +738,8 @@ export default function VehiculoPage() {
                       setArticulos([]);
                     }}
                     style={{
-                      padding: "8px 16px", borderRadius: "8px", border: "1px solid #334155",
-                      background: "transparent", color: "#94a3b8", fontSize: "12px",
+                      padding: "8px 16px", borderRadius: "8px", border: "1px solid #E2E8F0",
+                      background: "transparent", color: "#64748B", fontSize: "12px",
                       fontWeight: 600, cursor: "pointer",
                     }}
                   >
@@ -751,27 +751,27 @@ export default function VehiculoPage() {
               {/* Tags rápidos */}
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "16px", alignItems: "center" }}>
                 {varianteSeleccionada.combustible && (
-                  <span style={{ background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#93c5fd", fontSize: "12px", fontWeight: 600 }}>
+                  <span style={{ background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#1D4ED8", fontSize: "12px", fontWeight: 600 }}>
                     ⛽ {varianteSeleccionada.combustible}
                   </span>
                 )}
                 {varianteSeleccionada.potencia_cv && (
-                  <span style={{ background: "rgba(234,179,8,0.1)", border: "1px solid rgba(234,179,8,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#fde047", fontSize: "12px", fontWeight: 600 }}>
+                  <span style={{ background: "rgba(234,179,8,0.1)", border: "1px solid rgba(234,179,8,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#A16207", fontSize: "12px", fontWeight: 600 }}>
                     ⚡ {varianteSeleccionada.potencia_cv} CV / {varianteSeleccionada.potencia_kw} kW
                   </span>
                 )}
                 {varianteSeleccionada.cilindrada && (
-                  <span style={{ background: "rgba(168,85,247,0.1)", border: "1px solid rgba(168,85,247,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#c084fc", fontSize: "12px", fontWeight: 600 }}>
+                  <span style={{ background: "rgba(168,85,247,0.1)", border: "1px solid rgba(168,85,247,0.3)", borderRadius: "8px", padding: "5px 12px", color: "#9333EA", fontSize: "12px", fontWeight: 600 }}>
                     📐 {varianteSeleccionada.cilindrada} cc
                   </span>
                 )}
                 {varianteSeleccionada.carroceria && (
-                  <span style={{ background: "rgba(255,255,255,0.05)", border: "1px solid #334155", borderRadius: "8px", padding: "5px 12px", color: "#94a3b8", fontSize: "12px", fontWeight: 600 }}>
+                  <span style={{ background: "rgba(15,23,42,0.045)", border: "1px solid #E2E8F0", borderRadius: "8px", padding: "5px 12px", color: "#64748B", fontSize: "12px", fontWeight: 600 }}>
                     🚘 {varianteSeleccionada.carroceria}
                   </span>
                 )}
                 {varianteSeleccionada.traccion && (
-                  <span style={{ background: "rgba(255,255,255,0.05)", border: "1px solid #334155", borderRadius: "8px", padding: "5px 12px", color: "#94a3b8", fontSize: "12px", fontWeight: 600 }}>
+                  <span style={{ background: "rgba(15,23,42,0.045)", border: "1px solid #E2E8F0", borderRadius: "8px", padding: "5px 12px", color: "#64748B", fontSize: "12px", fontWeight: 600 }}>
                     🛞 {varianteSeleccionada.traccion}
                   </span>
                 )}
@@ -779,8 +779,8 @@ export default function VehiculoPage() {
                   onClick={() => setMostrarFicha(!mostrarFicha)}
                   style={{
                     marginLeft: "auto", padding: "5px 14px", borderRadius: "8px",
-                    border: "1px solid #334155", background: "transparent",
-                    color: "#94a3b8", fontSize: "12px", fontWeight: 600, cursor: "pointer",
+                    border: "1px solid #E2E8F0", background: "transparent",
+                    color: "#64748B", fontSize: "12px", fontWeight: 600, cursor: "pointer",
                   }}
                 >
                   {mostrarFicha ? "▲ Ocultar ficha" : "▼ Ver ficha técnica"}
@@ -792,8 +792,8 @@ export default function VehiculoPage() {
             {mostrarFicha && (
               <div style={{ marginBottom: "20px" }}>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
-                  <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b", borderRadius: "14px", padding: "20px" }}>
-                    <h3 style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>🔧 Motor</h3>
+                  <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "14px", padding: "20px" }}>
+                    <h3 style={{ color: "#1E293B", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>🔧 Motor</h3>
                     <div style={{ display: "grid", gap: "8px" }}>
                       <Dato icon="🏷️" label="Codigo motor" value={varianteSeleccionada.motor} />
                       <Dato icon="⛽" label="Combustible" value={varianteSeleccionada.combustible} />
@@ -805,8 +805,8 @@ export default function VehiculoPage() {
                       <Dato icon="🌿" label="Catalizador" value={varianteSeleccionada.catalizador} />
                     </div>
                   </div>
-                  <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b", borderRadius: "14px", padding: "20px" }}>
-                    <h3 style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>🚘 Vehiculo</h3>
+                  <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "14px", padding: "20px" }}>
+                    <h3 style={{ color: "#1E293B", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>🚘 Vehiculo</h3>
                     <div style={{ display: "grid", gap: "8px" }}>
                       <Dato icon="🏎️" label="Carroceria" value={varianteSeleccionada.carroceria} />
                       <Dato icon="🛞" label="Traccion" value={varianteSeleccionada.traccion} />
@@ -817,8 +817,8 @@ export default function VehiculoPage() {
                     </div>
                   </div>
                   {infoVehiculo && (
-                    <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b", borderRadius: "14px", padding: "20px" }}>
-                      <h3 style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>📋 Identificacion</h3>
+                    <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "14px", padding: "20px" }}>
+                      <h3 style={{ color: "#1E293B", fontSize: "14px", fontWeight: 700, margin: "0 0 12px" }}>📋 Identificacion</h3>
                       <div style={{ display: "grid", gap: "8px" }}>
                         <Dato icon="🔠" label="VIN / Bastidor" value={infoVehiculo.vin} />
                         <Dato icon="📅" label="Fecha matriculacion" value={infoVehiculo.fecha_matriculacion} />
@@ -844,7 +844,7 @@ export default function VehiculoPage() {
               }}>
                 <span style={{ fontSize: "24px" }}>📦</span>
                 <div>
-                  <h2 style={{ color: "#e2e8f0", fontSize: "18px", fontWeight: 800, margin: 0 }}>
+                  <h2 style={{ color: "#1E293B", fontSize: "18px", fontWeight: 800, margin: 0 }}>
                     Catalogo de piezas
                   </h2>
                   <p style={{ color: "#64748b", fontSize: "12px", margin: "2px 0 0" }}>
@@ -863,11 +863,11 @@ export default function VehiculoPage() {
               <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: "16px", minHeight: "400px" }}>
                 {/* Panel izquierdo: Categorías */}
                 <div style={{
-                  background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b",
+                  background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0",
                   borderRadius: "14px", padding: "12px", overflowY: "auto", maxHeight: "70vh",
                 }}>
-                  <div style={{ padding: "8px 12px", marginBottom: "8px", borderBottom: "1px solid #1e293b" }}>
-                    <p style={{ color: "#94a3b8", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", margin: 0 }}>
+                  <div style={{ padding: "8px 12px", marginBottom: "8px", borderBottom: "1px solid #E2E8F0" }}>
+                    <p style={{ color: "#64748B", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", margin: 0 }}>
                       Categorias ({categorias.length})
                     </p>
                   </div>
@@ -880,7 +880,7 @@ export default function VehiculoPage() {
                         placeholder="🔍 Buscar categoria..."
                         style={{
                           width: "100%", padding: "8px 12px", borderRadius: "8px",
-                          border: "1px solid #334155", background: "#0f172a", color: "#e2e8f0",
+                          border: "1px solid #E2E8F0", background: "#FFFFFF", color: "#1E293B",
                           fontSize: "13px", outline: "none",
                         }}
                       />
@@ -905,7 +905,7 @@ export default function VehiculoPage() {
 
                 {/* Panel derecho: Piezas */}
                 <div style={{
-                  background: "rgba(255,255,255,0.02)", border: "1px solid #1e293b",
+                  background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0",
                   borderRadius: "14px", padding: "20px", overflowY: "auto", maxHeight: "70vh",
                 }}>
                   {!categoriaSeleccionada && !loadingArticulos && (
@@ -922,7 +922,7 @@ export default function VehiculoPage() {
                         border: "3px solid rgba(37,99,235,0.3)", borderTop: "3px solid #2563eb",
                         borderRadius: "50%", animation: "spin 0.8s linear infinite",
                       }} />
-                      <p style={{ color: "#94a3b8", fontSize: "14px", marginTop: "12px" }}>Buscando piezas compatibles...</p>
+                      <p style={{ color: "#64748B", fontSize: "14px", marginTop: "12px" }}>Buscando piezas compatibles...</p>
                     </div>
                   )}
 
@@ -931,22 +931,22 @@ export default function VehiculoPage() {
                       background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)",
                       borderRadius: "10px", padding: "16px", textAlign: "center",
                     }}>
-                      <p style={{ color: "#fca5a5", fontSize: "13px", margin: 0 }}>⚠️ {errorPiezas}</p>
+                      <p style={{ color: "#B91C1C", fontSize: "13px", margin: 0 }}>⚠️ {errorPiezas}</p>
                     </div>
                   )}
 
                   {categoriaSeleccionada && !loadingArticulos && !errorPiezas && (
                     <>
-                      <div style={{ marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid #1e293b" }}>
-                        <h3 style={{ color: "#e2e8f0", fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>
+                      <div style={{ marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid #E2E8F0" }}>
+                        <h3 style={{ color: "#1E293B", fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>
                           {nombreCategoria}
                         </h3>
                         {infoCatalogo && (
                           <div style={{ display: "flex", gap: "16px" }}>
-                            <span style={{ color: "#93c5fd", fontSize: "12px", fontWeight: 600 }}>
+                            <span style={{ color: "#1D4ED8", fontSize: "12px", fontWeight: 600 }}>
                               📋 {infoCatalogo.total_tecdoc} referencias
                             </span>
-                            <span style={{ color: infoCatalogo.total_en_stock > 0 ? "#4ade80" : "#64748b", fontSize: "12px", fontWeight: 600 }}>
+                            <span style={{ color: infoCatalogo.total_en_stock > 0 ? "#16A34A" : "#64748b", fontSize: "12px", fontWeight: 600 }}>
                               ✅ {infoCatalogo.total_en_stock} en stock marketplace
                             </span>
                           </div>
@@ -966,24 +966,24 @@ export default function VehiculoPage() {
                                 borderRadius: "12px",
                                 border: art.en_stock_marketplace
                                   ? "1px solid rgba(22,163,74,0.3)"
-                                  : "1px solid #1e293b",
+                                  : "1px solid #E2E8F0",
                                 background: art.en_stock_marketplace
                                   ? "rgba(22,163,74,0.04)"
-                                  : "rgba(255,255,255,0.02)",
+                                  : "rgba(15,23,42,0.03)",
                                 overflow: "hidden",
                               }}
                             >
                               {/* Cabecera del artículo */}
                               <div style={{
                                 padding: "14px 16px",
-                                borderBottom: "1px solid rgba(255,255,255,0.06)",
+                                borderBottom: "1px solid rgba(15,23,42,0.08)",
                                 display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap",
                               }}>
                                 {art.imagen && (
                                   <img
                                     src={art.imagen}
                                     alt={art.referencia}
-                                    style={{ width: "56px", height: "56px", objectFit: "contain", borderRadius: "8px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", padding: "3px", cursor: "pointer", flexShrink: 0 }}
+                                    style={{ width: "56px", height: "56px", objectFit: "contain", borderRadius: "8px", background: "rgba(15,23,42,0.054)", border: "1px solid rgba(15,23,42,0.13)", padding: "3px", cursor: "pointer", flexShrink: 0 }}
                                     onClick={() => setFotoVisor(art.imagen)}
                                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                                   />
@@ -996,17 +996,17 @@ export default function VehiculoPage() {
                                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                                   />
                                 )}
-                                <span style={{ color: "#e2e8f0", fontSize: "15px", fontWeight: 700, fontFamily: "monospace" }}>
+                                <span style={{ color: "#1E293B", fontSize: "15px", fontWeight: 700, fontFamily: "monospace" }}>
                                   {art.referencia}
                                 </span>
                                 <span style={{
                                   background: "rgba(37,99,235,0.12)", borderRadius: "6px",
-                                  padding: "2px 8px", color: "#93c5fd", fontSize: "11px", fontWeight: 600,
+                                  padding: "2px 8px", color: "#1D4ED8", fontSize: "11px", fontWeight: 600,
                                 }}>
                                   {art.marca}
                                 </span>
                                 {art.nombre && (
-                                  <span style={{ color: "#94a3b8", fontSize: "12px" }}>
+                                  <span style={{ color: "#64748B", fontSize: "12px" }}>
                                     {art.nombre}
                                   </span>
                                 )}
@@ -1014,7 +1014,7 @@ export default function VehiculoPage() {
                                   <span style={{
                                     marginLeft: "auto", background: "rgba(22,163,74,0.15)",
                                     borderRadius: "6px", padding: "3px 10px",
-                                    color: "#4ade80", fontSize: "12px", fontWeight: 700,
+                                    color: "#16A34A", fontSize: "12px", fontWeight: 700,
                                   }}>
                                     ✅ En stock
                                   </span>
@@ -1022,7 +1022,7 @@ export default function VehiculoPage() {
                                   <span style={{
                                     marginLeft: "auto", background: "rgba(168,85,247,0.15)",
                                     borderRadius: "6px", padding: "3px 10px",
-                                    color: "#d8b4fe", fontSize: "12px", fontWeight: 700,
+                                    color: "#5A0EAA", fontSize: "12px", fontWeight: 700,
                                   }}>
                                     🔁 Equivalentes en stock
                                   </span>
@@ -1037,7 +1037,7 @@ export default function VehiculoPage() {
 
                               {/* Descripcion / características */}
                               {art.descripcion && (
-                                <div style={{ padding: "8px 16px", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+                                <div style={{ padding: "8px 16px", borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
                                   <p style={{ color: "#64748b", fontSize: "11px", margin: 0, lineHeight: 1.5 }}>
                                     {art.descripcion}
                                   </p>
@@ -1048,17 +1048,17 @@ export default function VehiculoPage() {
                               {art.pvp_neto !== null && (
                                 <div style={{
                                   padding: "8px 16px",
-                                  borderBottom: art.stock_marketplace.length > 0 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                                  borderBottom: art.stock_marketplace.length > 0 ? "1px solid rgba(15,23,42,0.08)" : "none",
                                   display: "flex", gap: "12px", alignItems: "center",
                                 }}>
                                   <span style={{ color: "#64748b", fontSize: "11px" }}>PVP: {art.pvp !== null ? `${Number(art.pvp).toFixed(2)}€` : "—"}</span>
                                   {art.descuento && <span style={{ color: "#64748b", fontSize: "11px" }}>Dto: {art.descuento}%</span>}
-                                  <span style={{ color: "#94a3b8", fontSize: "12px", fontWeight: 600 }}>Neto: {art.pvp_neto.toFixed(2)}€</span>
+                                  <span style={{ color: "#64748B", fontSize: "12px", fontWeight: 600 }}>Neto: {art.pvp_neto.toFixed(2)}€</span>
                                   {art.stock_ipda.cantidad > 0 && (
                                     <span style={{
                                       background: art.stock_ipda.color === "verde" ? "rgba(22,163,74,0.12)" : "rgba(234,179,8,0.12)",
                                       borderRadius: "4px", padding: "1px 8px",
-                                      color: art.stock_ipda.color === "verde" ? "#4ade80" : "#fde047",
+                                      color: art.stock_ipda.color === "verde" ? "#16A34A" : "#A16207",
                                       fontSize: "11px", fontWeight: 600,
                                     }}>
                                       Stock: {art.stock_ipda.texto}
@@ -1072,8 +1072,8 @@ export default function VehiculoPage() {
                                 <div>
                                   <div style={{
                                     display: "grid", gridTemplateColumns: "1fr 110px 70px 90px 120px",
-                                    padding: "8px 16px", background: "rgba(255,255,255,0.03)",
-                                    borderBottom: "1px solid rgba(255,255,255,0.05)",
+                                    padding: "8px 16px", background: "rgba(15,23,42,0.03)",
+                                    borderBottom: "1px solid rgba(15,23,42,0.08)",
                                   }}>
                                     <span style={{ color: "#64748b", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" }}>Vendedor</span>
                                     <span style={{ color: "#64748b", fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" }}>Referencia</span>
@@ -1087,13 +1087,13 @@ export default function VehiculoPage() {
                                       style={{
                                         display: "grid", gridTemplateColumns: "1fr 110px 70px 90px 120px",
                                         padding: "10px 16px", alignItems: "center",
-                                        borderBottom: j < art.stock_marketplace.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
+                                        borderBottom: j < art.stock_marketplace.length - 1 ? "1px solid rgba(15,23,42,0.08)" : "none",
                                         transition: "background 0.15s",
                                       }}
-                                      onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
+                                      onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(15,23,42,0.03)"; }}
                                       onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
                                     >
-                                      <span style={{ color: "#e2e8f0", fontSize: "13px", fontWeight: 600 }}>
+                                      <span style={{ color: "#1E293B", fontSize: "13px", fontWeight: 600 }}>
                                         {s.proveedor_nombre || s.proveedor_id || "Proveedor"}
                                         {(s.provincia || (s.stock != null && s.stock > 0)) && (
                                           <span style={{ display: "block", color: "#64748b", fontSize: "11px", fontWeight: 500, marginTop: "2px" }}>
@@ -1106,7 +1106,7 @@ export default function VehiculoPage() {
                                           <span
                                             title={s.equivalente_via ? `Equivalente vía ${s.equivalente_via}` : "Pieza equivalente"}
                                             style={{
-                                              marginLeft: "8px", background: "rgba(168,85,247,0.15)", color: "#d8b4fe",
+                                              marginLeft: "8px", background: "rgba(168,85,247,0.15)", color: "#5A0EAA",
                                               fontSize: "10px", fontWeight: 700, padding: "2px 6px", borderRadius: "4px",
                                             }}
                                           >
@@ -1114,19 +1114,19 @@ export default function VehiculoPage() {
                                           </span>
                                         )}
                                       </span>
-                                      <span style={{ color: "#94a3b8", fontSize: "12px", fontFamily: "monospace" }}>
+                                      <span style={{ color: "#64748B", fontSize: "12px", fontFamily: "monospace" }}>
                                         {s.referencia}
                                       </span>
                                       <span style={{
                                         display: "inline-block", fontSize: "10px", fontWeight: 600, padding: "2px 8px",
                                         borderRadius: "4px",
                                         background: s.tipo === "OEM" ? "rgba(234,179,8,0.12)" : "rgba(37,99,235,0.1)",
-                                        color: s.tipo === "OEM" ? "#fde047" : "#93c5fd",
+                                        color: s.tipo === "OEM" ? "#A16207" : "#1D4ED8",
                                         width: "fit-content",
                                       }}>
                                         {s.tipo || "IAM"}
                                       </span>
-                                      <span style={{ color: "#4ade80", fontSize: "15px", fontWeight: 800, textAlign: "right" }}>
+                                      <span style={{ color: "#16A34A", fontSize: "15px", fontWeight: 800, textAlign: "right" }}>
                                         {s.precio != null ? `${s.precio.toFixed(2)}€` : "—"}
                                       </span>
                                       <div style={{ display: "flex", gap: "6px", justifyContent: "center" }}>
@@ -1136,7 +1136,7 @@ export default function VehiculoPage() {
                                           style={{
                                             padding: "5px 10px", borderRadius: "6px", border: "none",
                                             background: cestaMensaje === `${s.referencia}_${s.proveedor_id}`
-                                              ? "#065f46" : "linear-gradient(135deg,#16a34a,#15803d)",
+                                              ? "#E7F9F4" : "linear-gradient(135deg,#16a34a,#15803d)",
                                             color: "#fff",
                                             fontSize: "11px", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
                                           }}
@@ -1149,8 +1149,8 @@ export default function VehiculoPage() {
                                           disabled={abriendo}
                                           style={{
                                             padding: "5px 10px", borderRadius: "6px",
-                                            border: "1px solid #334155", background: "transparent",
-                                            color: "#94a3b8", fontSize: "11px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
+                                            border: "1px solid #E2E8F0", background: "transparent",
+                                            color: "#64748B", fontSize: "11px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
                                           }}
                                           title="Contactar proveedor"
                                         >

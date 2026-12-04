@@ -104,67 +104,67 @@ export default function ModalSolicitarDevolucion({ pedido, onClose, onCreated }:
   }
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={onClose}>
-      <div style={{ background: "#0f172a", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(520px,92vw)", maxHeight: "90vh", overflowY: "auto", border: "1px solid rgba(255,255,255,0.1)" }} onClick={e => e.stopPropagation()}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={onClose}>
+      <div style={{ background: "#FFFFFF", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(520px,92vw)", maxHeight: "90vh", overflowY: "auto", border: "1px solid rgba(15,23,42,0.13)" }} onClick={e => e.stopPropagation()}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
           <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>🔄 Solicitar devolución</h2>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 20 }}>✕</button>
+          <button onClick={onClose} style={{ background: "none", border: "none", color: "#64748B", cursor: "pointer", fontSize: 20 }}>✕</button>
         </div>
         <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 10, padding: "6px 14px", marginBottom: 20, display: "inline-block" }}>
-          <span style={{ color: "#60a5fa", fontSize: 13, fontWeight: 700 }}>Pedido {pedido.codigo || "#" + pedido.id}</span>
+          <span style={{ color: "#2563EB", fontSize: 13, fontWeight: 700 }}>Pedido {pedido.codigo || "#" + pedido.id}</span>
         </div>
 
         {/* PASO 1: referencia a devolver */}
-        <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>1️⃣ ¿QUÉ REFERENCIA QUIERES DEVOLVER?</p>
+        <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>1️⃣ ¿QUÉ REFERENCIA QUIERES DEVOLVER?</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
           {productos.map((p, i) => (
-            <button key={i} onClick={() => { setProductoIdx(i); setCantidad(1); }} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", cursor: "pointer", background: productoIdx === i ? "rgba(37,99,235,0.2)" : "rgba(255,255,255,0.05)", border: productoIdx === i ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+            <button key={i} onClick={() => { setProductoIdx(i); setCantidad(1); }} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", cursor: "pointer", background: productoIdx === i ? "rgba(37,99,235,0.2)" : "rgba(15,23,42,0.045)", border: productoIdx === i ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.104)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
               <div>
-                <span style={{ fontWeight: 700, color: "#60a5fa", fontSize: 14 }}>{p.referencia}</span>
-                <span style={{ color: "#94a3b8", marginLeft: 8, fontSize: 12 }}>{(p.descripcion || "").substring(0, 32)}</span>
+                <span style={{ fontWeight: 700, color: "#2563EB", fontSize: 14 }}>{p.referencia}</span>
+                <span style={{ color: "#64748B", marginLeft: 8, fontSize: 12 }}>{(p.descripcion || "").substring(0, 32)}</span>
               </div>
-              <span style={{ color: "#22c55e", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{fmt(p.precio)}€</span>
+              <span style={{ color: "#15803D", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{fmt(p.precio)}€</span>
             </button>
           ))}
         </div>
 
         {producto && cantidadMax > 1 && (
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-            <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, margin: 0 }}>CANTIDAD:</p>
+            <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, margin: 0 }}>CANTIDAD:</p>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <button onClick={() => setCantidad(Math.max(1, cantidad - 1))} style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontWeight: 900 }}>−</button>
+              <button onClick={() => setCantidad(Math.max(1, cantidad - 1))} style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(15,23,42,0.054)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontWeight: 900 }}>−</button>
               <span style={{ fontWeight: 900, fontSize: 16, minWidth: 24, textAlign: "center" }}>{cantidad}</span>
-              <button onClick={() => setCantidad(Math.min(cantidadMax, cantidad + 1))} style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontWeight: 900 }}>+</button>
-              <span style={{ color: "#94a3b8", fontSize: 12 }}>de {cantidadMax}</span>
+              <button onClick={() => setCantidad(Math.min(cantidadMax, cantidad + 1))} style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(15,23,42,0.054)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontWeight: 900 }}>+</button>
+              <span style={{ color: "#64748B", fontSize: 12 }}>de {cantidadMax}</span>
             </div>
           </div>
         )}
 
         {/* PASO 2: tipo */}
-        <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>2️⃣ MOTIVO DE LA DEVOLUCIÓN</p>
+        <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>2️⃣ MOTIVO DE LA DEVOLUCIÓN</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
           {TIPOS_DEVOLUCION.map(t => (
-            <button key={t.valor} onClick={() => setTipo(t.valor)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", cursor: "pointer", background: tipo === t.valor ? "rgba(37,99,235,0.2)" : "rgba(255,255,255,0.05)", border: tipo === t.valor ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontWeight: 800, fontSize: 14, color: tipo === t.valor ? "#60a5fa" : "white" }}>{t.emoji} {t.label}</span>
-              <p style={{ color: "#94a3b8", fontSize: 12, margin: 0, marginTop: 2 }}>{t.desc}</p>
+            <button key={t.valor} onClick={() => setTipo(t.valor)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", cursor: "pointer", background: tipo === t.valor ? "rgba(37,99,235,0.2)" : "rgba(15,23,42,0.045)", border: tipo === t.valor ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.104)" }}>
+              <span style={{ fontWeight: 800, fontSize: 14, color: tipo === t.valor ? "#2563EB" : "#0F172A" }}>{t.emoji} {t.label}</span>
+              <p style={{ color: "#64748B", fontSize: 12, margin: 0, marginTop: 2 }}>{t.desc}</p>
             </button>
           ))}
         </div>
 
         {/* PASO 3: detalle */}
-        <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>3️⃣ DETALLES {tipo === "otro" ? "(obligatorio)" : "(opcional)"}</p>
-        <textarea value={motivoTexto} onChange={e => setMotivoTexto(e.target.value)} placeholder="Explica al proveedor el motivo con más detalle..." rows={3} style={{ width: "100%", background: "#020617", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, color: "white", padding: "10px 12px", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box", marginBottom: 20 }} />
+        <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>3️⃣ DETALLES {tipo === "otro" ? "(obligatorio)" : "(opcional)"}</p>
+        <textarea value={motivoTexto} onChange={e => setMotivoTexto(e.target.value)} placeholder="Explica al proveedor el motivo con más detalle..." rows={3} style={{ width: "100%", background: "#EEF2F7", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, color: "#0F172A", padding: "10px 12px", fontSize: 13, outline: "none", resize: "vertical", boxSizing: "border-box", marginBottom: 20 }} />
 
         {producto && (
           <div style={{ background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.2)", borderRadius: 10, padding: "10px 14px", marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700 }}>IMPORTE A DEVOLVER</span>
-            <span style={{ color: "#22c55e", fontWeight: 900, fontSize: 18 }}>{fmt(importe)}€</span>
+            <span style={{ color: "#64748B", fontSize: 12, fontWeight: 700 }}>IMPORTE A DEVOLVER</span>
+            <span style={{ color: "#15803D", fontWeight: 900, fontSize: 18 }}>{fmt(importe)}€</span>
           </div>
         )}
 
         <div style={{ display: "flex", gap: 10 }}>
-          <button onClick={onClose} style={{ flex: 1, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
-          <button onClick={solicitarDevolucion} disabled={!puedeEnviar} style={{ flex: 1, background: puedeEnviar ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(255,255,255,0.05)", border: "none", color: puedeEnviar ? "white" : "#94a3b8", padding: "12px", borderRadius: 12, cursor: puedeEnviar ? "pointer" : "not-allowed", fontWeight: 900 }}>{enviando ? "Enviando..." : "Solicitar devolución"}</button>
+          <button onClick={onClose} style={{ flex: 1, background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
+          <button onClick={solicitarDevolucion} disabled={!puedeEnviar} style={{ flex: 1, background: puedeEnviar ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(15,23,42,0.045)", border: "none", color: puedeEnviar ? "white" : "#64748B", padding: "12px", borderRadius: 12, cursor: puedeEnviar ? "pointer" : "not-allowed", fontWeight: 900 }}>{enviando ? "Enviando..." : "Solicitar devolución"}</button>
         </div>
       </div>
     </div>

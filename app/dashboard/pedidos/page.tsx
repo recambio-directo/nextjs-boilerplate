@@ -42,12 +42,12 @@ function LogoAgencia({ agencia }: { agencia: string }) {
   if (ag.includes("nacex")) return <span style={{ background: "#FFD200", color: "#1a1a1a", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>NACEX</span>;
   if (ag.includes("mrw")) return <span style={{ background: "#E30613", color: "white", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>MRW</span>;
   if (ag.includes("seur")) return <span style={{ background: "#F5A800", color: "#1a1a1a", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>SEUR</span>;
-  if (ag.includes("gls")) return <span style={{ background: "#00467F", color: "white", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>GLS</span>;
+  if (ag.includes("gls")) return <span style={{ background: "#E7F1F9", color: "#0F172A", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>GLS</span>;
   if (ag.includes("correos")) return <span style={{ background: "#FFCC00", color: "#333", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 11 }}>CORREOS</span>;
   if (ag.includes("ctt")) return <span style={{ background: "#E8E8E8", color: "#1a1a1a", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>CTT</span>;
   if (ag.includes("dhl")) return <span style={{ background: "#FFCC00", color: "#D40511", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>DHL</span>;
-  if (ag.includes("medios")) return <span style={{ background: "rgba(139,92,246,0.3)", color: "#a78bfa", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>PROPIO</span>;
-  if (agencia) return <span style={{ color: "#94a3b8", fontSize: 12 }}>{agencia}</span>;
+  if (ag.includes("medios")) return <span style={{ background: "rgba(139,92,246,0.3)", color: "#7C3AED", padding: "3px 10px", borderRadius: 6, fontWeight: 900, fontSize: 12 }}>PROPIO</span>;
+  if (agencia) return <span style={{ color: "#64748B", fontSize: 12 }}>{agencia}</span>;
   return <span style={{ color: "#475569", fontSize: 12 }}>—</span>;
 }
 
@@ -247,7 +247,7 @@ export default function Pedidos() {
     anulado: pedidos.filter(p => p.anulado).length,
   };
 
-  const estadoColor: Record<string, string> = { entregado: "#4ade80", enviado: "#60a5fa", preparando: "#a78bfa", pendiente: "#f59e0b", anulado: "#f87171" };
+  const estadoColor: Record<string, string> = { entregado: "#16A34A", enviado: "#2563EB", preparando: "#7C3AED", pendiente: "#f59e0b", anulado: "#DC2626" };
   const estadoEmoji: Record<string, string> = { entregado: "✅", enviado: "🚚", preparando: "🔧", pendiente: "⏳", anulado: "❌" };
   const esVendedor = pestañaActiva === "recibidos";
 
@@ -265,29 +265,29 @@ export default function Pedidos() {
       <>
         {trackingInfo && !anulado && (
           <div style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 12, padding: "12px 16px", marginBottom: 14 }}>
-            <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 8 }}>🚚 SEGUIMIENTO DEL ENVÍO</p>
+            <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 8 }}>🚚 SEGUIMIENTO DEL ENVÍO</p>
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <span style={{ color: "white", fontWeight: 700, fontSize: 14, fontFamily: "monospace" }}>{trackingInfo.tracking}</span>
+              <span style={{ color: "#0F172A", fontWeight: 700, fontSize: 14, fontFamily: "monospace" }}>{trackingInfo.tracking}</span>
               <TrackingBadge tracking={trackingInfo.tracking} url={trackingInfo.url} />
             </div>
             <p style={{ color: "#64748b", fontSize: 11, marginTop: 6 }}>Clic en el número para rastrear tu envío en {agencia.toUpperCase() || "la agencia"}</p>
           </div>
         )}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-          {pedido.albaran_url && <a href={pedido.albaran_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", color: "#60a5fa", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>📄 Albarán PDF</a>}
-          {esVendedor && esNacex && pedido.etiqueta_nacex_url && <a href={pedido.etiqueta_nacex_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(234,179,8,0.15)", border: "1px solid rgba(234,179,8,0.3)", color: "#fde047", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>🟡 Etiqueta NACEX</a>}
+          {pedido.albaran_url && <a href={pedido.albaran_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", color: "#2563EB", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>📄 Albarán PDF</a>}
+          {esVendedor && esNacex && pedido.etiqueta_nacex_url && <a href={pedido.etiqueta_nacex_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(234,179,8,0.15)", border: "1px solid rgba(234,179,8,0.3)", color: "#A16207", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>🟡 Etiqueta NACEX</a>}
           {esVendedor && esSeur && pedido.etiqueta_seur_url && <a href={pedido.etiqueta_seur_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(245,168,0,0.15)", border: "1px solid rgba(245,168,0,0.3)", color: "#F5A800", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>🟠 Etiqueta SEUR</a>}
-          {esVendedor && !esNacex && !esSeur && pedido.etiqueta_envio_url && <a href={pedido.etiqueta_envio_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(220,38,38,0.15)", border: "1px solid rgba(220,38,38,0.3)", color: "#f87171", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>📦 Etiqueta envío</a>}
-          {pedido.factura_url && <a href={pedido.factura_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#4ade80", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>🧾 Factura PDF</a>}
+          {esVendedor && !esNacex && !esSeur && pedido.etiqueta_envio_url && <a href={pedido.etiqueta_envio_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(220,38,38,0.15)", border: "1px solid rgba(220,38,38,0.3)", color: "#DC2626", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>📦 Etiqueta envío</a>}
+          {pedido.factura_url && <a href={pedido.factura_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#16A34A", padding: "8px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>🧾 Factura PDF</a>}
         </div>
         {!anulado && (
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, margin: 0, marginRight: 4 }}>📄 FACTURA:</p>
+            <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, margin: 0, marginRight: 4 }}>📄 FACTURA:</p>
             {esVendedor ? (
               pedido.factura_url ? (
                 <>
-                  <span style={{ color: "#4ade80", fontSize: 13, fontWeight: 700 }}>✅ Subida</span>
-                  <a href={pedido.factura_url} target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", fontSize: 13, fontWeight: 700 }}>Ver PDF</a>
+                  <span style={{ color: "#16A34A", fontSize: 13, fontWeight: 700 }}>✅ Subida</span>
+                  <a href={pedido.factura_url} target="_blank" rel="noopener noreferrer" style={{ color: "#2563EB", fontSize: 13, fontWeight: 700 }}>Ver PDF</a>
                   <label style={btnFacturaStyle}>🔄 Reemplazar<input type="file" accept=".pdf" style={{ display: "none" }} onChange={e => { if (e.target.files?.[0]) subirFactura(pedido.id, e.target.files[0]); }} /></label>
                 </>
               ) : (
@@ -298,7 +298,7 @@ export default function Pedidos() {
               )
             ) : (
               pedido.factura_url
-                ? <span style={{ color: "#4ade80", fontSize: 13, fontWeight: 700 }}>✅ Disponible</span>
+                ? <span style={{ color: "#16A34A", fontSize: 13, fontWeight: 700 }}>✅ Disponible</span>
                 : <button onClick={() => solicitarFactura(pedido)} disabled={solicitandoFactura === pedido.id} style={{ ...btnFacturaStyle, cursor: "pointer", opacity: solicitandoFactura === pedido.id ? 0.7 : 1 }}>{solicitandoFactura === pedido.id ? "Enviando..." : "🧾 Solicitar factura"}</button>
             )}
           </div>
@@ -308,66 +308,66 @@ export default function Pedidos() {
             <button onClick={() => abrirChat(pedido)} style={{ background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "8px 16px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>💬 Abrir chat</button>
             {/* ── CAMBIO 3: Botón de devolución en pedidos entregados ── */}
             {!esVendedor && pedido.estado_envio === "entregado" && (
-              <button onClick={() => setModalDevolucion(pedido)} style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.3)", color: "#fbbf24", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🔄 Solicitar devolución</button>
+              <button onClick={() => setModalDevolucion(pedido)} style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.3)", color: "#B45309", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🔄 Solicitar devolución</button>
             )}
             {puedeAnular && (
-              <button onClick={() => abrirModalAnular(pedido)} disabled={anulando === pedido.id} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13, opacity: anulando === pedido.id ? 0.7 : 1 }}>
+              <button onClick={() => abrirModalAnular(pedido)} disabled={anulando === pedido.id} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13, opacity: anulando === pedido.id ? 0.7 : 1 }}>
                 {anulando === pedido.id ? "Anulando..." : "❌ Anular"}
               </button>
             )}
           </div>
         )}
         {anulado && pedido.motivo_anulacion && (
-          <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "8px 14px", borderRadius: 10, fontSize: 13, fontWeight: 700, marginTop: 8 }}>❌ Anulado: {pedido.motivo_anulacion}</div>
+          <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "8px 14px", borderRadius: 10, fontSize: 13, fontWeight: 700, marginTop: 8 }}>❌ Anulado: {pedido.motivo_anulacion}</div>
         )}
       </>
     );
   }
 
   return (
-    <main style={{ padding: isMobile ? "12px" : "20px 28px", minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white" }}>
+    <main style={{ padding: isMobile ? "12px" : "20px 28px", minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "linear-gradient(135deg,#EEF2F7,#EEF2F7)", color: "#0F172A" }}>
       {/* Título, pestañas y filtros: fijos arriba en escritorio; solo baja la lista */}
-      <div style={isMobile ? undefined : { position: "sticky", top: 90, zIndex: 40, background: "#020617", margin: "-20px -28px 0", padding: "16px 28px 4px", boxShadow: "0 10px 20px -12px rgba(0,0,0,0.8)" }}>
+      <div style={isMobile ? undefined : { position: "sticky", top: 90, zIndex: 40, background: "#EEF2F7", margin: "-20px -28px 0", padding: "16px 28px 4px", boxShadow: "0 10px 20px -12px rgba(15,23,42,0.15)" }}>
       <div style={{ marginBottom: isMobile ? 16 : 14 }}>
-        <div style={{ display: "inline-block", padding: isMobile ? "6px 14px" : "4px 12px", borderRadius: 999, background: "rgba(37,99,235,0.18)", color: "#60a5fa", marginBottom: 10, fontWeight: 700, fontSize: 12 }}>PANEL TALLER</div>
+        <div style={{ display: "inline-block", padding: isMobile ? "6px 14px" : "4px 12px", borderRadius: 999, background: "rgba(37,99,235,0.18)", color: "#2563EB", marginBottom: 10, fontWeight: 700, fontSize: 12 }}>PANEL TALLER</div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <h1 style={{ fontSize: isMobile ? 28 : 34, fontWeight: 900, lineHeight: 1 }}>MIS PEDIDOS</h1>
+          <h1 style={{ fontSize: isMobile ? 22 : 24, fontWeight: 800, lineHeight: 1.1 }}>MIS PEDIDOS</h1>
           <div style={{ display: "flex", gap: 10 }}>
-            <div style={{ background: "rgba(15,23,42,0.92)", borderRadius: 14, padding: isMobile ? "10px 14px" : "8px 18px", border: "1px solid rgba(255,255,255,0.06)", textAlign: "center" }}>
-              <p style={{ color: "#94a3b8", fontSize: 10, fontWeight: 700, marginBottom: 2 }}>REALIZADOS</p>
-              <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 900, margin: 0 }}>{pedidosRealizados.length}</h2>
+            <div style={{ background: "#FFFFFF", borderRadius: 14, padding: isMobile ? "10px 14px" : "8px 18px", border: "1px solid rgba(15,23,42,0.08)", textAlign: "center" }}>
+              <p style={{ color: "#64748B", fontSize: 10, fontWeight: 700, marginBottom: 2 }}>REALIZADOS</p>
+              <h2 style={{ fontSize: isMobile ? 18 : 20, fontWeight: 800, margin: 0 }}>{pedidosRealizados.length}</h2>
             </div>
-            <div style={{ background: "rgba(15,23,42,0.92)", borderRadius: 14, padding: isMobile ? "10px 14px" : "8px 18px", border: "1px solid rgba(255,255,255,0.06)", textAlign: "center" }}>
-              <p style={{ color: "#94a3b8", fontSize: 10, fontWeight: 700, marginBottom: 2 }}>RECIBIDOS</p>
-              <h2 style={{ fontSize: isMobile ? 20 : 24, fontWeight: 900, margin: 0, color: pedidosRecibidos.length > 0 ? "#22c55e" : "white" }}>{pedidosRecibidos.length}</h2>
+            <div style={{ background: "#FFFFFF", borderRadius: 14, padding: isMobile ? "10px 14px" : "8px 18px", border: "1px solid rgba(15,23,42,0.08)", textAlign: "center" }}>
+              <p style={{ color: "#64748B", fontSize: 10, fontWeight: 700, marginBottom: 2 }}>RECIBIDOS</p>
+              <h2 style={{ fontSize: isMobile ? 18 : 20, fontWeight: 800, margin: 0, color: pedidosRecibidos.length > 0 ? "#15803D" : "#0F172A" }}>{pedidosRecibidos.length}</h2>
             </div>
           </div>
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: 0, marginBottom: 16, background: "rgba(15,23,42,0.95)", borderRadius: 14, padding: 5, width: "fit-content", border: "1px solid rgba(255,255,255,0.06)" }}>
-        <button onClick={() => { setPestañaActiva("realizados"); setPedidoExpandido(null); setFiltroEstado("todos"); }} style={{ padding: isMobile ? "10px 18px" : "12px 28px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: isMobile ? 13 : 15, border: "none", background: pestañaActiva === "realizados" ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "transparent", color: pestañaActiva === "realizados" ? "white" : "#94a3b8" }}>📤 Realizados ({pedidosRealizados.length})</button>
-        <button onClick={() => { setPestañaActiva("recibidos"); setPedidoExpandido(null); setFiltroEstado("todos"); }} style={{ padding: isMobile ? "10px 18px" : "12px 28px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: isMobile ? 13 : 15, border: "none", background: pestañaActiva === "recibidos" ? "linear-gradient(135deg,#16a34a,#15803d)" : "transparent", color: pestañaActiva === "recibidos" ? "white" : "#94a3b8" }}>📥 Recibidos ({pedidosRecibidos.length})</button>
+      <div style={{ display: "flex", gap: 0, marginBottom: 16, background: "#FFFFFF", borderRadius: 14, padding: 5, width: "fit-content", border: "1px solid rgba(15,23,42,0.08)" }}>
+        <button onClick={() => { setPestañaActiva("realizados"); setPedidoExpandido(null); setFiltroEstado("todos"); }} style={{ padding: isMobile ? "8px 16px" : "9px 20px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: isMobile ? 13 : 15, border: "none", background: pestañaActiva === "realizados" ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "transparent", color: pestañaActiva === "realizados" ? "white" : "#64748B" }}>📤 Realizados ({pedidosRealizados.length})</button>
+        <button onClick={() => { setPestañaActiva("recibidos"); setPedidoExpandido(null); setFiltroEstado("todos"); }} style={{ padding: isMobile ? "8px 16px" : "9px 20px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: isMobile ? 13 : 15, border: "none", background: pestañaActiva === "recibidos" ? "linear-gradient(135deg,#16a34a,#15803d)" : "transparent", color: pestañaActiva === "recibidos" ? "white" : "#64748B" }}>📥 Recibidos ({pedidosRecibidos.length})</button>
       </div>
 
-      <div style={{ background: pestañaActiva === "realizados" ? "rgba(37,99,235,0.08)" : "rgba(22,163,74,0.08)", border: `1px solid ${pestañaActiva === "realizados" ? "rgba(37,99,235,0.2)" : "rgba(22,163,74,0.2)"}`, borderRadius: 12, padding: "10px 16px", marginBottom: 16, fontSize: 13, color: pestañaActiva === "realizados" ? "#60a5fa" : "#4ade80" }}>
+      <div style={{ background: pestañaActiva === "realizados" ? "rgba(37,99,235,0.08)" : "rgba(22,163,74,0.08)", border: `1px solid ${pestañaActiva === "realizados" ? "rgba(37,99,235,0.2)" : "rgba(22,163,74,0.2)"}`, borderRadius: 12, padding: "10px 16px", marginBottom: 16, fontSize: 13, color: pestañaActiva === "realizados" ? "#2563EB" : "#16A34A" }}>
         {pestañaActiva === "realizados" ? "🛒 Pedidos que has realizado como comprador en la plataforma" : "🏭 Pedidos recibidos de tus piezas publicadas — actúas como vendedor"}
       </div>
 
-      <div style={{ background: "rgba(15,23,42,0.92)", borderRadius: isMobile ? 14 : 16, padding: isMobile ? "14px" : "12px 16px", marginBottom: isMobile ? 16 : 12, border: "1px solid rgba(255,255,255,0.06)", display: "flex", flexDirection: "column", gap: isMobile ? 12 : 8 }}>
-        <div style={{ display: "flex", alignItems: "center", background: "#0f172a", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "0 12px", height: 42 }}>
+      <div style={{ background: "#FFFFFF", borderRadius: isMobile ? 14 : 16, padding: isMobile ? "14px" : "12px 16px", marginBottom: isMobile ? 16 : 12, border: "1px solid rgba(15,23,42,0.08)", display: "flex", flexDirection: "column", gap: isMobile ? 12 : 8 }}>
+        <div style={{ display: "flex", alignItems: "center", background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 10, padding: "0 12px", height: 42 }}>
           <span style={{ marginRight: 8 }}>🔍</span>
-          <input placeholder="Buscar pedido, referencia o tracking..." value={busqueda} onChange={e => setBusqueda(e.target.value)} style={{ flex: 1, background: "transparent", border: "none", color: "white", fontSize: 14, outline: "none" }} />
-          {busqueda && <button onClick={() => setBusqueda("")} style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer" }}>✕</button>}
+          <input placeholder="Buscar pedido, referencia o tracking..." value={busqueda} onChange={e => setBusqueda(e.target.value)} style={{ flex: 1, background: "transparent", border: "none", color: "#0F172A", fontSize: 14, outline: "none" }} />
+          {busqueda && <button onClick={() => setBusqueda("")} style={{ background: "transparent", border: "none", color: "#64748B", cursor: "pointer" }}>✕</button>}
         </div>
         <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
           {[{ key: "todos", label: `Todos (${contadores.todos})` }, { key: "pendiente", label: `⏳ (${contadores.pendiente})` }, { key: "preparando", label: `🔧 (${contadores.preparando})` }, { key: "enviado", label: `🚚 (${contadores.enviado})` }, { key: "entregado", label: `✅ (${contadores.entregado})` }, { key: "anulado", label: `❌ (${contadores.anulado})` }].map(({ key, label }) => (
-            <button key={key} onClick={() => setFiltroEstado(key)} style={{ padding: "6px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", flexShrink: 0, background: filtroEstado === key ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(255,255,255,0.05)", border: filtroEstado === key ? "none" : "1px solid rgba(255,255,255,0.08)", color: filtroEstado === key ? "white" : "#94a3b8" }}>{label}</button>
+            <button key={key} onClick={() => setFiltroEstado(key)} style={{ padding: "6px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", flexShrink: 0, background: filtroEstado === key ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(15,23,42,0.045)", border: filtroEstado === key ? "none" : "1px solid rgba(15,23,42,0.104)", color: filtroEstado === key ? "white" : "#64748B" }}>{label}</button>
           ))}
         </div>
         <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
           {[{ key: "todos", label: "Todos" }, { key: "hoy", label: "Hoy" }, { key: "semana", label: "Semana" }, { key: "mes", label: "Mes" }].map(({ key, label }) => (
-            <button key={key} onClick={() => setFiltroFecha(key)} style={{ padding: "5px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 11, whiteSpace: "nowrap", flexShrink: 0, background: filtroFecha === key ? "rgba(139,92,246,0.3)" : "rgba(255,255,255,0.05)", border: filtroFecha === key ? "1px solid rgba(139,92,246,0.5)" : "1px solid rgba(255,255,255,0.08)", color: filtroFecha === key ? "#a78bfa" : "#94a3b8" }}>{label}</button>
+            <button key={key} onClick={() => setFiltroFecha(key)} style={{ padding: "5px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 11, whiteSpace: "nowrap", flexShrink: 0, background: filtroFecha === key ? "rgba(139,92,246,0.3)" : "rgba(15,23,42,0.045)", border: filtroFecha === key ? "1px solid rgba(139,92,246,0.5)" : "1px solid rgba(15,23,42,0.104)", color: filtroFecha === key ? "#7C3AED" : "#64748B" }}>{label}</button>
           ))}
         </div>
       </div>
@@ -375,15 +375,15 @@ export default function Pedidos() {
       </div>
 
       {pedidos.length === 0 && (
-        <div style={{ background: "rgba(15,23,42,0.92)", padding: "60px 20px", borderRadius: 20, textAlign: "center" }}>
-          <p style={{ fontSize: 48, marginBottom: 16 }}>{pestañaActiva === "realizados" ? "🛒" : "📦"}</p>
-          <h2 style={{ fontSize: 22, fontWeight: 900 }}>{pestañaActiva === "realizados" ? "No has realizado pedidos todavía" : "No has recibido pedidos todavía"}</h2>
-          {pestañaActiva === "realizados" && <button onClick={() => router.push("/dashboard")} style={{ marginTop: 20, background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "14px 28px", borderRadius: 14, fontWeight: 800, cursor: "pointer" }}>BUSCAR RECAMBIOS</button>}
+        <div style={{ background: "#FFFFFF", padding: "36px 20px", borderRadius: 16, textAlign: "center", border: "1px solid #E1E7F0" }}>
+          <p style={{ fontSize: 34, marginBottom: 10 }}>{pestañaActiva === "realizados" ? "🛒" : "📦"}</p>
+          <h2 style={{ fontSize: 18, fontWeight: 800 }}>{pestañaActiva === "realizados" ? "No has realizado pedidos todavía" : "No has recibido pedidos todavía"}</h2>
+          {pestañaActiva === "realizados" && <button onClick={() => router.push("/dashboard")} style={{ marginTop: 20, background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "11px 22px", borderRadius: 10, fontWeight: 700, cursor: "pointer" }}>BUSCAR RECAMBIOS</button>}
         </div>
       )}
 
       {pedidosFiltrados.length === 0 && pedidos.length > 0 && (
-        <div style={{ padding: "30px", textAlign: "center", color: "#94a3b8" }}>Sin resultados para los filtros seleccionados</div>
+        <div style={{ padding: "30px", textAlign: "center", color: "#64748B" }}>Sin resultados para los filtros seleccionados</div>
       )}
 
       {/* MÓVIL */}
@@ -398,35 +398,35 @@ export default function Pedidos() {
             const agencia = pedido.agencia || pedido.transporte || "";
             const trackingInfo = getTrackingInfo(pedido);
             return (
-              <div key={pedido.id} style={{ background: "rgba(15,23,42,0.95)", borderRadius: 14, border: "1px solid rgba(255,255,255,0.06)", overflow: "hidden", opacity: anulado ? 0.75 : 1 }}>
+              <div key={pedido.id} style={{ background: "#FFFFFF", borderRadius: 14, border: "1px solid rgba(15,23,42,0.08)", overflow: "hidden", opacity: anulado ? 0.75 : 1 }}>
                 <div onClick={() => setPedidoExpandido(expandido ? null : pedido.id)} style={{ padding: "14px 16px", cursor: "pointer" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
                     <div>
-                      <p style={{ color: "#60a5fa", fontWeight: 800, fontSize: 14 }}>{pedido.codigo || `RD-${pedido.id}`}</p>
-                      <p style={{ color: "#94a3b8", fontSize: 11, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</p>
+                      <p style={{ color: "#2563EB", fontWeight: 800, fontSize: 14 }}>{pedido.codigo || `RD-${pedido.id}`}</p>
+                      <p style={{ color: "#64748B", fontSize: 11, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</p>
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <p style={{ color: "#22c55e", fontWeight: 900, fontSize: 18 }}>{fmt(pedido.total)}€</p>
-                      <span style={{ color: estadoColor[estado] || "#f59e0b", fontWeight: 700, fontSize: 11, background: `${estadoColor[estado]}22`, padding: "3px 8px", borderRadius: 999 }}>{estadoEmoji[estado]} {estado}</span>
+                      <p style={{ color: "#15803D", fontWeight: 900, fontSize: 18 }}>{fmt(pedido.total)}€</p>
+                      <span style={{ color: estadoColor[estado] || "#B45309", fontWeight: 700, fontSize: 11, background: `${estadoColor[estado]}22`, padding: "3px 8px", borderRadius: 999 }}>{estadoEmoji[estado]} {estado}</span>
                     </div>
                   </div>
                   <div style={{ display: "flex", gap: 8, fontSize: 12, flexWrap: "wrap", alignItems: "center" }}>
                    <button onClick={e => esVendedor ? abrirContactoCliente(pedido, e) : abrirContactoProveedor(pedido, e)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", gap: 4 }}>
-                      <span style={{ color: "#60a5fa", fontWeight: 700, fontSize: 12, textDecoration: "underline dotted" }}>{esVendedor ? "🔧" : "🏭"} {contraparte.nombre}</span>
+                      <span style={{ color: "#2563EB", fontWeight: 700, fontSize: 12, textDecoration: "underline dotted" }}>{esVendedor ? "🔧" : "🏭"} {contraparte.nombre}</span>
                     </button>
                     {agencia && <LogoAgencia agencia={agencia} />}
-                    {trackingInfo && <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ color: "#60a5fa", fontWeight: 700, textDecoration: "none" }}>🔍 {trackingInfo.tracking}</a>}
-                    <span style={{ color: "#94a3b8" }}>{productos.length} ref{productos.length !== 1 ? "s" : ""}</span>
+                    {trackingInfo && <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ color: "#2563EB", fontWeight: 700, textDecoration: "none" }}>🔍 {trackingInfo.tracking}</a>}
+                    <span style={{ color: "#64748B" }}>{productos.length} ref{productos.length !== 1 ? "s" : ""}</span>
                   </div>
                   <div style={{ marginTop: 6, textAlign: "right", color: "#64748b", fontSize: 11 }}>{expandido ? "▲ Cerrar" : "▼ Ver detalle"}</div>
                 </div>
                 {expandido && (
                   <div style={{ borderTop: "1px solid rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.04)", padding: "14px 16px" }}>
-                    <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 8 }}>REFERENCIAS</p>
+                    <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 8 }}>REFERENCIAS</p>
                     {productos.map((p: any, i: number) => (
-                      <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 13 }}>
-                        <div><span style={{ fontWeight: 700, color: "#60a5fa" }}>{p.referencia}</span><span style={{ color: "#94a3b8", marginLeft: 6, fontSize: 12 }}>{(p.descripcion || "").substring(0, 20)}</span></div>
-                        <span style={{ color: "#22c55e", fontWeight: 700 }}>{fmt(p.precio)}€</span>
+                      <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid rgba(15,23,42,0.08)", fontSize: 13 }}>
+                        <div><span style={{ fontWeight: 700, color: "#2563EB" }}>{p.referencia}</span><span style={{ color: "#64748B", marginLeft: 6, fontSize: 12 }}>{(p.descripcion || "").substring(0, 20)}</span></div>
+                        <span style={{ color: "#15803D", fontWeight: 700 }}>{fmt(p.precio)}€</span>
                       </div>
                     ))}
                     <div style={{ marginTop: 12 }}><AccionesExpandidas pedido={pedido} /></div>
@@ -440,8 +440,8 @@ export default function Pedidos() {
 
       {/* DESKTOP */}
       {!isMobile && pedidosFiltrados.length > 0 && (
-        <div style={{ background: "rgba(15,23,42,0.92)", borderRadius: 20, overflow: "hidden", border: "1px solid rgba(255,255,255,0.06)" }}>
-          <div style={{ display: "grid", gridTemplateColumns: GRID_COLS, gap: 12, padding: "12px 20px", background: "rgba(0,0,0,0.2)", color: "#94a3b8", fontSize: 12, fontWeight: 700 }}>
+        <div style={{ background: "#FFFFFF", borderRadius: 20, overflow: "hidden", border: "1px solid rgba(15,23,42,0.08)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: GRID_COLS, gap: 12, padding: "12px 20px", background: "rgba(15,23,42,0.06)", color: "#64748B", fontSize: 12, fontWeight: 700 }}>
             {GRID_HEADERS.map(h => <div key={h}>{h}</div>)}
           </div>
           {pedidosFiltrados.map(pedido => {
@@ -454,57 +454,57 @@ export default function Pedidos() {
             const trackingInfo = getTrackingInfo(pedido);
             return (
               <React.Fragment key={pedido.id}>
-                <div onClick={() => setPedidoExpandido(expandido ? null : pedido.id)} style={{ display: "grid", gridTemplateColumns: GRID_COLS, gap: 12, padding: "14px 20px", borderTop: "1px solid rgba(255,255,255,0.04)", cursor: "pointer", opacity: anulado ? 0.7 : 1, background: expandido ? "rgba(37,99,235,0.05)" : "transparent", alignItems: "center" }}>
+                <div onClick={() => setPedidoExpandido(expandido ? null : pedido.id)} style={{ display: "grid", gridTemplateColumns: GRID_COLS, gap: 12, padding: "14px 20px", borderTop: "1px solid rgba(15,23,42,0.08)", cursor: "pointer", opacity: anulado ? 0.7 : 1, background: expandido ? "rgba(37,99,235,0.05)" : "transparent", alignItems: "center" }}>
                   <div>
-                    <div style={{ color: "#60a5fa", fontWeight: 700, fontSize: 13 }}>{pedido.codigo || `RD-${pedido.id}`}</div>
-                    <div style={{ color: "#94a3b8", fontSize: 11, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</div>
+                    <div style={{ color: "#2563EB", fontWeight: 700, fontSize: 13 }}>{pedido.codigo || `RD-${pedido.id}`}</div>
+                    <div style={{ color: "#64748B", fontSize: 11, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</div>
                   </div>
                   <div>
                     {productos.slice(0, 2).map((p: any, i: number) => (
                       <div key={i} style={{ fontSize: 13, marginBottom: 2 }}>
-                        <strong style={{ color: "#60a5fa" }}>{p.referencia}</strong>
-                        <span style={{ color: "#94a3b8", marginLeft: 6, fontSize: 12 }}>{(p.descripcion || "").substring(0, 20)}{(p.descripcion || "").length > 20 ? "..." : ""}</span>
+                        <strong style={{ color: "#2563EB" }}>{p.referencia}</strong>
+                        <span style={{ color: "#64748B", marginLeft: 6, fontSize: 12 }}>{(p.descripcion || "").substring(0, 20)}{(p.descripcion || "").length > 20 ? "..." : ""}</span>
                       </div>
                     ))}
-                    {productos.length > 2 && <div style={{ color: "#94a3b8", fontSize: 11 }}>+{productos.length - 2} más</div>}
+                    {productos.length > 2 && <div style={{ color: "#64748B", fontSize: 11 }}>+{productos.length - 2} más</div>}
                   </div>
                   <div>
                     <button onClick={e => esVendedor ? abrirContactoCliente(pedido, e) : abrirContactoProveedor(pedido, e)} style={{ background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: 14, color: "#60a5fa", textDecoration: "underline dotted" }}>{contraparte.nombre}</div>
+                      <div style={{ fontWeight: 700, fontSize: 14, color: "#2563EB", textDecoration: "underline dotted" }}>{contraparte.nombre}</div>
                       <div style={{ color: "#475569", fontSize: 11, marginTop: 2 }}>👁 Ver contacto</div>
                     </button>
                   </div>
-                  <div style={{ color: "#22c55e", fontWeight: 900, fontSize: 16 }}>{fmt(pedido.total)}€</div>
+                  <div style={{ color: "#15803D", fontWeight: 900, fontSize: 16 }}>{fmt(pedido.total)}€</div>
                   <div><LogoAgencia agencia={agencia} /></div>
                   <div onClick={e => e.stopPropagation()}>
                     {trackingInfo ? (
-                      <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#60a5fa", fontWeight: 700, fontSize: 12, textDecoration: "none", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", padding: "5px 10px", borderRadius: 8 }}>
+                      <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#2563EB", fontWeight: 700, fontSize: 12, textDecoration: "none", background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", padding: "5px 10px", borderRadius: 8 }}>
                         🔍 {trackingInfo.tracking}
                       </a>
                     ) : (
                       <span style={{ color: "#475569", fontSize: 12 }}>—</span>
                     )}
                   </div>
-                  <div><span style={{ color: estadoColor[estado] || "#f59e0b", fontWeight: 700, fontSize: 12, background: `${estadoColor[estado]}22`, padding: "4px 10px", borderRadius: 999 }}>{estado.toUpperCase()}</span></div>
-                  <div><button onClick={e => { e.stopPropagation(); setPedidoExpandido(expandido ? null : pedido.id); }} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", color: "white", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 12 }}>{expandido ? "▲ Cerrar" : "▼ Ver"}</button></div>
+                  <div><span style={{ color: estadoColor[estado] || "#B45309", fontWeight: 700, fontSize: 12, background: `${estadoColor[estado]}22`, padding: "4px 10px", borderRadius: 999 }}>{estado.toUpperCase()}</span></div>
+                  <div><button onClick={e => { e.stopPropagation(); setPedidoExpandido(expandido ? null : pedido.id); }} style={{ background: "rgba(15,23,42,0.054)", border: "1px solid rgba(15,23,42,0.104)", color: "#0F172A", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 12 }}>{expandido ? "▲ Cerrar" : "▼ Ver"}</button></div>
                 </div>
                 {expandido && (
                   <div style={{ borderTop: "1px solid rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.04)", borderLeft: "3px solid #2563eb", padding: "20px 24px" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginBottom: 20 }}>
                       <div>
-                        <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, marginBottom: 10 }}>PRODUCTOS</p>
+                        <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, marginBottom: 10 }}>PRODUCTOS</p>
                         {productos.map((p: any, i: number) => (
-                          <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(255,255,255,0.04)", fontSize: 13 }}>
-                            <div><span style={{ fontWeight: 700, color: "#60a5fa" }}>{p.referencia}</span><span style={{ color: "#94a3b8", marginLeft: 8 }}>{p.descripcion}</span></div>
-                            <span style={{ color: "#22c55e", fontWeight: 700 }}>{fmt(p.precio)}€</span>
+                          <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(15,23,42,0.08)", fontSize: 13 }}>
+                            <div><span style={{ fontWeight: 700, color: "#2563EB" }}>{p.referencia}</span><span style={{ color: "#64748B", marginLeft: 8 }}>{p.descripcion}</span></div>
+                            <span style={{ color: "#15803D", fontWeight: 700 }}>{fmt(p.precio)}€</span>
                           </div>
                         ))}
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, alignContent: "start" }}>
-                        <div style={{ background: "#0f172a", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>TOTAL</p><p style={{ color: "#22c55e", fontWeight: 900, fontSize: 20, margin: 0 }}>{fmt(pedido.total)}€</p></div>
-                        <div style={{ background: "#0f172a", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>TRANSPORTE</p><div style={{ marginTop: 4 }}><LogoAgencia agencia={agencia} /></div></div>
-                        <div style={{ background: "#0f172a", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>PAGO</p><p style={{ fontWeight: 700, fontSize: 13, margin: 0 }}>{pedido.estado_pago || "pendiente"}</p></div>
-                        <div style={{ background: "#0f172a", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>ESTADO</p><p style={{ fontWeight: 700, fontSize: 13, margin: 0, color: estadoColor[estado] }}>{estado}</p></div>
+                        <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>TOTAL</p><p style={{ color: "#15803D", fontWeight: 900, fontSize: 20, margin: 0 }}>{fmt(pedido.total)}€</p></div>
+                        <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>TRANSPORTE</p><div style={{ marginTop: 4 }}><LogoAgencia agencia={agencia} /></div></div>
+                        <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>PAGO</p><p style={{ fontWeight: 700, fontSize: 13, margin: 0 }}>{pedido.estado_pago || "pendiente"}</p></div>
+                        <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "12px 16px" }}><p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>ESTADO</p><p style={{ fontWeight: 700, fontSize: 13, margin: 0, color: estadoColor[estado] }}>{estado}</p></div>
                       </div>
                     </div>
                     <AccionesExpandidas pedido={pedido} />
@@ -517,17 +517,17 @@ export default function Pedidos() {
       )}
 
       {modalContacto && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={() => setModalContacto(null)}>
-          <div style={{ background: "#0f172a", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(255,255,255,0.1)" }} onClick={e => e.stopPropagation()}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={() => setModalContacto(null)}>
+          <div style={{ background: "#FFFFFF", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(15,23,42,0.13)" }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
               <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>🏭 Datos del proveedor</h2>
-              <button onClick={() => setModalContacto(null)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 20 }}>✕</button>
+              <button onClick={() => setModalContacto(null)} style={{ background: "none", border: "none", color: "#64748B", cursor: "pointer", fontSize: 20 }}>✕</button>
             </div>
             <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 10, padding: "6px 14px", marginBottom: 20, display: "inline-block" }}>
-              <span style={{ color: "#60a5fa", fontSize: 13, fontWeight: 700 }}>Pedido {modalContacto.codigo || "#" + modalContacto.id}</span>
+              <span style={{ color: "#2563EB", fontSize: 13, fontWeight: 700 }}>Pedido {modalContacto.codigo || "#" + modalContacto.id}</span>
             </div>
             {!datosContacto ? (
-              <div style={{ textAlign: "center", padding: "30px 0", color: "#94a3b8" }}>Cargando datos...</div>
+              <div style={{ textAlign: "center", padding: "30px 0", color: "#64748B" }}>Cargando datos...</div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
@@ -539,10 +539,10 @@ export default function Pedidos() {
                   { label: "Ciudad", value: datosContacto.ciudad },
                   { label: "CP", value: datosContacto.codigo_postal },
                 ].filter(f => f.value).map(({ label, value, href }: any) => (
-                  <div key={label} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: "rgba(255,255,255,0.03)", borderRadius: 10 }}>
-                    <span style={{ color: "#94a3b8", fontSize: 13, width: 80, flexShrink: 0 }}>{label}</span>
+                  <div key={label} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: "rgba(15,23,42,0.03)", borderRadius: 10 }}>
+                    <span style={{ color: "#64748B", fontSize: 13, width: 80, flexShrink: 0 }}>{label}</span>
                     {href ? (
-                      <a href={href} style={{ color: "#60a5fa", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>{value}</a>
+                      <a href={href} style={{ color: "#2563EB", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>{value}</a>
                     ) : (
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{value}</span>
                     )}
@@ -550,27 +550,27 @@ export default function Pedidos() {
                 ))}
               </div>
             )}
-            <button onClick={() => setModalContacto(null)} style={{ width: "100%", marginTop: 20, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cerrar</button>
+            <button onClick={() => setModalContacto(null)} style={{ width: "100%", marginTop: 20, background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cerrar</button>
           </div>
         </div>
       )}
 
       {modalAnular && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: "#0f172a", borderRadius: 20, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(255,255,255,0.1)" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+          <div style={{ background: "#FFFFFF", borderRadius: 20, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(15,23,42,0.13)" }}>
             <h2 style={{ fontSize: 20, fontWeight: 900, marginBottom: 8 }}>❌ Anular pedido</h2>
-            <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: 20 }}>Pedido <strong style={{ color: "white" }}>{modalAnular.codigo || `#${modalAnular.id}`}</strong></p>
+            <p style={{ color: "#64748B", fontSize: 14, marginBottom: 20 }}>Pedido <strong style={{ color: "#0F172A" }}>{modalAnular.codigo || `#${modalAnular.id}`}</strong></p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
               {(esVendedor
                 ? ["🚫 Referencia agotada en almacén", "💶 Error en el precio publicado", "🔧 Artículo dañado o en mal estado"]
                 : ["🚫 Ya no necesito el artículo", "💳 La forma de pago no es la acordada", "💶 El precio no coincide con el publicado", "📍 El artículo no está disponible en la ubicación indicada", "⏱️ El plazo de entrega es demasiado largo"]
               ).map(motivo => (
-                <button key={motivo} onClick={() => setMotivoSeleccionado(motivo)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", fontWeight: 700, fontSize: isMobile ? 13 : 14, cursor: "pointer", background: motivoSeleccionado === motivo ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.05)", border: motivoSeleccionado === motivo ? "2px solid rgba(239,68,68,0.5)" : "1px solid rgba(255,255,255,0.08)", color: motivoSeleccionado === motivo ? "#f87171" : "white" }}>{motivo}</button>
+                <button key={motivo} onClick={() => setMotivoSeleccionado(motivo)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", fontWeight: 700, fontSize: isMobile ? 13 : 14, cursor: "pointer", background: motivoSeleccionado === motivo ? "rgba(239,68,68,0.2)" : "rgba(15,23,42,0.045)", border: motivoSeleccionado === motivo ? "2px solid rgba(239,68,68,0.5)" : "1px solid rgba(15,23,42,0.104)", color: motivoSeleccionado === motivo ? "#DC2626" : "#0F172A" }}>{motivo}</button>
               ))}
             </div>
             <div style={{ display: "flex", gap: 10 }}>
-              <button onClick={() => setModalAnular(null)} style={{ flex: 1, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
-              <button onClick={confirmarAnulacion} disabled={!motivoSeleccionado} style={{ flex: 1, background: motivoSeleccionado ? "linear-gradient(135deg,#dc2626,#991b1b)" : "rgba(255,255,255,0.05)", border: "none", color: motivoSeleccionado ? "white" : "#94a3b8", padding: "12px", borderRadius: 12, cursor: motivoSeleccionado ? "pointer" : "not-allowed", fontWeight: 900 }}>Confirmar</button>
+              <button onClick={() => setModalAnular(null)} style={{ flex: 1, background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
+              <button onClick={confirmarAnulacion} disabled={!motivoSeleccionado} style={{ flex: 1, background: motivoSeleccionado ? "linear-gradient(135deg,#dc2626,#991b1b)" : "rgba(15,23,42,0.045)", border: "none", color: motivoSeleccionado ? "white" : "#64748B", padding: "12px", borderRadius: 12, cursor: motivoSeleccionado ? "pointer" : "not-allowed", fontWeight: 900 }}>Confirmar</button>
             </div>
           </div>
         </div>
@@ -588,4 +588,4 @@ export default function Pedidos() {
   );
 }
 
-const btnFacturaStyle: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.3)", color: "#a78bfa", padding: "8px 14px", borderRadius: 10, fontWeight: 700, fontSize: 13 };
+const btnFacturaStyle: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(139,92,246,0.15)", border: "1px solid rgba(139,92,246,0.3)", color: "#7C3AED", padding: "8px 14px", borderRadius: 10, fontWeight: 700, fontSize: 13 };

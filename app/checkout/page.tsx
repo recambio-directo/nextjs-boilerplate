@@ -131,21 +131,21 @@ function SelectorPeso({ pesoKg, tramoPeso, onChange, compacto }: {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-        <label style={{ fontSize: 13, color: "#94a3b8", fontWeight: 700 }}>Peso del paquete</label>
-        <button onClick={() => setModoPreciso(m => !m)} style={{ background: "none", border: "none", color: "#60a5fa", fontSize: 11, fontWeight: 700, cursor: "pointer", padding: 0 }}>
+        <label style={{ fontSize: 13, color: "#64748B", fontWeight: 700 }}>Peso del paquete</label>
+        <button onClick={() => setModoPreciso(m => !m)} style={{ background: "none", border: "none", color: "#2563EB", fontSize: 11, fontWeight: 700, cursor: "pointer", padding: 0 }}>
           {modoPreciso ? "Elegir por tramo ▾" : "Indicar peso exacto ▸"}
         </button>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,0.03)", borderRadius: 14, padding: compacto ? "10px 14px" : "14px 18px", border: "1px solid rgba(255,255,255,0.06)", marginBottom: 12 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(15,23,42,0.03)", borderRadius: 14, padding: compacto ? "10px 14px" : "14px 18px", border: "1px solid rgba(15,23,42,0.08)", marginBottom: 12 }}>
         <div style={{ fontSize: compacto ? 28 : 36, transform: `scale(${escalaCaja})`, transition: "transform 0.25s ease", flexShrink: 0 }}>
           {tramo.icono}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ margin: 0, fontWeight: 900, fontSize: compacto ? 16 : 20, color: "white" }}>{pesoKg.toFixed(1)} kg</p>
+          <p style={{ margin: 0, fontWeight: 900, fontSize: compacto ? 16 : 20, color: "#0F172A" }}>{pesoKg.toFixed(1)} kg</p>
           <p style={{ margin: "2px 0 0", fontSize: 11, color: "#64748b" }}>{tramo.ejemplo}</p>
         </div>
-        <span style={{ background: "rgba(37,99,235,0.15)", color: "#60a5fa", fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 8, flexShrink: 0, whiteSpace: "nowrap" as const }}>
+        <span style={{ background: "rgba(37,99,235,0.15)", color: "#2563EB", fontSize: 11, fontWeight: 800, padding: "4px 10px", borderRadius: 8, flexShrink: 0, whiteSpace: "nowrap" as const }}>
           Tramo {tramo.label}
         </span>
       </div>
@@ -155,7 +155,7 @@ function SelectorPeso({ pesoKg, tramoPeso, onChange, compacto }: {
           {TRAMOS_PESO.map(t => {
             const sel = t.id === tramoPeso;
             return (
-              <button key={t.id} onClick={() => seleccionarTramo(t)} style={{ padding: "8px 4px", borderRadius: 10, border: sel ? "2px solid #2563eb" : "1px solid rgba(255,255,255,0.1)", background: sel ? "rgba(37,99,235,0.15)" : "rgba(255,255,255,0.02)", color: sel ? "#60a5fa" : "#94a3b8", fontWeight: 800, fontSize: 11, cursor: "pointer", textAlign: "center" as const }}>
+              <button key={t.id} onClick={() => seleccionarTramo(t)} style={{ padding: "8px 4px", borderRadius: 10, border: sel ? "2px solid #2563eb" : "1px solid rgba(15,23,42,0.13)", background: sel ? "rgba(37,99,235,0.15)" : "rgba(15,23,42,0.03)", color: sel ? "#2563EB" : "#64748B", fontWeight: 800, fontSize: 11, cursor: "pointer", textAlign: "center" as const }}>
                 {t.label}
               </button>
             );
@@ -173,10 +173,10 @@ function SelectorPeso({ pesoKg, tramoPeso, onChange, compacto }: {
             <input
               type="number" min={0.1} step={0.1} value={pesoKg}
               onChange={(e) => cambiarPesoPreciso(Number(e.target.value))}
-              style={{ flex: 1, background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 12px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }}
+              style={{ flex: 1, background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 12px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }}
               placeholder="Ej: 2.5"
             />
-            <span style={{ color: "#94a3b8", fontSize: 13, fontWeight: 700 }}>kg</span>
+            <span style={{ color: "#64748B", fontSize: 13, fontWeight: 700 }}>kg</span>
           </div>
         </div>
       )}
@@ -198,7 +198,7 @@ function GridTransporte({ opciones, precios, transporte, setTransporte, cargando
 }) {
   if (cargandoPrecios) {
     return (
-      <div style={{ padding: "30px 0", textAlign: "center" as const, color: "#94a3b8", fontSize: 13 }}>
+      <div style={{ padding: "30px 0", textAlign: "center" as const, color: "#64748B", fontSize: 13 }}>
         Calculando precios en cada agencia…
       </div>
     );
@@ -225,7 +225,7 @@ function GridTransporte({ opciones, precios, transporte, setTransporte, cargando
         const precioAgencia = precios.find(p => p.key === key)?.precio ?? 0;
         const { recogida, entrega, recogidaHoy } = calcularFechasEnvio(key);
         return (
-          <button key={key} onClick={() => setTransporte(key)} style={{ position: "relative" as const, borderRadius: 12, padding: "10px 10px", cursor: "pointer", textAlign: "left" as const, background: sel ? "rgba(37,99,235,0.08)" : "rgba(255,255,255,0.03)", border: sel ? "2px solid #2563eb" : esMasBarata ? "1px solid rgba(74,222,128,0.4)" : "1px solid rgba(255,255,255,0.08)", color: "white", display: "flex", flexDirection: "column" as const, gap: 4 }}>
+          <button key={key} onClick={() => setTransporte(key)} style={{ position: "relative" as const, borderRadius: 12, padding: "10px 10px", cursor: "pointer", textAlign: "left" as const, background: sel ? "rgba(37,99,235,0.08)" : "rgba(15,23,42,0.03)", border: sel ? "2px solid #2563eb" : esMasBarata ? "1px solid rgba(74,222,128,0.4)" : "1px solid rgba(15,23,42,0.104)", color: "#0F172A", display: "flex", flexDirection: "column" as const, gap: 4 }}>
             {esMasBarata && !sel && (
               <span style={{ position: "absolute" as const, top: -8, right: 8, background: "#16a34a", color: "white", fontSize: 9, fontWeight: 800, padding: "2px 6px", borderRadius: 6, letterSpacing: 0.3 }}>
                 MÁS BARATA
@@ -233,17 +233,17 @@ function GridTransporte({ opciones, precios, transporte, setTransporte, cargando
             )}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ background: color, color: textColor, fontWeight: 900, fontSize: 10, padding: "2px 7px", borderRadius: 4 }}>{label}</span>
-              <span style={{ fontWeight: 900, fontSize: 13, color: sel ? "#60a5fa" : esMisMedios ? "#4ade80" : "white" }}>{esMisMedios ? "Gratis" : `${precioAgencia.toFixed(2)}€`}</span>
+              <span style={{ fontWeight: 900, fontSize: 13, color: sel ? "#2563EB" : esMisMedios ? "#16A34A" : "#0F172A" }}>{esMisMedios ? "Gratis" : `${precioAgencia.toFixed(2)}€`}</span>
             </div>
             {!esMisMedios ? (
               <>
-                <p style={{ margin: 0, fontSize: 10, color: recogidaHoy ? "#4ade80" : "#fbbf24" }}>
+                <p style={{ margin: 0, fontSize: 10, color: recogidaHoy ? "#16A34A" : "#B45309" }}>
                   {recogidaHoy ? "Recogida hoy" : `Recogida ${fmtFecha(recogida)}`}
                 </p>
-                <p style={{ margin: 0, fontSize: 10, color: "#94a3b8" }}>Entrega {fmtFecha(entrega)}</p>
+                <p style={{ margin: 0, fontSize: 10, color: "#64748B" }}>Entrega {fmtFecha(entrega)}</p>
               </>
             ) : (
-              <p style={{ margin: 0, fontSize: 10, color: "#94a3b8" }}>Tú gestionas el envío</p>
+              <p style={{ margin: 0, fontSize: 10, color: "#64748B" }}>Tú gestionas el envío</p>
             )}
           </button>
         );
@@ -259,13 +259,13 @@ function Paso({ numero, titulo, icono, activo, completado, resumen, children, on
   onContinuar?: () => void; labelContinuar?: string; continuarDeshabilitado?: boolean;
 }) {
   return (
-    <div style={{ background: "rgba(15,23,42,0.95)", borderRadius: 16, border: activo ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.06)", overflow: "hidden", opacity: !activo && !completado ? 0.5 : 1 }}>
+    <div style={{ background: "#FFFFFF", borderRadius: 16, border: activo ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.08)", overflow: "hidden", opacity: !activo && !completado ? 0.5 : 1 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 16px" }}>
-        <div style={{ width: 28, height: 28, borderRadius: "50%", background: completado ? "rgba(22,163,74,0.2)" : activo ? "rgba(37,99,235,0.2)" : "rgba(255,255,255,0.06)", border: completado ? "1px solid rgba(22,163,74,0.5)" : activo ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-          {completado ? <span style={{ fontSize: 13, color: "#4ade80" }}>✓</span> : <span style={{ fontSize: 12, fontWeight: 700, color: activo ? "#60a5fa" : "#94a3b8" }}>{numero}</span>}
+        <div style={{ width: 28, height: 28, borderRadius: "50%", background: completado ? "rgba(22,163,74,0.2)" : activo ? "rgba(37,99,235,0.2)" : "rgba(15,23,42,0.054)", border: completado ? "1px solid rgba(22,163,74,0.5)" : activo ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.13)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          {completado ? <span style={{ fontSize: 13, color: "#16A34A" }}>✓</span> : <span style={{ fontSize: 12, fontWeight: 700, color: activo ? "#2563EB" : "#64748B" }}>{numero}</span>}
         </div>
-        <span style={{ fontWeight: 800, fontSize: 15, color: activo ? "white" : "#94a3b8", flex: 1 }}>{icono} {titulo}</span>
-        {completado && !activo && <span style={{ fontSize: 11, color: "#4ade80", fontWeight: 700 }}>✓ listo</span>}
+        <span style={{ fontWeight: 800, fontSize: 15, color: activo ? "#0F172A" : "#64748B", flex: 1 }}>{icono} {titulo}</span>
+        {completado && !activo && <span style={{ fontSize: 11, color: "#16A34A", fontWeight: 700 }}>✓ listo</span>}
       </div>
       {completado && !activo && resumen && (
         <div style={{ padding: "0 16px 14px" }}>{resumen}</div>
@@ -274,7 +274,7 @@ function Paso({ numero, titulo, icono, activo, completado, resumen, children, on
         <div style={{ padding: "0 16px 16px" }}>
           {children}
           {onContinuar && (
-            <button onClick={onContinuar} disabled={continuarDeshabilitado} style={{ width: "100%", marginTop: 14, padding: "13px", background: continuarDeshabilitado ? "rgba(255,255,255,0.08)" : "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", borderRadius: 12, color: continuarDeshabilitado ? "#64748b" : "white", fontWeight: 800, fontSize: 14, cursor: continuarDeshabilitado ? "not-allowed" : "pointer" }}>
+            <button onClick={onContinuar} disabled={continuarDeshabilitado} style={{ width: "100%", marginTop: 14, padding: "13px", background: continuarDeshabilitado ? "rgba(15,23,42,0.072)" : "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", borderRadius: 12, color: continuarDeshabilitado ? "#64748b" : "white", fontWeight: 800, fontSize: 14, cursor: continuarDeshabilitado ? "not-allowed" : "pointer" }}>
               {labelContinuar || "Continuar →"}
             </button>
           )}
@@ -691,25 +691,25 @@ export default function CheckoutPage() {
 
   // ── Resumen compacto siempre visible ─────────────────────────────────────
   const ResumenBar = () => (
-    <div style={{ background: "rgba(15,23,42,0.98)", borderRadius: 16, padding: "14px 16px", border: "1px solid rgba(255,255,255,0.08)" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#94a3b8", marginBottom: 6 }}>
+    <div style={{ background: "#FFFFFF", borderRadius: 16, padding: "14px 16px", border: "1px solid rgba(15,23,42,0.104)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#64748B", marginBottom: 6 }}>
         <span>{productos.length} artículo{productos.length !== 1 ? "s" : ""}</span>
         <span>Sub: {subtotal.toFixed(2)}€{transporte && transporte !== "Mis Medios" ? ` + ${precioTransporte.toFixed(2)}€ porte` : ""}{iva > 0 ? " + " + etiquetaImpuesto.split(" ")[0] : " · " + etiquetaImpuesto}</span>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontSize: 13, color: "#94a3b8" }}>Total</span>
-        <span style={{ fontSize: 22, fontWeight: 900, color: "#22c55e" }}>{total.toFixed(2)}€</span>
+        <span style={{ fontSize: 13, color: "#64748B" }}>Total</span>
+        <span style={{ fontSize: 22, fontWeight: 900, color: "#15803D" }}>{total.toFixed(2)}€</span>
       </div>
     </div>
   );
 
   const ModalRDPago = () => (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
-      <div style={{ background: "#0f172a", borderRadius: 24, padding: isMobile ? 24 : 36, maxWidth: 480, width: "100%", border: "1px solid rgba(37,99,235,0.3)" }}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}>
+      <div style={{ background: "#FFFFFF", borderRadius: 24, padding: isMobile ? 24 : 36, maxWidth: 480, width: "100%", border: "1px solid rgba(37,99,235,0.3)" }}>
         <div style={{ textAlign: "center", marginBottom: 24 }}>
           <div style={{ fontSize: 48, marginBottom: 12 }}>💳</div>
           <h2 style={{ fontSize: 22, fontWeight: 900, marginBottom: 8 }}>¿Qué es RD Pago?</h2>
-          <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.7 }}>Crédito exclusivo para clientes verificados. Compra ahora y paga en 15 días sin recargos.</p>
+          <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.7 }}>Crédito exclusivo para clientes verificados. Compra ahora y paga en 15 días sin recargos.</p>
         </div>
         <button onClick={() => setMostrarModalRD(false)} style={{ width: "100%", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "14px", borderRadius: 14, fontWeight: 900, fontSize: 15, cursor: "pointer" }}>Entendido</button>
       </div>
@@ -718,23 +718,23 @@ export default function CheckoutPage() {
 
   // ── MÓVIL / PWA — stepper acordeón ───────────────────────────────────────
   if (isMobile) return (
-    <main style={{ background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", minHeight: "100vh", padding: "16px 12px 24px" }}>
+    <main style={{ background: "linear-gradient(135deg,#EEF2F7,#EEF2F7)", color: "#0F172A", minHeight: "100vh", padding: "16px 12px 24px" }}>
       {mostrarModalRD && <ModalRDPago />}
 
       <h1 style={{ fontSize: 22, fontWeight: 900, marginBottom: 4 }}>Finalizar pedido</h1>
-      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 20 }}>{numProveedores > 1 ? `${numProveedores} proveedores · ` : ""}{productos.length} artículo{productos.length !== 1 ? "s" : ""}</p>
+      <p style={{ color: "#64748B", fontSize: 13, marginBottom: 20 }}>{numProveedores > 1 ? `${numProveedores} proveedores · ` : ""}{productos.length} artículo{productos.length !== 1 ? "s" : ""}</p>
 
       {/* Stepper indicador */}
       <div style={{ display: "flex", alignItems: "center", marginBottom: 20, gap: 0 }}>
         {[{ n: 1, label: "Entrega" }, { n: 2, label: "Peso" }, { n: 3, label: "Transporte" }, { n: 4, label: "Pago" }].map(({ n, label }, i) => (
           <React.Fragment key={n}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, flex: 1 }}>
-              <div style={{ width: 26, height: 26, borderRadius: "50%", background: paso > n ? "rgba(22,163,74,0.2)" : paso === n ? "rgba(37,99,235,0.2)" : "rgba(255,255,255,0.05)", border: paso > n ? "1px solid rgba(22,163,74,0.5)" : paso === n ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: paso > n ? "#4ade80" : paso === n ? "#60a5fa" : "#475569" }}>{paso > n ? "✓" : n}</span>
+              <div style={{ width: 26, height: 26, borderRadius: "50%", background: paso > n ? "rgba(22,163,74,0.2)" : paso === n ? "rgba(37,99,235,0.2)" : "rgba(15,23,42,0.045)", border: paso > n ? "1px solid rgba(22,163,74,0.5)" : paso === n ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.13)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: paso > n ? "#16A34A" : paso === n ? "#2563EB" : "#475569" }}>{paso > n ? "✓" : n}</span>
               </div>
-              <span style={{ fontSize: 9, color: paso === n ? "#60a5fa" : paso > n ? "#4ade80" : "#475569", fontWeight: 700 }}>{label}</span>
+              <span style={{ fontSize: 9, color: paso === n ? "#2563EB" : paso > n ? "#16A34A" : "#475569", fontWeight: 700 }}>{label}</span>
             </div>
-            {i < 3 && <div style={{ flex: 1, height: 1, background: paso > n + 1 ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.08)", marginBottom: 14 }} />}
+            {i < 3 && <div style={{ flex: 1, height: 1, background: paso > n + 1 ? "rgba(22,163,74,0.4)" : "rgba(15,23,42,0.072)", marginBottom: 14 }} />}
           </React.Fragment>
         ))}
       </div>
@@ -744,33 +744,33 @@ export default function CheckoutPage() {
         {/* PASO 1: Datos de entrega */}
         <Paso numero={1} titulo="Datos de entrega" icono="📍" activo={paso === 1} completado={paso > 1}
           resumen={
-            <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "10px 12px" }}>
+            <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 10, padding: "10px 12px" }}>
               <p style={{ margin: 0, fontWeight: 800, fontSize: 13 }}>{empresa}</p>
-              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>
+              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>
             </div>
           }
           onContinuar={() => setPaso(2)} labelContinuar="Continuar al peso →"
         >
           {!editandoDatos ? (
             <div>
-              <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
+              <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 12, padding: "12px 14px", marginBottom: 10 }}>
                 <p style={{ margin: 0, fontWeight: 800, fontSize: 14 }}>{empresa || "Sin empresa"}</p>
-                {cif && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#94a3b8" }}>CIF: {cif}</p>}
-                {direccion && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#94a3b8" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>}
-                {telefono && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#94a3b8" }}>{telefono}</p>}
+                {cif && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#64748B" }}>CIF: {cif}</p>}
+                {direccion && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#64748B" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>}
+                {telefono && <p style={{ margin: "4px 0 0", fontSize: 12, color: "#64748B" }}>{telefono}</p>}
               </div>
-              <button onClick={() => { setEmpresaEdit(empresa); setTelefonoEdit(telefono); setDireccionEdit(direccion); setCiudadEdit(ciudad); setCifEdit(cif); setEditandoDatos(true); }} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#60a5fa", padding: "8px 14px", borderRadius: 10, cursor: "pointer", fontWeight: 700, fontSize: 12, marginBottom: 2 }}>Editar datos</button>
+              <button onClick={() => { setEmpresaEdit(empresa); setTelefonoEdit(telefono); setDireccionEdit(direccion); setCiudadEdit(ciudad); setCifEdit(cif); setEditandoDatos(true); }} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#2563EB", padding: "8px 14px", borderRadius: 10, cursor: "pointer", fontWeight: 700, fontSize: 12, marginBottom: 2 }}>Editar datos</button>
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 2 }}>
               {[{ label: "Empresa", val: empresaEdit, set: setEmpresaEdit }, { label: "CIF", val: cifEdit, set: setCifEdit }, { label: "Dirección", val: direccionEdit, set: setDireccionEdit }, { label: "Ciudad", val: ciudadEdit, set: setCiudadEdit }, { label: "Teléfono", val: telefonoEdit, set: setTelefonoEdit }].map(({ label, val, set }) => (
                 <div key={label}>
-                  <p style={{ color: "#94a3b8", fontSize: 11, marginBottom: 4 }}>{label}</p>
-                  <input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 12px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} />
+                  <p style={{ color: "#64748B", fontSize: 11, marginBottom: 4 }}>{label}</p>
+                  <input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 12px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} />
                 </div>
               ))}
               <button onClick={() => { setEmpresa(empresaEdit); setTelefono(telefonoEdit); setDireccion(direccionEdit); setCiudad(ciudadEdit); setCif(cifEdit); setEditandoDatos(false); }} style={{ background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "11px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>Aplicar cambios</button>
-              <button onClick={() => setEditandoDatos(false)} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "9px", borderRadius: 10, cursor: "pointer", fontSize: 12 }}>Cancelar</button>
+              <button onClick={() => setEditandoDatos(false)} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "9px", borderRadius: 10, cursor: "pointer", fontSize: 12 }}>Cancelar</button>
             </div>
           )}
         </Paso>
@@ -778,9 +778,9 @@ export default function CheckoutPage() {
         {/* PASO 2: Peso del envío */}
         <Paso numero={2} titulo="Peso del envío" icono="⚖️" activo={paso === 2} completado={paso > 2}
           resumen={
-            <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "10px 12px", display: "flex", justifyContent: "space-between" }}>
+            <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 10, padding: "10px 12px", display: "flex", justifyContent: "space-between" }}>
               <span style={{ fontSize: 13, fontWeight: 800 }}>{pesoKg.toFixed(1)} kg</span>
-              <span style={{ fontSize: 12, color: "#94a3b8" }}>Tramo {TRAMOS_PESO.find(t => t.id === tramoPeso)?.label}</span>
+              <span style={{ fontSize: 12, color: "#64748B" }}>Tramo {TRAMOS_PESO.find(t => t.id === tramoPeso)?.label}</span>
             </div>
           }
           onContinuar={confirmarPesoYContinuar} labelContinuar="Calcular precios →"
@@ -792,15 +792,15 @@ export default function CheckoutPage() {
         <Paso numero={3} titulo="Transporte" icono="🚚" activo={paso === 3} completado={paso > 3}
           resumen={
             transporte ? (
-              <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "10px 12px", display: "flex", justifyContent: "space-between" }}>
+              <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 10, padding: "10px 12px", display: "flex", justifyContent: "space-between" }}>
                 <span style={{ fontSize: 13, fontWeight: 800 }}>{transporte}</span>
-                <span style={{ fontSize: 13, color: "#22c55e", fontWeight: 700 }}>{transporte === "Mis Medios" ? "Gratis" : `${getPrecioTransporte().toFixed(2)}€`}</span>
+                <span style={{ fontSize: 13, color: "#15803D", fontWeight: 700 }}>{transporte === "Mis Medios" ? "Gratis" : `${getPrecioTransporte().toFixed(2)}€`}</span>
               </div>
             ) : undefined
           }
           onContinuar={transporte ? () => setPaso(4) : undefined} labelContinuar="Continuar al pago →"
         >
-          {!transporte && !cargandoPrecios && <p style={{ color: "#f59e0b", fontSize: 12, marginBottom: 10 }}>Selecciona una agencia para continuar</p>}
+          {!transporte && !cargandoPrecios && <p style={{ color: "#B45309", fontSize: 12, marginBottom: 10 }}>Selecciona una agencia para continuar</p>}
           <GridTransporte opciones={opciones} precios={preciosAgencias} transporte={transporte} setTransporte={setTransporte} cargandoPrecios={cargandoPrecios} />
           <p style={{ color: "#475569", fontSize: 11, marginTop: 8, lineHeight: 1.6 }}>* Precio calculado para {pesoKg.toFixed(1)}kg. Las agencias pueden cobrar el porte real si el peso o volumen no coinciden con lo declarado.</p>
         </Paso>
@@ -811,52 +811,52 @@ export default function CheckoutPage() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 2 }}>
             {rdPagoActivo && (
-              <button onClick={() => setFormaPago("rd_pago")} style={{ padding: "14px", borderRadius: 12, textAlign: "left" as const, cursor: "pointer", background: formaPago === "rd_pago" ? "rgba(37,99,235,0.15)" : "rgba(255,255,255,0.04)", border: formaPago === "rd_pago" ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.08)" }}>
+              <button onClick={() => setFormaPago("rd_pago")} style={{ padding: "14px", borderRadius: 12, textAlign: "left" as const, cursor: "pointer", background: formaPago === "rd_pago" ? "rgba(37,99,235,0.15)" : "rgba(15,23,42,0.036)", border: formaPago === "rd_pago" ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.104)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <p style={{ fontWeight: 800, color: formaPago === "rd_pago" ? "#60a5fa" : "white", margin: 0, fontSize: 14 }}>RD Pago — 15 días</p>
-                  <span style={{ color: "#4ade80", fontWeight: 900 }}>{creditoRD.toFixed(2)}€</span>
+                  <p style={{ fontWeight: 800, color: formaPago === "rd_pago" ? "#2563EB" : "#0F172A", margin: 0, fontSize: 14 }}>RD Pago — 15 días</p>
+                  <span style={{ color: "#16A34A", fontWeight: 900 }}>{creditoRD.toFixed(2)}€</span>
                 </div>
-                <p style={{ color: "#94a3b8", fontSize: 12, margin: "4px 0 0" }}>Crédito disponible</p>
+                <p style={{ color: "#64748B", fontSize: 12, margin: "4px 0 0" }}>Crédito disponible</p>
               </button>
             )}
             {!rdPagoActivo && (
-              <div style={{ padding: "12px 14px", borderRadius: 12, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ padding: "12px 14px", borderRadius: 12, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div><p style={{ fontWeight: 800, color: "#64748b", margin: 0, fontSize: 13 }}>RD Pago — 15 días</p><p style={{ color: "#475569", fontSize: 11, margin: "2px 0 0" }}>No disponible</p></div>
-                <button onClick={() => setMostrarModalRD(true)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#60a5fa", padding: "5px 10px", borderRadius: 8, cursor: "pointer", fontSize: 11, fontWeight: 700 }}>¿Qué es?</button>
+                <button onClick={() => setMostrarModalRD(true)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#2563EB", padding: "5px 10px", borderRadius: 8, cursor: "pointer", fontSize: 11, fontWeight: 700 }}>¿Qué es?</button>
               </div>
             )}
-            <button onClick={() => setFormaPago("tarjeta")} style={{ padding: "14px", borderRadius: 12, textAlign: "left" as const, cursor: "pointer", background: formaPago === "tarjeta" ? "rgba(139,92,246,0.15)" : "rgba(255,255,255,0.04)", border: formaPago === "tarjeta" ? "2px solid rgba(139,92,246,0.5)" : "1px solid rgba(255,255,255,0.08)" }}>
-              <p style={{ fontWeight: 800, color: formaPago === "tarjeta" ? "#a78bfa" : "white", margin: 0, fontSize: 14 }}>Tarjeta bancaria</p>
-              <p style={{ color: "#94a3b8", fontSize: 12, margin: "4px 0 0" }}>Pago seguro con Stripe</p>
+            <button onClick={() => setFormaPago("tarjeta")} style={{ padding: "14px", borderRadius: 12, textAlign: "left" as const, cursor: "pointer", background: formaPago === "tarjeta" ? "rgba(139,92,246,0.15)" : "rgba(15,23,42,0.036)", border: formaPago === "tarjeta" ? "2px solid rgba(139,92,246,0.5)" : "1px solid rgba(15,23,42,0.104)" }}>
+              <p style={{ fontWeight: 800, color: formaPago === "tarjeta" ? "#7C3AED" : "#0F172A", margin: 0, fontSize: 14 }}>Tarjeta bancaria</p>
+              <p style={{ color: "#64748B", fontSize: 12, margin: "4px 0 0" }}>Pago seguro con Stripe</p>
             </button>
           </div>
         </Paso>
 
         {/* Artículos colapsables */}
-        <div style={{ background: "rgba(15,23,42,0.95)", borderRadius: 16, border: "1px solid rgba(255,255,255,0.06)", overflow: "hidden" }}>
+        <div style={{ background: "#FFFFFF", borderRadius: 16, border: "1px solid rgba(15,23,42,0.08)", overflow: "hidden" }}>
           <details>
             <summary style={{ padding: "14px 16px", cursor: "pointer", fontWeight: 800, fontSize: 14, listStyle: "none", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span>🛒 Artículos ({productos.length})</span>
-              <span style={{ fontSize: 12, color: "#94a3b8" }}>Ver ▾</span>
+              <span style={{ fontSize: 12, color: "#64748B" }}>Ver ▾</span>
             </summary>
             <div style={{ padding: "0 16px 16px" }}>
               {Array.from(grupos).map(([provId, grupo]) => (
                 <div key={provId}>
-                  {Array.from(grupos).length > 1 && <p style={{ color: "#60a5fa", fontSize: 11, fontWeight: 700, margin: "8px 0" }}>🏭 {grupo.nombre}</p>}
+                  {Array.from(grupos).length > 1 && <p style={{ color: "#2563EB", fontSize: 11, fontWeight: 700, margin: "8px 0" }}>🏭 {grupo.nombre}</p>}
                   {grupo.productos.map(p => (
-                    <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 12, borderBottom: "1px solid rgba(255,255,255,0.05)", marginBottom: 12 }}>
+                    <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 12, borderBottom: "1px solid rgba(15,23,42,0.08)", marginBottom: 12 }}>
                       <div style={{ flex: 1, minWidth: 0, marginRight: 8 }}>
                         <p style={{ fontWeight: 800, fontSize: 13, marginBottom: 2 }}>{p.referencia}</p>
-                        <p style={{ color: "#94a3b8", fontSize: 11 }}>{(p.descripcion || "").substring(0, 30)}</p>
+                        <p style={{ color: "#64748B", fontSize: 11 }}>{(p.descripcion || "").substring(0, 30)}</p>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
-                          <button onClick={() => setCantidades(prev => ({ ...prev, [p.referencia]: Math.max(1, (prev[p.referencia] || 1) - 1) }))} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontSize: 14 }}>-</button>
+                          <button onClick={() => setCantidades(prev => ({ ...prev, [p.referencia]: Math.max(1, (prev[p.referencia] || 1) - 1) }))} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(15,23,42,0.072)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontSize: 14 }}>-</button>
                           <span style={{ fontWeight: 700, fontSize: 13, minWidth: 18, textAlign: "center" }}>{cantidades[p.referencia] || 1}</span>
-                          <button onClick={() => { const max = Number(p.stock || 99); const actual = cantidades[p.referencia] || 1; if (actual >= max) { alert("Stock máximo: " + max); return; } setCantidades(prev => ({ ...prev, [p.referencia]: actual + 1 })); }} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontSize: 14 }}>+</button>
+                          <button onClick={() => { const max = Number(p.stock || 99); const actual = cantidades[p.referencia] || 1; if (actual >= max) { alert("Stock máximo: " + max); return; } setCantidades(prev => ({ ...prev, [p.referencia]: actual + 1 })); }} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(15,23,42,0.072)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontSize: 14 }}>+</button>
                         </div>
                       </div>
                       <div style={{ textAlign: "right", flexShrink: 0 }}>
                         <p style={{ fontWeight: 900, fontSize: 15 }}>{((Number(p.precio) + Number(p.impuesto || 0)) * (cantidades[p.referencia] || 1)).toFixed(2)}€</p>
-                        <button onClick={() => eliminarArticulo(p)} style={{ background: "rgba(239,68,68,0.1)", border: "none", color: "#f87171", padding: "3px 7px", borderRadius: 6, cursor: "pointer", fontSize: 11, marginTop: 4 }}>✕</button>
+                        <button onClick={() => eliminarArticulo(p)} style={{ background: "rgba(239,68,68,0.1)", border: "none", color: "#DC2626", padding: "3px 7px", borderRadius: 6, cursor: "pointer", fontSize: 11, marginTop: 4 }}>✕</button>
                       </div>
                     </div>
                   ))}
@@ -870,7 +870,7 @@ export default function CheckoutPage() {
         <ResumenBar />
 
         {/* Botón confirmar */}
-        <button onClick={finalizarCompra} disabled={!puedeConfirmar} style={{ width: "100%", background: puedeConfirmar ? "linear-gradient(135deg,#16a34a,#15803d)" : "rgba(255,255,255,0.08)", border: "none", color: puedeConfirmar ? "white" : "#64748b", padding: "16px", borderRadius: 14, fontWeight: 900, fontSize: 16, cursor: puedeConfirmar ? "pointer" : "not-allowed", marginTop: 4 }}>
+        <button onClick={finalizarCompra} disabled={!puedeConfirmar} style={{ width: "100%", background: puedeConfirmar ? "linear-gradient(135deg,#16a34a,#15803d)" : "rgba(15,23,42,0.072)", border: "none", color: puedeConfirmar ? "white" : "#64748b", padding: "16px", borderRadius: 14, fontWeight: 900, fontSize: 16, cursor: puedeConfirmar ? "pointer" : "not-allowed", marginTop: 4 }}>
           {cargando ? "PROCESANDO..." : paso < 4 ? `Completar paso ${paso} primero` : !transporte ? "Elige transporte" : numProveedores > 1 ? `CONFIRMAR ${numProveedores} PEDIDOS` : "CONFIRMAR PEDIDO"}
         </button>
 
@@ -881,7 +881,7 @@ export default function CheckoutPage() {
 
   /* ── DESKTOP ── */
   return (
-    <main style={{ minHeight: "calc(100dvh - var(--rd-alto-cabecera, 0px))", display: "grid", gridTemplateColumns: "1fr 400px", gap: 20, padding: "20px 28px", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", alignItems: "start" }}>
+    <main style={{ minHeight: "calc(100dvh - var(--rd-alto-cabecera, 0px))", display: "grid", gridTemplateColumns: "1fr 400px", gap: 20, padding: "20px 28px", background: "linear-gradient(135deg,#EEF2F7,#EEF2F7)", color: "#0F172A", alignItems: "start" }}>
       {mostrarModalRD && <ModalRDPago />}
 
       <section>
@@ -892,12 +892,12 @@ export default function CheckoutPage() {
           {[{ n: 1, label: "Datos de entrega" }, { n: 2, label: "Peso" }, { n: 3, label: "Transporte" }, { n: 4, label: "Forma de pago" }].map(({ n, label }, i) => (
             <React.Fragment key={n}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1 }}>
-                <div style={{ width: 32, height: 32, borderRadius: "50%", background: paso > n ? "rgba(22,163,74,0.2)" : paso === n ? "rgba(37,99,235,0.2)" : "rgba(255,255,255,0.05)", border: paso > n ? "1px solid rgba(22,163,74,0.5)" : paso === n ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: paso > n ? "#4ade80" : paso === n ? "#60a5fa" : "#475569" }}>{paso > n ? "✓" : n}</span>
+                <div style={{ width: 32, height: 32, borderRadius: "50%", background: paso > n ? "rgba(22,163,74,0.2)" : paso === n ? "rgba(37,99,235,0.2)" : "rgba(15,23,42,0.045)", border: paso > n ? "1px solid rgba(22,163,74,0.5)" : paso === n ? "1px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.13)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: paso > n ? "#16A34A" : paso === n ? "#2563EB" : "#475569" }}>{paso > n ? "✓" : n}</span>
                 </div>
-                <span style={{ fontSize: 14, fontWeight: paso === n ? 800 : 500, color: paso === n ? "white" : paso > n ? "#4ade80" : "#94a3b8" }}>{label}</span>
+                <span style={{ fontSize: 14, fontWeight: paso === n ? 800 : 500, color: paso === n ? "#0F172A" : paso > n ? "#16A34A" : "#64748B" }}>{label}</span>
               </div>
-              {i < 3 && <div style={{ flex: 1, height: 1, background: paso > n + 1 ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.08)", margin: "0 16px 0 0" }} />}
+              {i < 3 && <div style={{ flex: 1, height: 1, background: paso > n + 1 ? "rgba(22,163,74,0.4)" : "rgba(15,23,42,0.072)", margin: "0 16px 0 0" }} />}
             </React.Fragment>
           ))}
         </div>
@@ -907,39 +907,39 @@ export default function CheckoutPage() {
           {/* PASO 1 desktop */}
           <Paso numero={1} titulo="Datos de entrega" icono="📍" activo={paso === 1} completado={paso > 1}
             resumen={
-              <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
                   <p style={{ margin: 0, fontWeight: 800, fontSize: 14 }}>{empresa}</p>
-                  <p style={{ margin: "4px 0 0", fontSize: 13, color: "#94a3b8" }}>{direccion}{ciudad ? `, ${ciudad}` : ""} · {cif}</p>
+                  <p style={{ margin: "4px 0 0", fontSize: 13, color: "#64748B" }}>{direccion}{ciudad ? `, ${ciudad}` : ""} · {cif}</p>
                 </div>
-                <button onClick={() => setPaso(1)} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#60a5fa", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Editar</button>
+                <button onClick={() => setPaso(1)} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#2563EB", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Editar</button>
               </div>
             }
             onContinuar={() => setPaso(2)} labelContinuar="Continuar al peso →"
           >
             {!editandoDatos ? (
               <div>
-                <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 14, padding: "16px 18px", marginBottom: 14 }}>
+                <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 14, padding: "16px 18px", marginBottom: 14 }}>
                   <p style={{ margin: 0, fontWeight: 900, fontSize: 18 }}>{empresa || "Sin empresa"}</p>
-                  {cif && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#cbd5e1" }}>CIF: {cif}</p>}
-                  {direccion && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#cbd5e1" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>}
-                  {telefono && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#cbd5e1" }}>{telefono}</p>}
-                  {clienteEmail && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#cbd5e1" }}>{clienteEmail}</p>}
+                  {cif && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#334155" }}>CIF: {cif}</p>}
+                  {direccion && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#334155" }}>{direccion}{ciudad ? `, ${ciudad}` : ""}</p>}
+                  {telefono && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#334155" }}>{telefono}</p>}
+                  {clienteEmail && <p style={{ margin: "6px 0 0", fontSize: 14, color: "#334155" }}>{clienteEmail}</p>}
                 </div>
-                <button onClick={() => { setEmpresaEdit(empresa); setTelefonoEdit(telefono); setDireccionEdit(direccion); setCiudadEdit(ciudad); setCifEdit(cif); setEditandoDatos(true); }} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#60a5fa", padding: "8px 16px", borderRadius: 10, cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Editar datos de entrega</button>
+                <button onClick={() => { setEmpresaEdit(empresa); setTelefonoEdit(telefono); setDireccionEdit(direccion); setCiudadEdit(ciudad); setCifEdit(cif); setEditandoDatos(true); }} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#2563EB", padding: "8px 16px", borderRadius: 10, cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Editar datos de entrega</button>
               </div>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 2 }}>
                 {[{ label: "Empresa", val: empresaEdit, set: setEmpresaEdit }, { label: "CIF/NIF", val: cifEdit, set: setCifEdit }].map(({ label, val, set }) => (
-                  <div key={label}><p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 6 }}>{label}</p><input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
+                  <div key={label}><p style={{ color: "#64748B", fontSize: 12, marginBottom: 6 }}>{label}</p><input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
                 ))}
-                <div style={{ gridColumn: "1/-1" }}><p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 6 }}>Dirección</p><input value={direccionEdit} onChange={e => setDireccionEdit(e.target.value)} style={{ width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
+                <div style={{ gridColumn: "1/-1" }}><p style={{ color: "#64748B", fontSize: 12, marginBottom: 6 }}>Dirección</p><input value={direccionEdit} onChange={e => setDireccionEdit(e.target.value)} style={{ width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
                 {[{ label: "Ciudad", val: ciudadEdit, set: setCiudadEdit }, { label: "Teléfono", val: telefonoEdit, set: setTelefonoEdit }].map(({ label, val, set }) => (
-                  <div key={label}><p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 6 }}>{label}</p><input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
+                  <div key={label}><p style={{ color: "#64748B", fontSize: 12, marginBottom: 6 }}>{label}</p><input value={val} onChange={e => set(e.target.value)} style={{ width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const }} /></div>
                 ))}
                 <div style={{ gridColumn: "1/-1", display: "flex", gap: 10 }}>
                   <button onClick={() => { setEmpresa(empresaEdit); setTelefono(telefonoEdit); setDireccion(direccionEdit); setCiudad(ciudadEdit); setCif(cifEdit); setEditandoDatos(false); }} style={{ background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "12px 20px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 14 }}>Aplicar</button>
-                  <button onClick={() => setEditandoDatos(false)} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px 20px", borderRadius: 10, cursor: "pointer", fontSize: 13 }}>Cancelar</button>
+                  <button onClick={() => setEditandoDatos(false)} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px 20px", borderRadius: 10, cursor: "pointer", fontSize: 13 }}>Cancelar</button>
                 </div>
               </div>
             )}
@@ -948,9 +948,9 @@ export default function CheckoutPage() {
           {/* PASO 2 desktop: Peso */}
           <Paso numero={2} titulo="Peso del envío" icono="⚖️" activo={paso === 2} completado={paso > 2}
             resumen={
-              <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span style={{ fontSize: 14, fontWeight: 800 }}>{pesoKg.toFixed(1)} kg — Tramo {TRAMOS_PESO.find(t => t.id === tramoPeso)?.label}</span>
-                <button onClick={() => setPaso(2)} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#60a5fa", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cambiar</button>
+                <button onClick={() => setPaso(2)} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#2563EB", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cambiar</button>
               </div>
             }
             onContinuar={confirmarPesoYContinuar} labelContinuar="Calcular precios →"
@@ -964,18 +964,18 @@ export default function CheckoutPage() {
           <Paso numero={3} titulo="Transporte" icono="🚚" activo={paso === 3} completado={paso > 3}
             resumen={
               transporte ? (
-                <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ background: "rgba(15,23,42,0.036)", borderRadius: 12, padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontSize: 14, fontWeight: 800 }}>{transporte}</span>
                   <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                    <span style={{ fontSize: 14, color: "#22c55e", fontWeight: 700 }}>{transporte === "Mis Medios" ? "Gratis" : `${getPrecioTransporte().toFixed(2)}€`}</span>
-                    <button onClick={() => setPaso(3)} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#60a5fa", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cambiar</button>
+                    <span style={{ fontSize: 14, color: "#15803D", fontWeight: 700 }}>{transporte === "Mis Medios" ? "Gratis" : `${getPrecioTransporte().toFixed(2)}€`}</span>
+                    <button onClick={() => setPaso(3)} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#2563EB", padding: "6px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cambiar</button>
                   </div>
                 </div>
               ) : undefined
             }
             onContinuar={transporte ? () => setPaso(4) : undefined} labelContinuar="Continuar al pago →"
           >
-            {!transporte && !cargandoPrecios && <p style={{ color: "#f59e0b", fontSize: 13, marginBottom: 14 }}>⚠️ Selecciona una agencia para continuar</p>}
+            {!transporte && !cargandoPrecios && <p style={{ color: "#B45309", fontSize: 13, marginBottom: 14 }}>⚠️ Selecciona una agencia para continuar</p>}
             <GridTransporte opciones={opciones} precios={preciosAgencias} transporte={transporte} setTransporte={setTransporte} cargandoPrecios={cargandoPrecios} />
             <p style={{ color: "#475569", fontSize: 12, marginTop: 10, lineHeight: 1.6 }}>* Precio calculado para {pesoKg.toFixed(1)}kg. Las agencias se reservan el derecho a cobrar el porte real según el peso y volumen del envío. Las diferencias serán repercutidas al comprador mediante factura separada.</p>
           </Paso>
@@ -984,61 +984,61 @@ export default function CheckoutPage() {
           <Paso numero={4} titulo="Forma de pago" icono="💳" activo={paso === 4} completado={false}>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 2 }}>
               {rdPagoActivo && (
-                <button onClick={() => setFormaPago("rd_pago")} style={{ padding: "16px 18px", borderRadius: 14, textAlign: "left" as const, cursor: "pointer", background: formaPago === "rd_pago" ? "rgba(37,99,235,0.15)" : "rgba(255,255,255,0.04)", border: formaPago === "rd_pago" ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(255,255,255,0.08)" }}>
+                <button onClick={() => setFormaPago("rd_pago")} style={{ padding: "16px 18px", borderRadius: 14, textAlign: "left" as const, cursor: "pointer", background: formaPago === "rd_pago" ? "rgba(37,99,235,0.15)" : "rgba(15,23,42,0.036)", border: formaPago === "rd_pago" ? "2px solid rgba(37,99,235,0.5)" : "1px solid rgba(15,23,42,0.104)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <p style={{ fontWeight: 800, color: formaPago === "rd_pago" ? "#60a5fa" : "white", margin: 0 }}>RD Pago — 15 días</p>
-                    <span style={{ color: "#4ade80", fontWeight: 900, fontSize: 16 }}>{creditoRD.toFixed(2)}€</span>
+                    <p style={{ fontWeight: 800, color: formaPago === "rd_pago" ? "#2563EB" : "#0F172A", margin: 0 }}>RD Pago — 15 días</p>
+                    <span style={{ color: "#16A34A", fontWeight: 900, fontSize: 16 }}>{creditoRD.toFixed(2)}€</span>
                   </div>
-                  <p style={{ color: "#94a3b8", fontSize: 13, margin: "4px 0 0" }}>Crédito disponible — sin recargos</p>
+                  <p style={{ color: "#64748B", fontSize: 13, margin: "4px 0 0" }}>Crédito disponible — sin recargos</p>
                 </button>
               )}
               {!rdPagoActivo && (
-                <div style={{ padding: "14px 18px", borderRadius: 14, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center", opacity: 0.7 }}>
+                <div style={{ padding: "14px 18px", borderRadius: 14, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center", opacity: 0.7 }}>
                   <div><p style={{ fontWeight: 800, color: "#64748b", margin: 0 }}>RD Pago — 15 días</p><p style={{ color: "#475569", fontSize: 12, margin: "4px 0 0" }}>Crédito no disponible</p></div>
-                  <button onClick={() => setMostrarModalRD(true)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#60a5fa", padding: "7px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>¿Qué es?</button>
+                  <button onClick={() => setMostrarModalRD(true)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#2563EB", padding: "7px 14px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>¿Qué es?</button>
                 </div>
               )}
-              <button onClick={() => setFormaPago("tarjeta")} style={{ padding: "16px 18px", borderRadius: 14, textAlign: "left" as const, cursor: "pointer", background: formaPago === "tarjeta" ? "rgba(139,92,246,0.15)" : "rgba(255,255,255,0.04)", border: formaPago === "tarjeta" ? "2px solid rgba(139,92,246,0.5)" : "1px solid rgba(255,255,255,0.08)" }}>
-                <p style={{ fontWeight: 800, color: formaPago === "tarjeta" ? "#a78bfa" : "white", margin: 0 }}>Tarjeta bancaria</p>
-                <p style={{ color: "#94a3b8", fontSize: 13, margin: "4px 0 0" }}>Pago seguro con Stripe</p>
+              <button onClick={() => setFormaPago("tarjeta")} style={{ padding: "16px 18px", borderRadius: 14, textAlign: "left" as const, cursor: "pointer", background: formaPago === "tarjeta" ? "rgba(139,92,246,0.15)" : "rgba(15,23,42,0.036)", border: formaPago === "tarjeta" ? "2px solid rgba(139,92,246,0.5)" : "1px solid rgba(15,23,42,0.104)" }}>
+                <p style={{ fontWeight: 800, color: formaPago === "tarjeta" ? "#7C3AED" : "#0F172A", margin: 0 }}>Tarjeta bancaria</p>
+                <p style={{ color: "#64748B", fontSize: 13, margin: "4px 0 0" }}>Pago seguro con Stripe</p>
               </button>
             </div>
-            <button onClick={finalizarCompra} disabled={!puedeConfirmar} style={{ width: "100%", marginTop: 16, background: puedeConfirmar ? "linear-gradient(135deg,#16a34a,#15803d)" : "rgba(255,255,255,0.08)", border: "none", padding: 18, borderRadius: 16, color: puedeConfirmar ? "white" : "#64748b", fontWeight: 900, fontSize: 17, opacity: puedeConfirmar ? 1 : 0.5, cursor: puedeConfirmar ? "pointer" : "not-allowed", boxShadow: puedeConfirmar ? "0 8px 24px rgba(22,163,74,0.3)" : "none" }}>
+            <button onClick={finalizarCompra} disabled={!puedeConfirmar} style={{ width: "100%", marginTop: 16, background: puedeConfirmar ? "linear-gradient(135deg,#16a34a,#15803d)" : "rgba(15,23,42,0.072)", border: "none", padding: 18, borderRadius: 16, color: puedeConfirmar ? "white" : "#64748b", fontWeight: 900, fontSize: 17, opacity: puedeConfirmar ? 1 : 0.5, cursor: puedeConfirmar ? "pointer" : "not-allowed", boxShadow: puedeConfirmar ? "0 8px 24px rgba(22,163,74,0.3)" : "none" }}>
               {cargando ? "PROCESANDO..." : !transporte ? "Elige transporte primero" : numProveedores > 1 ? `CONFIRMAR ${numProveedores} PEDIDOS` : "CONFIRMAR PEDIDO"}
             </button>
-            <p style={{ color: "#94a3b8", fontSize: 12, textAlign: "center", marginTop: 10 }}>El proveedor recibirá su albarán automáticamente</p>
+            <p style={{ color: "#64748B", fontSize: 12, textAlign: "center", marginTop: 10 }}>El proveedor recibirá su albarán automáticamente</p>
           </Paso>
         </div>
       </section>
 
       {/* ASIDE DERECHO desktop */}
       <aside style={{ position: "sticky", top: "calc(var(--rd-alto-cabecera, 0px) + 20px)" }}>
-        <div style={{ background: "rgba(15,23,42,0.95)", borderRadius: 28, padding: 28, border: "1px solid rgba(255,255,255,0.06)" }}>
+        <div style={{ background: "#FFFFFF", borderRadius: 28, padding: 28, border: "1px solid rgba(15,23,42,0.08)" }}>
           <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 20 }}>RESUMEN</h2>
           {productos.length === 0 ? (
-            <p style={{ color: "#94a3b8", textAlign: "center", padding: "20px 0" }}>Tu cesta está vacía</p>
+            <p style={{ color: "#64748B", textAlign: "center", padding: "20px 0" }}>Tu cesta está vacía</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }}>
               {Array.from(grupos).map(([provId, grupo], gi) => (
                 <div key={provId}>
                   {Array.from(grupos).length > 1 && (
-                    <p style={{ color: "#60a5fa", fontSize: 11, fontWeight: 700, marginBottom: 8, marginTop: gi > 0 ? 12 : 0 }}>🏭 {grupo.nombre}</p>
+                    <p style={{ color: "#2563EB", fontSize: 11, fontWeight: 700, marginBottom: 8, marginTop: gi > 0 ? 12 : 0 }}>🏭 {grupo.nombre}</p>
                   )}
                   {grupo.productos.map(p => (
-                    <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 12, borderBottom: "1px solid rgba(255,255,255,0.05)", marginBottom: 12 }}>
+                    <div key={p.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 12, borderBottom: "1px solid rgba(15,23,42,0.08)", marginBottom: 12 }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{ fontWeight: 800, fontSize: 14, marginBottom: 2 }}>{p.descripcion || p.referencia}</p>
-                        <p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 6 }}>{p.referencia}</p>
-                        {p.impuesto && Number(p.impuesto) > 0 && <p style={{ color: "#fbbf24", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>+ {Number(p.impuesto).toFixed(2)}€ ecotasa</p>}
+                        <p style={{ color: "#64748B", fontSize: 12, marginBottom: 6 }}>{p.referencia}</p>
+                        {p.impuesto && Number(p.impuesto) > 0 && <p style={{ color: "#B45309", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>+ {Number(p.impuesto).toFixed(2)}€ ecotasa</p>}
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <button onClick={() => setCantidades(prev => ({ ...prev, [p.referencia]: Math.max(1, (prev[p.referencia] || 1) - 1) }))} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontSize: 14 }}>-</button>
+                          <button onClick={() => setCantidades(prev => ({ ...prev, [p.referencia]: Math.max(1, (prev[p.referencia] || 1) - 1) }))} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(15,23,42,0.072)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontSize: 14 }}>-</button>
                           <span style={{ fontWeight: 700, fontSize: 13, minWidth: 18, textAlign: "center" }}>{cantidades[p.referencia] || 1}</span>
-                          <button onClick={() => { const max = Number(p.stock || 99); const actual = cantidades[p.referencia] || 1; if (actual >= max) { alert("Stock máximo: " + max); return; } setCantidades(prev => ({ ...prev, [p.referencia]: actual + 1 })); }} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.1)", color: "white", cursor: "pointer", fontSize: 14 }}>+</button>
+                          <button onClick={() => { const max = Number(p.stock || 99); const actual = cantidades[p.referencia] || 1; if (actual >= max) { alert("Stock máximo: " + max); return; } setCantidades(prev => ({ ...prev, [p.referencia]: actual + 1 })); }} style={{ width: 26, height: 26, borderRadius: 6, background: "rgba(15,23,42,0.072)", border: "1px solid rgba(15,23,42,0.13)", color: "#0F172A", cursor: "pointer", fontSize: 14 }}>+</button>
                         </div>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
                         <strong style={{ fontSize: 14 }}>{((Number(p.precio) + Number(p.impuesto || 0)) * (cantidades[p.referencia] || 1)).toFixed(2)}€</strong>
-                        <button onClick={() => eliminarArticulo(p)} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", width: 30, height: 30, borderRadius: 8, cursor: "pointer", fontSize: 14 }}>✕</button>
+                        <button onClick={() => eliminarArticulo(p)} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", width: 30, height: 30, borderRadius: 8, cursor: "pointer", fontSize: 14 }}>✕</button>
                       </div>
                     </div>
                   ))}
@@ -1046,24 +1046,24 @@ export default function CheckoutPage() {
               ))}
               {numProveedores > 1 && (
                 <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 10, padding: "8px 12px" }}>
-                  <p style={{ color: "#60a5fa", fontSize: 12, fontWeight: 700, margin: 0 }}>Se crearán {numProveedores} pedidos separados</p>
+                  <p style={{ color: "#2563EB", fontSize: 12, fontWeight: 700, margin: 0 }}>Se crearán {numProveedores} pedidos separados</p>
                 </div>
               )}
             </div>
           )}
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#94a3b8" }}><span>Subtotal</span><span>{subtotal.toFixed(2)}€</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#94a3b8" }}><span>Transporte</span><span>{!transporte ? "Pendiente" : transporte === "Mis Medios" ? "Sin coste" : `${precioTransporte.toFixed(2)}€`}</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#94a3b8" }}><span>{etiquetaImpuesto}</span><span>{iva.toFixed(2)}€</span></div>
-            {notaImpuesto && <p style={{ color: "#fbbf24", fontSize: 11, lineHeight: 1.5, margin: 0 }}>{notaImpuesto}</p>}
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 20, paddingTop: 16, borderTop: "1px solid rgba(15,23,42,0.08)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#64748B" }}><span>Subtotal</span><span>{subtotal.toFixed(2)}€</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#64748B" }}><span>Transporte</span><span>{!transporte ? "Pendiente" : transporte === "Mis Medios" ? "Sin coste" : `${precioTransporte.toFixed(2)}€`}</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#64748B" }}><span>{etiquetaImpuesto}</span><span>{iva.toFixed(2)}€</span></div>
+            {notaImpuesto && <p style={{ color: "#B45309", fontSize: 11, lineHeight: 1.5, margin: 0 }}>{notaImpuesto}</p>}
           </div>
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: 15, fontWeight: 700 }}>TOTAL</span>
-            <span style={{ fontSize: 36, fontWeight: 900, color: "#22c55e" }}>{total.toFixed(2)}€</span>
+            <span style={{ fontSize: 36, fontWeight: 900, color: "#15803D" }}>{total.toFixed(2)}€</span>
           </div>
-          <p style={{ color: "#94a3b8", fontSize: 11, textAlign: "center", marginTop: 12 }}>Completa los 4 pasos para confirmar el pedido</p>
+          <p style={{ color: "#64748B", fontSize: 11, textAlign: "center", marginTop: 12 }}>Completa los 4 pasos para confirmar el pedido</p>
         </div>
       </aside>
 

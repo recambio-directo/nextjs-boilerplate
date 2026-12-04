@@ -6,14 +6,14 @@ import { supabase } from "../../lib/supabase";
 
 const ESTADO_INFO: Record<string, { label: string; color: string; emoji: string }> = {
   iniciada: { label: "Iniciada", color: "#f59e0b", emoji: "⏳" },
-  aceptada: { label: "Aceptada", color: "#4ade80", emoji: "✅" },
-  envio_pendiente: { label: "Envío pendiente", color: "#fbbf24", emoji: "📦" },
-  en_transito: { label: "En tránsito", color: "#60a5fa", emoji: "🚚" },
-  recibida: { label: "Recibida", color: "#a78bfa", emoji: "📥" },
+  aceptada: { label: "Aceptada", color: "#16A34A", emoji: "✅" },
+  envio_pendiente: { label: "Envío pendiente", color: "#B45309", emoji: "📦" },
+  en_transito: { label: "En tránsito", color: "#2563EB", emoji: "🚚" },
+  recibida: { label: "Recibida", color: "#7C3AED", emoji: "📥" },
   finalizada: { label: "Finalizada", color: "#22c55e", emoji: "🏁" },
-  rechazada: { label: "Rechazada", color: "#f87171", emoji: "🚫" },
+  rechazada: { label: "Rechazada", color: "#DC2626", emoji: "🚫" },
   cancelada: { label: "Cancelada", color: "#94a3b8", emoji: "❌" },
-  gestion_externa: { label: "Gestión externa", color: "#e879f9", emoji: "🔁" },
+  gestion_externa: { label: "Gestión externa", color: "#C026D3", emoji: "🔁" },
 };
 
 const TIPO_INFO: Record<string, { label: string; emoji: string }> = {
@@ -120,7 +120,7 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
   }
 
   return (
-    <div style={{ background: "rgba(15,23,42,0.92)", borderRadius: isMobile ? 14 : 20, padding: isMobile ? "14px" : "20px 24px", border: "1px solid rgba(255,255,255,0.06)" }}>
+    <div style={{ background: "#FFFFFF", borderRadius: isMobile ? 14 : 20, padding: isMobile ? "14px" : "20px 24px", border: "1px solid rgba(15,23,42,0.08)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14, flexWrap: "wrap", gap: 10 }}>
         <h2 style={{ fontSize: isMobile ? 18 : 22, fontWeight: 900, margin: 0 }}>
           🔄 DEVOLUCIONES
@@ -128,13 +128,13 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
         </h2>
         <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
           {[{ key: "pendientes", label: `⚡ Pendientes (${contadores.pendientes})` }, { key: "todas", label: `Todas (${contadores.todas})` }, { key: "finalizada", label: `🏁 (${contadores.finalizada || 0})` }, { key: "rechazada", label: `🚫 (${contadores.rechazada || 0})` }].map(({ key, label }) => (
-            <button key={key} onClick={() => setFiltroEstado(key)} style={{ padding: "6px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", flexShrink: 0, background: filtroEstado === key ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(255,255,255,0.05)", border: filtroEstado === key ? "none" : "1px solid rgba(255,255,255,0.08)", color: filtroEstado === key ? "white" : "#94a3b8" }}>{label}</button>
+            <button key={key} onClick={() => setFiltroEstado(key)} style={{ padding: "6px 12px", borderRadius: 999, fontWeight: 700, cursor: "pointer", fontSize: 12, whiteSpace: "nowrap", flexShrink: 0, background: filtroEstado === key ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "rgba(15,23,42,0.045)", border: filtroEstado === key ? "none" : "1px solid rgba(15,23,42,0.104)", color: filtroEstado === key ? "white" : "#64748B" }}>{label}</button>
           ))}
         </div>
       </div>
 
       {devolucionesFiltradas.length === 0 && (
-        <div style={{ padding: "30px 20px", textAlign: "center", color: "#94a3b8" }}>{filtroEstado === "pendientes" ? "✅ No tienes devoluciones pendientes de gestionar" : "Sin devoluciones en este filtro"}</div>
+        <div style={{ padding: "30px 20px", textAlign: "center", color: "#64748B" }}>{filtroEstado === "pendientes" ? "✅ No tienes devoluciones pendientes de gestionar" : "Sin devoluciones en este filtro"}</div>
       )}
 
       <div style={{ display: "grid", gap: 10 }}>
@@ -143,16 +143,16 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
           const cargando = procesando === dev.id;
           const tipo = TIPO_INFO[dev.tipo] || { label: dev.tipo, emoji: "•" };
           return (
-            <div key={dev.id} style={{ background: "rgba(2,6,23,0.5)", borderRadius: 14, border: dev.estado === "iniciada" ? "1px solid rgba(245,158,11,0.35)" : "1px solid rgba(255,255,255,0.06)", overflow: "hidden" }}>
+            <div key={dev.id} style={{ background: "#EEF2F7", borderRadius: 14, border: dev.estado === "iniciada" ? "1px solid rgba(245,158,11,0.35)" : "1px solid rgba(15,23,42,0.08)", overflow: "hidden" }}>
               <div onClick={() => setExpandida(abierta ? null : dev.id)} style={{ padding: "14px 16px", cursor: "pointer" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap" }}>
                   <div>
-                    <p style={{ color: "#60a5fa", fontWeight: 800, fontSize: 14, margin: 0 }}>{dev.codigo} <span style={{ color: "#94a3b8", fontWeight: 700, fontSize: 12 }}>· Pedido {dev.pedido_codigo || `#${dev.pedido_id}`}</span></p>
-                    <p style={{ fontSize: 13, margin: 0, marginTop: 4 }}><strong style={{ color: "#60a5fa" }}>{dev.referencia}</strong><span style={{ color: "#94a3b8", marginLeft: 8 }}>{(dev.descripcion || "").substring(0, 32)}{dev.cantidad > 1 ? ` ×${dev.cantidad}` : ""}</span></p>
-                    <p style={{ color: "#94a3b8", fontSize: 12, margin: 0, marginTop: 4 }}>🔧 {dev.solicitante_nombre || "-"} · {tipo.emoji} {tipo.label} · {new Date(dev.created_at).toLocaleDateString("es-ES")}</p>
+                    <p style={{ color: "#2563EB", fontWeight: 800, fontSize: 14, margin: 0 }}>{dev.codigo} <span style={{ color: "#64748B", fontWeight: 700, fontSize: 12 }}>· Pedido {dev.pedido_codigo || `#${dev.pedido_id}`}</span></p>
+                    <p style={{ fontSize: 13, margin: 0, marginTop: 4 }}><strong style={{ color: "#2563EB" }}>{dev.referencia}</strong><span style={{ color: "#64748B", marginLeft: 8 }}>{(dev.descripcion || "").substring(0, 32)}{dev.cantidad > 1 ? ` ×${dev.cantidad}` : ""}</span></p>
+                    <p style={{ color: "#64748B", fontSize: 12, margin: 0, marginTop: 4 }}>🔧 {dev.solicitante_nombre || "-"} · {tipo.emoji} {tipo.label} · {new Date(dev.created_at).toLocaleDateString("es-ES")}</p>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <p style={{ color: "#22c55e", fontWeight: 900, fontSize: 16, margin: 0, marginBottom: 4 }}>{fmt(dev.importe)}€</p>
+                    <p style={{ color: "#15803D", fontWeight: 900, fontSize: 16, margin: 0, marginBottom: 4 }}>{fmt(dev.importe)}€</p>
                     <BadgeEstado estado={dev.estado} />
                   </div>
                 </div>
@@ -162,48 +162,48 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
               {abierta && (
                 <div style={{ borderTop: "1px solid rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.04)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
                   {dev.motivo_texto && (
-                    <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "10px 14px" }}>
-                      <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>💬 MOTIVO DEL TALLER</p>
+                    <div style={{ background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 10, padding: "10px 14px" }}>
+                      <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>💬 MOTIVO DEL TALLER</p>
                       <p style={{ fontSize: 13, margin: 0 }}>{dev.motivo_texto}</p>
                     </div>
                   )}
                   {dev.agencia_devolucion && (
                     <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 10, padding: "10px 14px", fontSize: 13 }}>
-                      <span style={{ color: "#94a3b8", fontWeight: 700, fontSize: 11 }}>🚚 ENVÍO DE VUELTA: </span>
-                      <strong style={{ color: "#60a5fa" }}>{dev.agencia_devolucion}</strong>
-                      {dev.codigo_transporte && <span style={{ marginLeft: 8, fontFamily: "monospace", color: "white", fontWeight: 700 }}>{dev.codigo_transporte}</span>}
+                      <span style={{ color: "#64748B", fontWeight: 700, fontSize: 11 }}>🚚 ENVÍO DE VUELTA: </span>
+                      <strong style={{ color: "#2563EB" }}>{dev.agencia_devolucion}</strong>
+                      {dev.codigo_transporte && <span style={{ marginLeft: 8, fontFamily: "monospace", color: "#0F172A", fontWeight: 700 }}>{dev.codigo_transporte}</span>}
                       {dev.etiqueta_devolucion_url && (
                         <a href={dev.etiqueta_devolucion_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, marginLeft: 12, background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "6px 14px", borderRadius: 8, fontWeight: 700, fontSize: 12, textDecoration: "none" }}>📄 Ver etiqueta</a>
                       )}
                     </div>
                   )}
                   {dev.estado === "rechazada" && dev.motivo_rechazo && (
-                    <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "10px 14px", borderRadius: 10, fontSize: 13, fontWeight: 700 }}>🚫 Rechazada: {dev.motivo_rechazo}</div>
+                    <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "10px 14px", borderRadius: 10, fontSize: 13, fontWeight: 700 }}>🚫 Rechazada: {dev.motivo_rechazo}</div>
                   )}
 
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button onClick={() => abrirChat(dev)} style={{ background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "8px 16px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>💬 Abrir chat</button>
-                    <button onClick={() => abrirContacto(dev)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#60a5fa", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>👁 Ver contacto taller</button>
+                    <button onClick={() => abrirContacto(dev)} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", color: "#2563EB", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>👁 Ver contacto taller</button>
 
                     {puedeCerrarMutuo(dev) && (
-                      <button onClick={() => cerrarMutuoAcuerdo(dev)} disabled={cargando} style={{ background: "rgba(22,163,74,0.1)", border: "1px solid rgba(22,163,74,0.25)", color: "#4ade80", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13, opacity: cargando ? 0.7 : 1 }}>🤝 Cerrar de mutuo acuerdo</button>
+                      <button onClick={() => cerrarMutuoAcuerdo(dev)} disabled={cargando} style={{ background: "rgba(22,163,74,0.1)", border: "1px solid rgba(22,163,74,0.25)", color: "#16A34A", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13, opacity: cargando ? 0.7 : 1 }}>🤝 Cerrar de mutuo acuerdo</button>
                     )}
 
                     {dev.estado === "iniciada" && (
                       <>
                         <button onClick={() => aceptarDevolucion(dev)} disabled={cargando} style={{ background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "8px 16px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: 13, opacity: cargando ? 0.7 : 1 }}>{cargando ? "Guardando..." : "✅ Aceptar"}</button>
-                        <button onClick={() => { setModalRechazo(dev); setMotivoRechazo(""); }} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🚫 Rechazar</button>
-                        <button onClick={() => marcarGestionExterna(dev)} style={{ background: "rgba(232,121,249,0.1)", border: "1px solid rgba(232,121,249,0.25)", color: "#e879f9", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🔁 Gestión externa</button>
+                        <button onClick={() => { setModalRechazo(dev); setMotivoRechazo(""); }} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🚫 Rechazar</button>
+                        <button onClick={() => marcarGestionExterna(dev)} style={{ background: "rgba(232,121,249,0.1)", border: "1px solid rgba(232,121,249,0.25)", color: "#C026D3", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13 }}>🔁 Gestión externa</button>
                       </>
                     )}
                     {dev.estado === "en_transito" && (
                       <button onClick={() => marcarRecibida(dev)} disabled={cargando} style={{ background: "linear-gradient(135deg,#7c3aed,#6d28d9)", border: "none", color: "white", padding: "8px 16px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: 13, opacity: cargando ? 0.7 : 1 }}>{cargando ? "Guardando..." : "📥 Marcar como recibida"}</button>
                     )}
                     {dev.estado === "recibida" && (
-                      <div style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#fbbf24", fontWeight: 700 }}>⏳ Pieza recibida — Pendiente de que el taller confirme el abono</div>
+                      <div style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#B45309", fontWeight: 700 }}>⏳ Pieza recibida — Pendiente de que el taller confirme el abono</div>
                     )}
                   </div>
-                  {dev.estado === "recibida" && <p style={{ color: "#94a3b8", fontSize: 12, margin: 0 }}>💡 Al finalizar confirmas que el abono al taller queda gestionado entre las partes.</p>}
+                  {dev.estado === "recibida" && <p style={{ color: "#64748B", fontSize: 12, margin: 0 }}>💡 Al finalizar confirmas que el abono al taller queda gestionado entre las partes.</p>}
                 </div>
               )}
             </div>
@@ -213,18 +213,18 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
 
       {/* MODAL RECHAZO */}
       {modalRechazo && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-          <div style={{ background: "#0f172a", borderRadius: 20, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(255,255,255,0.1)" }}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+          <div style={{ background: "#FFFFFF", borderRadius: 20, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(15,23,42,0.13)" }}>
             <h2 style={{ fontSize: 20, fontWeight: 900, marginBottom: 8 }}>🚫 Rechazar devolución</h2>
-            <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: 20 }}>Devolución <strong style={{ color: "white" }}>{modalRechazo.codigo}</strong></p>
+            <p style={{ color: "#64748B", fontSize: 14, marginBottom: 20 }}>Devolución <strong style={{ color: "#0F172A" }}>{modalRechazo.codigo}</strong></p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
               {MOTIVOS_RECHAZO.map(motivo => (
-                <button key={motivo} onClick={() => setMotivoRechazo(motivo)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", fontWeight: 700, fontSize: isMobile ? 13 : 14, cursor: "pointer", background: motivoRechazo === motivo ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.05)", border: motivoRechazo === motivo ? "2px solid rgba(239,68,68,0.5)" : "1px solid rgba(255,255,255,0.08)", color: motivoRechazo === motivo ? "#f87171" : "white" }}>{motivo}</button>
+                <button key={motivo} onClick={() => setMotivoRechazo(motivo)} style={{ padding: "12px 16px", borderRadius: 10, textAlign: "left", fontWeight: 700, fontSize: isMobile ? 13 : 14, cursor: "pointer", background: motivoRechazo === motivo ? "rgba(239,68,68,0.2)" : "rgba(15,23,42,0.045)", border: motivoRechazo === motivo ? "2px solid rgba(239,68,68,0.5)" : "1px solid rgba(15,23,42,0.104)", color: motivoRechazo === motivo ? "#DC2626" : "#0F172A" }}>{motivo}</button>
               ))}
             </div>
             <div style={{ display: "flex", gap: 10 }}>
-              <button onClick={() => setModalRechazo(null)} style={{ flex: 1, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
-              <button onClick={confirmarRechazo} disabled={!motivoRechazo} style={{ flex: 1, background: motivoRechazo ? "linear-gradient(135deg,#dc2626,#991b1b)" : "rgba(255,255,255,0.05)", border: "none", color: motivoRechazo ? "white" : "#94a3b8", padding: "12px", borderRadius: 12, cursor: motivoRechazo ? "pointer" : "not-allowed", fontWeight: 900 }}>Confirmar rechazo</button>
+              <button onClick={() => setModalRechazo(null)} style={{ flex: 1, background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cancelar</button>
+              <button onClick={confirmarRechazo} disabled={!motivoRechazo} style={{ flex: 1, background: motivoRechazo ? "linear-gradient(135deg,#dc2626,#991b1b)" : "rgba(15,23,42,0.045)", border: "none", color: motivoRechazo ? "white" : "#64748B", padding: "12px", borderRadius: 12, cursor: motivoRechazo ? "pointer" : "not-allowed", fontWeight: 900 }}>Confirmar rechazo</button>
             </div>
           </div>
         </div>
@@ -232,17 +232,17 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
 
       {/* MODAL CONTACTO */}
       {modalContacto && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={() => setModalContacto(null)}>
-          <div style={{ background: "#0f172a", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(255,255,255,0.1)" }} onClick={e => e.stopPropagation()}>
+        <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }} onClick={() => setModalContacto(null)}>
+          <div style={{ background: "#FFFFFF", borderRadius: 24, padding: "clamp(20px,4vw,36px)", width: "min(480px,92vw)", border: "1px solid rgba(15,23,42,0.13)" }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
               <h2 style={{ fontSize: 20, fontWeight: 900, margin: 0 }}>🔧 Datos del taller</h2>
-              <button onClick={() => setModalContacto(null)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 20 }}>✕</button>
+              <button onClick={() => setModalContacto(null)} style={{ background: "none", border: "none", color: "#64748B", cursor: "pointer", fontSize: 20 }}>✕</button>
             </div>
             <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 10, padding: "6px 14px", marginBottom: 20, display: "inline-block" }}>
-              <span style={{ color: "#60a5fa", fontSize: 13, fontWeight: 700 }}>Devolución {modalContacto.codigo}</span>
+              <span style={{ color: "#2563EB", fontSize: 13, fontWeight: 700 }}>Devolución {modalContacto.codigo}</span>
             </div>
             {!datosContacto ? (
-              <div style={{ textAlign: "center", padding: "30px 0", color: "#94a3b8" }}>Cargando datos...</div>
+              <div style={{ textAlign: "center", padding: "30px 0", color: "#64748B" }}>Cargando datos...</div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
@@ -254,14 +254,14 @@ export default function SeccionDevoluciones({ isMobile = false }: { isMobile?: b
                   { label: "Ciudad", value: datosContacto.ciudad },
                   { label: "CP", value: datosContacto.codigo_postal },
                 ].filter(f => f.value).map(({ label, value, href }: any) => (
-                  <div key={label} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: "rgba(255,255,255,0.03)", borderRadius: 10 }}>
-                    <span style={{ color: "#94a3b8", fontSize: 13, width: 80, flexShrink: 0 }}>{label}</span>
-                    {href ? <a href={href} style={{ color: "#60a5fa", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>{value}</a> : <span style={{ fontWeight: 700, fontSize: 14 }}>{value}</span>}
+                  <div key={label} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: "rgba(15,23,42,0.03)", borderRadius: 10 }}>
+                    <span style={{ color: "#64748B", fontSize: 13, width: 80, flexShrink: 0 }}>{label}</span>
+                    {href ? <a href={href} style={{ color: "#2563EB", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>{value}</a> : <span style={{ fontWeight: 700, fontSize: 14 }}>{value}</span>}
                   </div>
                 ))}
               </div>
             )}
-            <button onClick={() => setModalContacto(null)} style={{ width: "100%", marginTop: 20, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cerrar</button>
+            <button onClick={() => setModalContacto(null)} style={{ width: "100%", marginTop: 20, background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "12px", borderRadius: 12, cursor: "pointer", fontWeight: 700 }}>Cerrar</button>
           </div>
         </div>
       )}

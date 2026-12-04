@@ -90,7 +90,7 @@ export default function PublicarPieza() {
           background: "white",
           padding: "40px",
           borderRadius: "20px",
-          boxShadow: "0 5px 20px rgba(0,0,0,0.05)",
+          boxShadow: "0 5px 20px rgba(15,23,42,0.013)",
         }}
       >
         <h1

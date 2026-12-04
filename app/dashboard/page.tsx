@@ -22,6 +22,7 @@ export default function Dashboard() {
   const [telefono, setTelefono] = useState("");
   const [iban, setIban] = useState("");
   const [slideActual, setSlideActual] = useState(0);
+  const [modoVehiculo, setModoVehiculo] = useState<"mat" | "vin">("mat");
   // Banner del asistente: se muestra hasta esta fecha (cámbiala para alargarlo o quitarlo)
   const mostrarPromoAsistente = new Date() <= new Date("2026-12-31T23:59:59");
   const totalSlides = mostrarPromoAsistente ? 4 : 3;
@@ -132,18 +133,18 @@ export default function Dashboard() {
         <div style={{ background: "linear-gradient(135deg,rgba(37,99,235,0.15),rgba(37,99,235,0.05))", border: "1px solid rgba(37,99,235,0.3)", borderRadius: isMobile ? 16 : 20, padding: isMobile ? 20 : 20, ...cajaRD }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
             <div>
-              <div style={{ display: "inline-block", background: "rgba(37,99,235,0.2)", color: "#60a5fa", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10 }}>💳 RD PAGO ACTIVO</div>
+              <div style={{ display: "inline-block", background: "rgba(37,99,235,0.2)", color: "#2563EB", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10 }}>💳 RD PAGO ACTIVO</div>
               <h3 style={{ fontSize: isMobile ? 22 : 22, fontWeight: 900, marginBottom: 6 }}>Crédito disponible</h3>
-              <p style={{ color: "#94a3b8", fontSize: 14 }}>Compra ahora y paga en 15 días sin recargos</p>
+              <p style={{ color: "#64748B", fontSize: 14 }}>Compra ahora y paga en 15 días sin recargos</p>
             </div>
             <div style={{ textAlign: "right" }}>
-              <p style={{ fontSize: isMobile ? 36 : 38, fontWeight: 900, color: creditoRD > 0 ? "#22c55e" : "#f87171", lineHeight: 1 }}>{creditoRD.toFixed(2)}€</p>
-              <p style={{ color: "#94a3b8", fontSize: 13, marginTop: 4 }}>disponibles</p>
+              <p style={{ fontSize: isMobile ? 36 : 38, fontWeight: 900, color: creditoRD > 0 ? "#15803D" : "#DC2626", lineHeight: 1 }}>{creditoRD.toFixed(2)}€</p>
+              <p style={{ color: "#64748B", fontSize: 13, marginTop: 4 }}>disponibles</p>
             </div>
           </div>
           {creditoRD <= 0 && (
             <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 10, padding: "10px 14px", marginTop: 14 }}>
-              <p style={{ color: "#f87171", fontSize: 13, fontWeight: 700, margin: 0 }}>⚠️ Crédito agotado — contacta con Recambio Directo para renovar tu límite</p>
+              <p style={{ color: "#DC2626", fontSize: 13, fontWeight: 700, margin: 0 }}>⚠️ Crédito agotado — contacta con Recambio Directo para renovar tu límite</p>
             </div>
           )}
         </div>
@@ -153,32 +154,32 @@ export default function Dashboard() {
     if (rdPagoSolicitado || rdSolicitadoOk) {
       return (
         <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)", borderRadius: isMobile ? 16 : 20, padding: isMobile ? 20 : 20, ...cajaRD }}>
-          <div style={{ display: "inline-block", background: "rgba(245,158,11,0.2)", color: "#fbbf24", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10 }}>⏳ SOLICITUD EN REVISIÓN</div>
+          <div style={{ display: "inline-block", background: "rgba(245,158,11,0.2)", color: "#B45309", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10 }}>⏳ SOLICITUD EN REVISIÓN</div>
           <h3 style={{ fontSize: isMobile ? 20 : 20, fontWeight: 900, marginBottom: 8 }}>RD Pago — Pendiente de activación</h3>
-          <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.6 }}>Tu solicitud ha sido recibida. Revisaremos tu cuenta y te notificaremos por email cuando esté activada.</p>
+          <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6 }}>Tu solicitud ha sido recibida. Revisaremos tu cuenta y te notificaremos por email cuando esté activada.</p>
         </div>
       );
     }
 
     if (!req.cumpleTodo) {
       return (
-        <div style={{ background: "rgba(15,23,42,0.95)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: isMobile ? 16 : 20, padding: isMobile ? 20 : 20, ...cajaRD }}>
-          <div style={{ display: "inline-block", background: "rgba(255,255,255,0.05)", color: "#94a3b8", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>💳 RD PAGO</div>
+        <div style={{ background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.08)", borderRadius: isMobile ? 16 : 20, padding: isMobile ? 20 : 20, ...cajaRD }}>
+          <div style={{ display: "inline-block", background: "rgba(15,23,42,0.045)", color: "#64748B", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>💳 RD PAGO</div>
           <h3 style={{ fontSize: isMobile ? 20 : 20, fontWeight: 900, marginBottom: 8 }}>Paga en 15 días sin recargos</h3>
-          <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: isMobile ? 18 : 10 }}>Completa los siguientes requisitos para solicitar RD Pago:</p>
+          <p style={{ color: "#64748B", fontSize: 14, marginBottom: isMobile ? 18 : 10 }}>Completa los siguientes requisitos para solicitar RD Pago:</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, background: req.cumpleMes ? "rgba(22,163,74,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${req.cumpleMes ? "rgba(22,163,74,0.3)" : "rgba(255,255,255,0.06)"}`, borderRadius: 10, padding: isMobile ? "12px 16px" : "8px 12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, background: req.cumpleMes ? "rgba(22,163,74,0.08)" : "rgba(15,23,42,0.03)", border: `1px solid ${req.cumpleMes ? "rgba(22,163,74,0.3)" : "rgba(15,23,42,0.08)"}`, borderRadius: 10, padding: isMobile ? "12px 16px" : "8px 12px" }}>
               <span style={{ fontSize: 20 }}>{req.cumpleMes ? "✅" : "⏳"}</span>
               <div>
-                <p style={{ fontWeight: 700, fontSize: 14, color: req.cumpleMes ? "#4ade80" : "white" }}>1 mes activo en la plataforma</p>
-                <p style={{ color: "#94a3b8", fontSize: 12 }}>{req.cumpleMes ? "Completado" : `${req.diasActivo} de 30 días`}</p>
+                <p style={{ fontWeight: 700, fontSize: 14, color: req.cumpleMes ? "#16A34A" : "#0F172A" }}>1 mes activo en la plataforma</p>
+                <p style={{ color: "#64748B", fontSize: 12 }}>{req.cumpleMes ? "Completado" : `${req.diasActivo} de 30 días`}</p>
               </div>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, background: req.cumplePedido ? "rgba(22,163,74,0.08)" : "rgba(255,255,255,0.03)", border: `1px solid ${req.cumplePedido ? "rgba(22,163,74,0.3)" : "rgba(255,255,255,0.06)"}`, borderRadius: 10, padding: isMobile ? "12px 16px" : "8px 12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, background: req.cumplePedido ? "rgba(22,163,74,0.08)" : "rgba(15,23,42,0.03)", border: `1px solid ${req.cumplePedido ? "rgba(22,163,74,0.3)" : "rgba(15,23,42,0.08)"}`, borderRadius: 10, padding: isMobile ? "12px 16px" : "8px 12px" }}>
               <span style={{ fontSize: 20 }}>{req.cumplePedido ? "✅" : "🛒"}</span>
               <div>
-                <p style={{ fontWeight: 700, fontSize: 14, color: req.cumplePedido ? "#4ade80" : "white" }}>Al menos 1 pedido pagado con tarjeta</p>
-                <p style={{ color: "#94a3b8", fontSize: 12 }}>{req.cumplePedido ? "Completado" : "Pendiente"}</p>
+                <p style={{ fontWeight: 700, fontSize: 14, color: req.cumplePedido ? "#16A34A" : "#0F172A" }}>Al menos 1 pedido pagado con tarjeta</p>
+                <p style={{ color: "#64748B", fontSize: 12 }}>{req.cumplePedido ? "Completado" : "Pendiente"}</p>
               </div>
             </div>
           </div>
@@ -188,24 +189,24 @@ export default function Dashboard() {
 
     return (
       <div style={{ background: "linear-gradient(135deg,rgba(22,163,74,0.1),rgba(22,163,74,0.03))", border: "1px solid rgba(22,163,74,0.3)", borderRadius: isMobile ? 16 : 20, padding: isMobile ? 20 : 20, ...cajaRD }}>
-        <div style={{ display: "inline-block", background: "rgba(22,163,74,0.2)", color: "#4ade80", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>✅ REQUISITOS CUMPLIDOS</div>
+        <div style={{ display: "inline-block", background: "rgba(22,163,74,0.2)", color: "#16A34A", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 12 }}>✅ REQUISITOS CUMPLIDOS</div>
         <h3 style={{ fontSize: isMobile ? 22 : 22, fontWeight: 900, marginBottom: 8 }}>Solicitar RD Pago</h3>
-        <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: isMobile ? 20 : 12, lineHeight: 1.5 }}>Ya puedes solicitar RD Pago. Con un crédito inicial de hasta <strong style={{ color: "white" }}>200€</strong>, compra ahora y paga en 15 días sin recargos.</p>
+        <p style={{ color: "#64748B", fontSize: 14, marginBottom: isMobile ? 20 : 12, lineHeight: 1.5 }}>Ya puedes solicitar RD Pago. Con un crédito inicial de hasta <strong style={{ color: "#0F172A" }}>200€</strong>, compra ahora y paga en 15 días sin recargos.</p>
         <div style={{ marginBottom: 14 }}>
-          <label style={{ display: "block", color: "#94a3b8", fontSize: 13, fontWeight: 700, marginBottom: 6 }}>IBAN (obligatorio para domiciliación)</label>
+          <label style={{ display: "block", color: "#64748B", fontSize: 13, fontWeight: 700, marginBottom: 6 }}>IBAN (obligatorio para domiciliación)</label>
           <input
             type="text"
             value={iban}
             onChange={(e) => setIban(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
             placeholder="ES00 0000 0000 0000 0000 0000"
             maxLength={34}
-            style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: `1px solid ${iban.trim().length >= 20 ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.1)"}`, borderRadius: 10, padding: "10px 14px", color: "white", fontSize: 15, fontFamily: "monospace", letterSpacing: 1, outline: "none", boxSizing: "border-box" }}
+            style={{ width: "100%", background: "rgba(15,23,42,0.045)", border: `1px solid ${iban.trim().length >= 20 ? "rgba(22,163,74,0.4)" : "rgba(15,23,42,0.13)"}`, borderRadius: 10, padding: "10px 14px", color: "#0F172A", fontSize: 15, fontFamily: "monospace", letterSpacing: 1, outline: "none", boxSizing: "border-box" }}
           />
           {iban.trim().length > 0 && iban.trim().length < 20 && (
-            <p style={{ color: "#fbbf24", fontSize: 12, marginTop: 4 }}>El IBAN debe tener entre 20 y 34 caracteres</p>
+            <p style={{ color: "#B45309", fontSize: 12, marginTop: 4 }}>El IBAN debe tener entre 20 y 34 caracteres</p>
           )}
         </div>
-        <button onClick={solicitarRDPago} disabled={solicitandoRD || iban.trim().length < 20} style={{ background: (solicitandoRD || iban.trim().length < 20) ? "rgba(255,255,255,0.05)" : "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: isMobile ? "14px 24px" : "12px 22px", borderRadius: 14, fontWeight: 900, fontSize: isMobile ? 14 : 16, cursor: (solicitandoRD || iban.trim().length < 20) ? "not-allowed" : "pointer", opacity: (solicitandoRD || iban.trim().length < 20) ? 0.5 : 1 }}>
+        <button onClick={solicitarRDPago} disabled={solicitandoRD || iban.trim().length < 20} style={{ background: (solicitandoRD || iban.trim().length < 20) ? "rgba(15,23,42,0.045)" : "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: isMobile ? "14px 24px" : "12px 22px", borderRadius: 14, fontWeight: 900, fontSize: isMobile ? 14 : 16, cursor: (solicitandoRD || iban.trim().length < 20) ? "not-allowed" : "pointer", opacity: (solicitandoRD || iban.trim().length < 20) ? 0.5 : 1 }}>
           {solicitandoRD ? "Enviando solicitud..." : "💳 Solicitar RD Pago"}
         </button>
       </div>
@@ -227,91 +228,54 @@ export default function Dashboard() {
   ];
 
   const estadoColor = (estado?: string) => {
-    if (estado === "entregado") return { bg: "rgba(22,163,74,0.18)", color: "#4ade80" };
-    if (estado === "enviado")   return { bg: "rgba(139,92,246,0.18)", color: "#a78bfa" };
-    if (estado === "preparando") return { bg: "rgba(37,99,235,0.18)", color: "#60a5fa" };
+    if (estado === "entregado") return { bg: "rgba(22,163,74,0.18)", color: "#16A34A" };
+    if (estado === "enviado")   return { bg: "rgba(139,92,246,0.18)", color: "#7C3AED" };
+    if (estado === "preparando") return { bg: "rgba(37,99,235,0.18)", color: "#2563EB" };
     return { bg: "rgba(245,158,11,0.18)", color: "#f59e0b" };
   };
 
   // ── Barra de búsqueda fija (matrícula + referencia) ──
+  // Buscador de vehículo: una sola tarjeta con pestañas Matrícula / Bastidor (mismo destino que antes: /dashboard/vehiculo?q=)
   const barraBusqueda = (
-    <div style={{
-      position: "sticky", top: 0, zIndex: 50,
-      background: "rgba(2,6,23,0.97)", backdropFilter: "blur(12px)",
-      borderBottom: "1px solid rgba(255,255,255,0.06)",
-      padding: isMobile ? "10px 12px" : "12px 50px",
-    }}>
-      <div style={{ display: "flex", gap: isMobile ? 8 : 16, alignItems: "center", flexWrap: isMobile ? "wrap" : "nowrap" }}>
-        {/* Campo matrícula estilo placa española */}
-        <form onSubmit={(e) => { e.preventDefault(); const v = (e.currentTarget.elements.namedItem("mat") as HTMLInputElement)?.value?.trim(); if (v) window.location.href = `/dashboard/vehiculo?q=${encodeURIComponent(v)}`; }} style={{ display: "flex", flex: isMobile ? "1 1 100%" : "0 0 auto" }}>
-          <div style={{
-            display: "flex", alignItems: "center",
-            background: "white", borderRadius: 6, overflow: "hidden",
-            border: "2px solid #1e3a5f",
-            height: isMobile ? 44 : 48,
-          }}>
-            {/* Banda azul EU */}
-            <div style={{
-              width: isMobile ? 28 : 34, height: "100%",
-              background: "linear-gradient(180deg,#003399,#002277)",
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-              flexShrink: 0,
-            }}>
-              <span style={{ color: "#ffcc00", fontSize: isMobile ? 7 : 8, fontWeight: 900, lineHeight: 1, letterSpacing: 1 }}>★★★</span>
-              <span style={{ color: "white", fontSize: isMobile ? 11 : 13, fontWeight: 900, lineHeight: 1.2 }}>E</span>
-              <span style={{ color: "#ffcc00", fontSize: isMobile ? 7 : 8, fontWeight: 900, lineHeight: 1, letterSpacing: 1 }}>★★★</span>
+    <div style={{ position: "sticky", top: 0, zIndex: 50, background: "#EEF2F7", padding: isMobile ? "10px 12px 0" : "16px 24px 0" }}>
+      <div style={{ background: "#FFFFFF", border: "1px solid #E1E7F0", borderRadius: 14, boxShadow: "0 1px 2px rgba(11,18,34,0.05)", padding: isMobile ? 10 : 12, display: "flex", flexWrap: "wrap", gap: isMobile ? 8 : 12, alignItems: "center" }}>
+        <div role="tablist" aria-label="Buscar vehículo por" style={{ display: "flex", gap: 4, padding: 4, background: "#F1F4F9", borderRadius: 10, flex: isMobile ? "1 1 100%" : "0 0 auto" }}>
+          {([["mat", "Matrícula"], ["vin", "Bastidor (VIN)"]] as const).map(([k, l]) => (
+            <button key={k} type="button" role="tab" aria-selected={modoVehiculo === k} onClick={() => setModoVehiculo(k)} style={{
+              flex: isMobile ? 1 : undefined, height: isMobile ? 36 : 38, padding: "0 16px", border: "none", borderRadius: 7, cursor: "pointer",
+              fontSize: 14, fontWeight: modoVehiculo === k ? 700 : 600,
+              background: modoVehiculo === k ? "#FFFFFF" : "transparent", color: modoVehiculo === k ? "#0B1222" : "#55627A",
+              boxShadow: modoVehiculo === k ? "0 1px 2px rgba(11,18,34,0.12)" : "none",
+            }}>{l}</button>
+          ))}
+        </div>
+        <form key={modoVehiculo} onSubmit={(e) => { e.preventDefault(); const v = (e.currentTarget.elements.namedItem(modoVehiculo) as HTMLInputElement)?.value?.trim(); if (v) window.location.href = `/dashboard/vehiculo?q=${encodeURIComponent(v)}`; }} style={{ display: "flex", gap: isMobile ? 8 : 10, flex: "1 1 360px", minWidth: 0 }}>
+          {modoVehiculo === "mat" ? (
+            /* Matrícula estilo placa española */
+            <div style={{ display: "flex", alignItems: "stretch", flex: 1, maxWidth: isMobile ? undefined : 360, height: isMobile ? 44 : 48, background: "#FFFFFF", border: "2px solid #1e3a5f", borderRadius: 8, overflow: "hidden" }}>
+              <div style={{ width: isMobile ? 28 : 32, background: "linear-gradient(180deg,#003399,#002277)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <span style={{ color: "#ffcc00", fontSize: 7, fontWeight: 900, lineHeight: 1, letterSpacing: 1 }}>★★★</span>
+                <span style={{ color: "white", fontSize: isMobile ? 11 : 13, fontWeight: 900, lineHeight: 1.2 }}>E</span>
+                <span style={{ color: "#ffcc00", fontSize: 7, fontWeight: 900, lineHeight: 1, letterSpacing: 1 }}>★★★</span>
+              </div>
+              <input name="mat" type="text" aria-label="Matrícula" placeholder="0000 BBB" autoComplete="off" style={{
+                flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", color: "#0B1222",
+                fontWeight: 900, fontSize: isMobile ? 17 : 20, letterSpacing: 3, padding: "0 14px",
+                fontFamily: "'Arial', sans-serif", textTransform: "uppercase",
+              }} />
             </div>
-            <input
-              name="mat" type="text"
-              placeholder={isMobile ? "Matrícula..." : "Matrícula / Bastidor"}
-              style={{
-                border: "none", outline: "none", background: "transparent",
-                color: "#1a1a1a", fontWeight: 900,
-                fontSize: isMobile ? 16 : 18, letterSpacing: 2,
-                padding: isMobile ? "0 8px" : "0 14px",
-                width: isMobile ? "100%" : 220,
-                fontFamily: "'Arial', sans-serif",
-                textTransform: "uppercase",
-              }}
-            />
-            <button type="submit" style={{
-              background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none",
-              color: "white", fontWeight: 800, fontSize: isMobile ? 12 : 13,
-              padding: isMobile ? "0 12px" : "0 18px",
-              height: "100%", cursor: "pointer", whiteSpace: "nowrap",
-            }}>🔍</button>
-          </div>
-        </form>
-        {/* Campo bastidor (VIN) */}
-        <form onSubmit={(e) => { e.preventDefault(); const v = (e.currentTarget.elements.namedItem("vin") as HTMLInputElement)?.value?.trim(); if (v) window.location.href = `/dashboard/vehiculo?q=${encodeURIComponent(v)}`; }} style={{ display: "flex", flex: 1 }}>
-          <div style={{
-            display: "flex", alignItems: "center", flex: 1,
-            background: "rgba(15,23,42,0.9)",
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: 10, overflow: "hidden",
-            height: isMobile ? 44 : 48,
-          }}>
-            <span style={{ padding: isMobile ? "0 8px" : "0 14px", color: "#64748b", fontSize: isMobile ? 14 : 16, flexShrink: 0 }}>🔧</span>
-            <input
-              name="vin" type="text"
-              placeholder={isMobile ? "Bastidor VIN..." : "Bastidor (VIN) — Ej: WVWZZZ3CZWE123456"}
-              maxLength={17}
-              style={{
-                border: "none", outline: "none", background: "transparent",
-                color: "white", fontSize: isMobile ? 14 : 15,
-                flex: 1, padding: "0",
-                textTransform: "uppercase",
-                letterSpacing: 1,
-                fontWeight: 700,
-              }}
-            />
-            <button type="submit" style={{
-              background: "rgba(37,99,235,0.2)", border: "none", borderLeft: "1px solid rgba(255,255,255,0.06)",
-              color: "#60a5fa", fontWeight: 800, fontSize: isMobile ? 12 : 13,
-              padding: isMobile ? "0 12px" : "0 20px",
-              height: "100%", cursor: "pointer", whiteSpace: "nowrap",
-            }}>Buscar</button>
-          </div>
+          ) : (
+            <div style={{ display: "flex", alignItems: "center", flex: 1, height: isMobile ? 44 : 48, background: "#FFFFFF", border: "1px solid #D3DBE7", borderRadius: 8, overflow: "hidden" }}>
+              <input name="vin" type="text" aria-label="Bastidor (VIN)" placeholder={isMobile ? "Bastidor VIN..." : "Ej: WVWZZZ3CZWE123456"} maxLength={17} autoComplete="off" style={{
+                flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", color: "#0B1222",
+                fontWeight: 700, fontSize: isMobile ? 14 : 16, letterSpacing: 1, padding: "0 14px", textTransform: "uppercase",
+              }} />
+            </div>
+          )}
+          <button type="submit" style={{
+            height: isMobile ? 44 : 48, padding: isMobile ? "0 16px" : "0 22px", border: "none", borderRadius: 8, cursor: "pointer",
+            background: "#2563EB", color: "white", fontWeight: 700, fontSize: isMobile ? 14 : 15, whiteSpace: "nowrap", flexShrink: 0,
+          }}>{isMobile ? "Buscar" : "Identificar vehículo"}</button>
         </form>
       </div>
     </div>
@@ -319,7 +283,7 @@ export default function Dashboard() {
 
   /* ── MÓVIL ── */
   if (isMobile) return (
-    <main style={{ background: "linear-gradient(180deg,#020617,#020b2d)", color: "white", minHeight: "100vh" }}>
+    <main style={{ background: "linear-gradient(180deg,#EEF2F7,#EEF2F7)", color: "#0F172A", minHeight: "100vh" }}>
       {barraBusqueda}
       {/* CARRUSEL MÓVIL */}
       <div style={{ position: "relative", height: 200, overflow: "hidden" }}>
@@ -350,18 +314,18 @@ export default function Dashboard() {
         </div>
       </div>
       <div style={{ display: "grid", gap: 10, padding: "16px 16px 0" }}>
-        <Link href="/dashboard/vehiculo" style={{ display: "block", textDecoration: "none", color: "white", background: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(16,185,129,0.12) 100%)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 16, padding: "18px 16px", position: "relative", overflow: "hidden" }}>
+        <Link href="/dashboard/vehiculo" style={{ display: "block", textDecoration: "none", color: "#0F172A", background: "linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(16,185,129,0.12) 100%)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 16, padding: "18px 16px", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: -10, right: -10, fontSize: 50, opacity: 0.1 }}>🚗</div>
-          <div style={{ display: "inline-block", background: "rgba(22,163,74,0.25)", color: "#4ade80", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 6 }}>🆕 NUEVO</div>
+          <div style={{ display: "inline-block", background: "rgba(22,163,74,0.25)", color: "#16A34A", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 6 }}>🆕 NUEVO</div>
           <h3 style={{ fontSize: 16, fontWeight: 900, marginBottom: 4 }}>Catálogo de Vehículos</h3>
-          <p style={{ color: "#94a3b8", fontSize: 11, lineHeight: 1.4, marginBottom: 8 }}>Matrícula o VIN → piezas compatibles con stock en tiempo real</p>
+          <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.4, marginBottom: 8 }}>Matrícula o VIN → piezas compatibles con stock en tiempo real</p>
           <span style={{ display: "inline-flex", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", borderRadius: 8, padding: "7px 14px", fontSize: 11, fontWeight: 800 }}>Explorar →</span>
         </Link>
-        <Link href="/dashboard/catalogos" style={{ display: "block", textDecoration: "none", color: "white", background: "linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(234,88,12,0.08) 100%)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: 16, padding: "18px 16px", position: "relative", overflow: "hidden" }}>
+        <Link href="/dashboard/catalogos" style={{ display: "block", textDecoration: "none", color: "#0F172A", background: "linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(234,88,12,0.08) 100%)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: 16, padding: "18px 16px", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: -10, right: -10, fontSize: 50, opacity: 0.1 }}>📚</div>
-          <div style={{ display: "inline-block", background: "rgba(245,158,11,0.25)", color: "#fbbf24", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 6 }}>📚 CATÁLOGOS</div>
+          <div style={{ display: "inline-block", background: "rgba(245,158,11,0.25)", color: "#B45309", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 6 }}>📚 CATÁLOGOS</div>
           <h3 style={{ fontSize: 16, fontWeight: 900, marginBottom: 4 }}>Catálogos de Proveedores</h3>
-          <p style={{ color: "#94a3b8", fontSize: 11, lineHeight: 1.4, marginBottom: 8 }}>Busca referencias en catálogos y consulta stock disponible</p>
+          <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.4, marginBottom: 8 }}>Busca referencias en catálogos y consulta stock disponible</p>
           <span style={{ display: "inline-flex", background: "linear-gradient(135deg,#d97706,#b45309)", borderRadius: 8, padding: "7px 14px", fontSize: 11, fontWeight: 800 }}>Ver catálogos →</span>
         </Link>
       </div>
@@ -372,10 +336,10 @@ export default function Dashboard() {
           { label: "Facturado", value: `${facturacion.toFixed(0)}€`, unit: "" },
           { label: "Mis piezas", value: piezasTaller.length, unit: "refs" },
         ].map(({ label, value, unit }) => (
-          <div key={label} style={{ background: "rgba(15,23,42,0.95)", borderRadius: 14, padding: "14px 12px", border: "1px solid rgba(255,255,255,0.06)", textAlign: "center" }}>
+          <div key={label} style={{ background: "#FFFFFF", borderRadius: 14, padding: "14px 12px", border: "1px solid rgba(15,23,42,0.08)", textAlign: "center" }}>
             <p style={{ color: "#64748b", fontSize: 10, fontWeight: 700, marginBottom: 4 }}>{label}</p>
             <p style={{ fontSize: 22, fontWeight: 900, lineHeight: 1 }}>{value}</p>
-            {unit && <p style={{ color: "#94a3b8", fontSize: 10, marginTop: 2 }}>{unit}</p>}
+            {unit && <p style={{ color: "#64748B", fontSize: 10, marginTop: 2 }}>{unit}</p>}
           </div>
         ))}
       </div>
@@ -384,10 +348,10 @@ export default function Dashboard() {
         <p style={{ color: "#64748b", fontSize: 11, fontWeight: 700, marginBottom: 10 }}>ACCESOS RÁPIDOS</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {accesos.map(({ href, icon, title, text }) => (
-            <Link key={href} href={href} style={{ background: "rgba(15,23,42,0.95)", borderRadius: 14, padding: "16px 14px", textDecoration: "none", color: "white", border: "1px solid rgba(255,255,255,0.06)", display: "block" }}>
+            <Link key={href} href={href} style={{ background: "#FFFFFF", borderRadius: 14, padding: "16px 14px", textDecoration: "none", color: "#0F172A", border: "1px solid rgba(15,23,42,0.08)", display: "block" }}>
               <span style={{ fontSize: 26, display: "block", marginBottom: 8 }}>{icon}</span>
               <p style={{ fontWeight: 800, fontSize: 14, marginBottom: 4 }}>{title}</p>
-              <p style={{ color: "#94a3b8", fontSize: 11 }}>{text}</p>
+              <p style={{ color: "#64748B", fontSize: 11 }}>{text}</p>
             </Link>
           ))}
         </div>
@@ -396,19 +360,19 @@ export default function Dashboard() {
         <div style={{ padding: "16px 16px 0" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <p style={{ color: "#64748b", fontSize: 11, fontWeight: 700 }}>ACTIVIDAD RECIENTE</p>
-            <Link href="/dashboard/pedidos" style={{ color: "#60a5fa", fontSize: 12, fontWeight: 700, textDecoration: "none" }}>Ver todos →</Link>
+            <Link href="/dashboard/pedidos" style={{ color: "#2563EB", fontSize: 12, fontWeight: 700, textDecoration: "none" }}>Ver todos →</Link>
           </div>
           <div style={{ display: "grid", gap: 10 }}>
             {pedidos.slice(0, 4).map((pedido) => {
               const est = estadoColor(pedido.estado_envio);
               return (
-                <Link key={pedido.id} href="/dashboard/pedidos" style={{ background: "rgba(15,23,42,0.95)", borderRadius: 14, padding: "14px 16px", border: "1px solid rgba(255,255,255,0.06)", textDecoration: "none", color: "white", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <Link key={pedido.id} href="/dashboard/pedidos" style={{ background: "#FFFFFF", borderRadius: 14, padding: "14px 16px", border: "1px solid rgba(15,23,42,0.08)", textDecoration: "none", color: "#0F172A", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div>
                     <p style={{ fontWeight: 800, fontSize: 14 }}>{pedido.codigo || `#${pedido.id}`}</p>
-                    <p style={{ color: "#94a3b8", fontSize: 12, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</p>
+                    <p style={{ color: "#64748B", fontSize: 12, marginTop: 2 }}>{pedido.created_at ? new Date(pedido.created_at).toLocaleDateString("es-ES") : ""}</p>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <p style={{ fontWeight: 900, fontSize: 16, color: "#22c55e" }}>{Number(pedido.total).toFixed(2)}€</p>
+                    <p style={{ fontWeight: 900, fontSize: 16, color: "#15803D" }}>{Number(pedido.total).toFixed(2)}€</p>
                     <span style={{ background: est.bg, color: est.color, padding: "3px 10px", borderRadius: 999, fontSize: 11, fontWeight: 700 }}>{pedido.estado_envio || "pendiente"}</span>
                   </div>
                 </Link>
@@ -418,7 +382,7 @@ export default function Dashboard() {
         </div>
       )}
       <div style={{ padding: "16px" }}>
-        <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "14px", borderRadius: 14, cursor: "pointer", fontWeight: 700, fontSize: 14 }}>Cerrar sesión</button>
+        <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "14px", borderRadius: 14, cursor: "pointer", fontWeight: 700, fontSize: 14 }}>Cerrar sesión</button>
       </div>
     </main>
   );
@@ -426,9 +390,9 @@ export default function Dashboard() {
   /* ── DESKTOP ── */
   // Todo el inicio cabe en una pantalla normal (cabecera de 90px y menú lateral del layout).
   // En pantallas bajas (<~800px de alto) se mantiene un mínimo y aparece un poco de scroll.
-  const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 20 };
+  const card: React.CSSProperties = { background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 20 };
   return (
-    <main style={{ display: "flex", height: "max(calc(100dvh - 90px), 700px)", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", overflow: "hidden" }}>
+    <main style={{ display: "flex", height: "max(calc(100dvh - 90px), 700px)", background: "linear-gradient(135deg,#EEF2F7,#EEF2F7)", color: "#0F172A", overflow: "hidden" }}>
       {/* El menú lateral (con facturación y cerrar sesión) lo pinta ahora el layout común */}
       <section style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", overflowY: "auto" }}>
         {barraBusqueda}
@@ -537,21 +501,21 @@ export default function Dashboard() {
           <div style={{ minHeight: 0 }}><BloqueRDPago /></div>
 
           {/* ═══ FILA 2 · BANNERS VEHÍCULOS + CATÁLOGOS ═══ */}
-          <Link href="/dashboard/vehiculo" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10, textDecoration: "none", color: "white", background: "linear-gradient(135deg, rgba(37,99,235,0.15) 0%, rgba(16,185,129,0.08) 100%)", border: "1px solid rgba(37,99,235,0.25)", borderRadius: 20, padding: "16px 20px", position: "relative", overflow: "hidden", minHeight: 0 }}>
+          <Link href="/dashboard/vehiculo" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10, textDecoration: "none", color: "#0F172A", background: "linear-gradient(135deg, rgba(37,99,235,0.15) 0%, rgba(16,185,129,0.08) 100%)", border: "1px solid rgba(37,99,235,0.25)", borderRadius: 20, padding: "16px 20px", position: "relative", overflow: "hidden", minHeight: 0 }}>
             <div style={{ position: "absolute", top: -6, right: -6, fontSize: 64, opacity: 0.07 }}>🚗</div>
             <div style={{ position: "relative", zIndex: 2 }}>
-              <div style={{ display: "inline-block", background: "rgba(22,163,74,0.25)", color: "#4ade80", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 8, letterSpacing: "0.5px" }}>🆕 NUEVO</div>
+              <div style={{ display: "inline-block", background: "rgba(22,163,74,0.25)", color: "#16A34A", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 8, letterSpacing: "0.5px" }}>🆕 NUEVO</div>
               <h3 style={{ fontSize: 19, fontWeight: 900, marginBottom: 4, lineHeight: 1.2 }}>Catálogo de Vehículos</h3>
-              <p style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.45 }}>Matrícula o VIN → piezas compatibles con stock y precio.</p>
+              <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.45 }}>Matrícula o VIN → piezas compatibles con stock y precio.</p>
             </div>
             <span style={{ position: "relative", zIndex: 2, display: "inline-flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,#2563eb,#1d4ed8)", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 800, width: "fit-content", boxShadow: "0 4px 15px rgba(37,99,235,0.3)" }}>Explorar vehículos →</span>
           </Link>
-          <Link href="/dashboard/catalogos" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10, textDecoration: "none", color: "white", background: "linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(234,88,12,0.08) 100%)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: 20, padding: "16px 20px", position: "relative", overflow: "hidden", minHeight: 0 }}>
+          <Link href="/dashboard/catalogos" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 10, textDecoration: "none", color: "#0F172A", background: "linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(234,88,12,0.08) 100%)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: 20, padding: "16px 20px", position: "relative", overflow: "hidden", minHeight: 0 }}>
             <div style={{ position: "absolute", top: -6, right: -6, fontSize: 64, opacity: 0.07 }}>📚</div>
             <div style={{ position: "relative", zIndex: 2 }}>
-              <div style={{ display: "inline-block", background: "rgba(245,158,11,0.25)", color: "#fbbf24", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 8, letterSpacing: "0.5px" }}>📚 CATÁLOGOS</div>
+              <div style={{ display: "inline-block", background: "rgba(245,158,11,0.25)", color: "#B45309", padding: "3px 10px", borderRadius: 999, fontSize: 10, fontWeight: 800, marginBottom: 8, letterSpacing: "0.5px" }}>📚 CATÁLOGOS</div>
               <h3 style={{ fontSize: 19, fontWeight: 900, marginBottom: 4, lineHeight: 1.2 }}>Catálogos de Proveedores</h3>
-              <p style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.45 }}>Referencias, catálogos PDF y stock directo.</p>
+              <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.45 }}>Referencias, catálogos PDF y stock directo.</p>
             </div>
             <span style={{ position: "relative", zIndex: 2, display: "inline-flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,#d97706,#b45309)", borderRadius: 10, padding: "8px 16px", fontSize: 13, fontWeight: 800, width: "fit-content", boxShadow: "0 4px 15px rgba(217,119,6,0.3)" }}>Ver catálogos →</span>
           </Link>
@@ -564,7 +528,7 @@ export default function Dashboard() {
               { label: "MIS PIEZAS", value: piezasTaller.length },
             ].map(({ label, value }) => (
               <div key={label} style={{ ...card, borderRadius: 16, padding: "12px 14px", display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
-                <p style={{ color: "#94a3b8", marginBottom: 4, fontSize: 11, fontWeight: 700 }}>{label}</p>
+                <p style={{ color: "#64748B", marginBottom: 4, fontSize: 11, fontWeight: 700 }}>{label}</p>
                 <h2 style={{ fontSize: "clamp(22px, 1.8vw, 34px)", fontWeight: 900, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{value}</h2>
               </div>
             ))}
@@ -574,27 +538,27 @@ export default function Dashboard() {
           <div style={{ ...card, gridColumn: "span 2", padding: "16px 22px", display: "flex", flexDirection: "column", minHeight: 0, overflow: "hidden" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
               <h2 style={{ fontSize: 18, fontWeight: 900 }}>ACTIVIDAD RECIENTE</h2>
-              <Link href="/dashboard/pedidos" style={{ color: "#60a5fa", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>VER TODOS →</Link>
+              <Link href="/dashboard/pedidos" style={{ color: "#2563EB", textDecoration: "none", fontWeight: 800, fontSize: 13 }}>VER TODOS →</Link>
             </div>
             {pedidos.length === 0 ? (
               <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#64748b", fontSize: 14 }}>Todavía no tienes pedidos. Busca por matrícula o pregúntale al asistente para empezar.</div>
             ) : (
               <div style={{ overflowY: "auto", minHeight: 0 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.8fr)", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,0.06)", color: "#64748b", fontSize: 11, fontWeight: 700 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.8fr)", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(15,23,42,0.08)", color: "#64748b", fontSize: 11, fontWeight: 700 }}>
                   <span>PEDIDO</span><span>TRANSPORTE</span><span>PAGO</span><span>ESTADO</span><span style={{ textAlign: "right" }}>TOTAL</span>
                 </div>
                 {pedidos.slice(0, 3).map((pedido) => {
                   const est = estadoColor(pedido.estado_envio);
                   return (
-                    <Link key={pedido.id} href="/dashboard/pedidos" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.8fr)", gap: 12, padding: "9px 0", borderBottom: "1px solid rgba(255,255,255,0.04)", alignItems: "center", fontSize: 13, textDecoration: "none", color: "white" }}>
+                    <Link key={pedido.id} href="/dashboard/pedidos" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.8fr)", gap: 12, padding: "9px 0", borderBottom: "1px solid rgba(15,23,42,0.08)", alignItems: "center", fontSize: 13, textDecoration: "none", color: "#0F172A" }}>
                       <span style={{ minWidth: 0 }}>
                         <strong style={{ fontSize: 14 }}>Pedido #{pedido.id}</strong>
-                        <span style={{ display: "block", color: "#94a3b8", fontSize: 11, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.codigo}{pedido.created_at ? ` · ${new Date(pedido.created_at).toLocaleDateString("es-ES")}` : ""}</span>
+                        <span style={{ display: "block", color: "#64748B", fontSize: 11, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.codigo}{pedido.created_at ? ` · ${new Date(pedido.created_at).toLocaleDateString("es-ES")}` : ""}</span>
                       </span>
-                      <span style={{ color: "#cbd5e1", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.transporte || pedido.agencia || "-"}</span>
-                      <span style={{ color: "#cbd5e1", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.metodo_pago || "-"}</span>
+                      <span style={{ color: "#334155", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.transporte || pedido.agencia || "-"}</span>
+                      <span style={{ color: "#334155", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{pedido.metodo_pago || "-"}</span>
                       <span><span style={{ padding: "4px 10px", borderRadius: 999, fontWeight: 700, fontSize: 11, background: est.bg, color: est.color, whiteSpace: "nowrap" }}>{pedido.estado_envio || "pendiente"}</span></span>
-                      <span style={{ textAlign: "right", fontWeight: 800, color: "#22c55e" }}>{pedido.total}€</span>
+                      <span style={{ textAlign: "right", fontWeight: 800, color: "#15803D" }}>{pedido.total}€</span>
                     </Link>
                   );
                 })}
@@ -609,9 +573,9 @@ export default function Dashboard() {
               { href: "/dashboard/mis-piezas", title: "MIS PIEZAS", text: "Publica piezas sueltas para vender a otros talleres." },
               { href: "/perfil", title: "MI CUENTA", text: "Gestiona tus datos y empresa." },
             ].map(({ href, title, text }) => (
-              <Link key={href} href={href} style={{ ...card, borderRadius: 16, flex: 1, padding: "10px 18px", textDecoration: "none", color: "white", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: 0 }}>
+              <Link key={href} href={href} style={{ ...card, borderRadius: 16, flex: 1, padding: "10px 18px", textDecoration: "none", color: "#0F172A", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: 0 }}>
                 <h2 style={{ fontSize: 15, fontWeight: 900 }}>{title}</h2>
-                <p style={{ color: "#94a3b8", fontSize: 12, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{text}</p>
+                <p style={{ color: "#64748B", fontSize: 12, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{text}</p>
               </Link>
             ))}
           </div>

@@ -65,7 +65,7 @@ export default function PublicarPage() {
   if (!userId) return (
     <main style={mainStyle}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
-        <p style={{ color: "#94a3b8" }}>Verificando acceso...</p>
+        <p style={{ color: "#64748B" }}>Verificando acceso...</p>
       </div>
     </main>
   );
@@ -119,15 +119,15 @@ export default function PublicarPage() {
   );
 }
 
-const mainStyle = { minHeight: "100vh", background: "linear-gradient(180deg,#020617 0%,#020817 100%)", color: "white", padding: "60px 40px" };
+const mainStyle = { minHeight: "100vh", background: "linear-gradient(180deg,#EEF2F7 0%,#EEF2F7 100%)", color: "#0F172A", padding: "60px 40px" };
 const containerStyle = { maxWidth: "1100px", margin: "0 auto" };
-const badgeStyle = { display: "inline-block", padding: "10px 18px", borderRadius: "999px", background: "rgba(37,99,235,0.18)", color: "#60a5fa", fontWeight: 700, marginBottom: "24px" };
+const badgeStyle = { display: "inline-block", padding: "10px 18px", borderRadius: "999px", background: "rgba(37,99,235,0.18)", color: "#2563EB", fontWeight: 700, marginBottom: "24px" };
 const titleStyle = { fontSize: "72px", fontWeight: 900, lineHeight: 1 };
-const subtitleStyle = { marginTop: "20px", fontSize: "20px", color: "#94a3b8" };
-const formCard = { marginTop: "50px", background: "rgba(15,23,42,0.96)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "30px", padding: "40px" };
+const subtitleStyle = { marginTop: "20px", fontSize: "20px", color: "#64748B" };
+const formCard = { marginTop: "50px", background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.08)", borderRadius: "30px", padding: "40px" };
 const fieldBlock = { marginBottom: "28px" };
-const labelStyle = { display: "block", marginBottom: "12px", fontWeight: 700, color: "#e2e8f0" };
-const inputStyle = { width: "100%", background: "#020617", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "18px", padding: "18px", color: "white", fontSize: "16px", outline: "none" };
-const fileInputStyle = { width: "100%", background: "#020617", border: "1px dashed rgba(255,255,255,0.15)", borderRadius: "18px", padding: "18px", color: "#94a3b8", fontSize: "15px" };
+const labelStyle = { display: "block", marginBottom: "12px", fontWeight: 700, color: "#1E293B" };
+const inputStyle = { width: "100%", background: "#EEF2F7", border: "1px solid rgba(15,23,42,0.104)", borderRadius: "18px", padding: "18px", color: "#0F172A", fontSize: "16px", outline: "none" };
+const fileInputStyle = { width: "100%", background: "#EEF2F7", border: "1px dashed rgba(15,23,42,0.16)", borderRadius: "18px", padding: "18px", color: "#64748B", fontSize: "15px" };
 const gridStyle = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" };
 const buttonStyle = { width: "100%", marginTop: "10px", border: "none", borderRadius: "20px", padding: "22px", background: "linear-gradient(135deg,#16a34a,#22c55e)", color: "white", fontSize: "18px", fontWeight: 800, cursor: "pointer" };

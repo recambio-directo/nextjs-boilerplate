@@ -322,29 +322,29 @@ export default function ImportarStock({
         <div>
           <div style={instruccionesBox}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
-              <h3 style={{ fontWeight: 800, fontSize: 16, color: "#60a5fa", margin: 0 }}>📋 Formato del Excel</h3>
+              <h3 style={{ fontWeight: 800, fontSize: 16, color: "#2563EB", margin: 0 }}>📋 Formato del Excel</h3>
               <button onClick={descargarPlantilla} style={btnPlantilla}>⬇️ Descargar plantilla</button>
             </div>
-            <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: 12 }}>Descarga la plantilla o usa tu propio Excel — en el siguiente paso podrás indicar cuál columna corresponde a cada campo.</p>
+            <p style={{ color: "#64748B", fontSize: 14, marginBottom: 12 }}>Descarga la plantilla o usa tu propio Excel — en el siguiente paso podrás indicar cuál columna corresponde a cada campo.</p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               {CAMPOS_OBLIGATORIOS.map(campo => (
-                <div key={campo} style={campoBadge}><span style={{ color: "#f87171", marginRight: 6 }}>*</span><strong>{CAMPOS_LABELS[campo]}</strong></div>
+                <div key={campo} style={campoBadge}><span style={{ color: "#DC2626", marginRight: 6 }}>*</span><strong>{CAMPOS_LABELS[campo]}</strong></div>
               ))}
               {tipoDefecto === "CATV" && CAMPOS_CATV_OBLIGATORIOS.map(campo => (
-                <div key={campo} style={{ ...campoBadge, borderColor: "rgba(217,119,6,0.3)" }}><span style={{ color: "#fbbf24", marginRight: 6 }}>*</span><strong>{CAMPOS_LABELS[campo]}</strong></div>
+                <div key={campo} style={{ ...campoBadge, borderColor: "rgba(217,119,6,0.3)" }}><span style={{ color: "#B45309", marginRight: 6 }}>*</span><strong>{CAMPOS_LABELS[campo]}</strong></div>
               ))}
             </div>
-            <p style={{ color: "#94a3b8", fontSize: 12, marginTop: 10 }}>* Campos obligatorios — las filas sin estos datos serán omitidas</p>
+            <p style={{ color: "#64748B", fontSize: 12, marginTop: 10 }}>* Campos obligatorios — las filas sin estos datos serán omitidas</p>
             {tipoDefecto === "CATV" && (
-              <p style={{ color: "#fbbf24", fontSize: 12, marginTop: 6 }}>📷 CATV requiere URLs de imágenes separadas por comas en la columna IMAGENES</p>
+              <p style={{ color: "#B45309", fontSize: 12, marginTop: 6 }}>📷 CATV requiere URLs de imágenes separadas por comas en la columna IMAGENES</p>
             )}
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <p style={{ color: "#94a3b8", fontSize: 13, fontWeight: 700, marginBottom: 10 }}>TIPO DE REFERENCIAS A IMPORTAR</p>
+            <p style={{ color: "#64748B", fontSize: 13, fontWeight: 700, marginBottom: 10 }}>TIPO DE REFERENCIAS A IMPORTAR</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               {(["IAM", "OEM", "CATV"] as const).map(t => (
-                <button key={t} onClick={() => setTipoDefecto(t)} style={{ flex: 1, minWidth: 140, padding: "16px 20px", borderRadius: 14, fontWeight: 800, cursor: "pointer", fontSize: 15, border: "none", background: tipoDefecto === t ? (t === "OEM" ? "rgba(37,99,235,0.25)" : t === "IAM" ? "rgba(139,92,246,0.25)" : "rgba(217,119,6,0.25)") : "rgba(255,255,255,0.05)", color: tipoDefecto === t ? (t === "OEM" ? "#60a5fa" : t === "IAM" ? "#a78bfa" : "#fbbf24") : "#94a3b8", outline: tipoDefecto === t ? ("2px solid " + (t === "OEM" ? "#2563eb" : t === "IAM" ? "#7c3aed" : "#d97706")) : "none" }}>
+                <button key={t} onClick={() => setTipoDefecto(t)} style={{ flex: 1, minWidth: 140, padding: "16px 20px", borderRadius: 14, fontWeight: 800, cursor: "pointer", fontSize: 15, border: "none", background: tipoDefecto === t ? (t === "OEM" ? "rgba(37,99,235,0.25)" : t === "IAM" ? "rgba(139,92,246,0.25)" : "rgba(217,119,6,0.25)") : "rgba(15,23,42,0.045)", color: tipoDefecto === t ? (t === "OEM" ? "#2563EB" : t === "IAM" ? "#7C3AED" : "#B45309") : "#64748B", outline: tipoDefecto === t ? ("2px solid " + (t === "OEM" ? "#2563eb" : t === "IAM" ? "#7c3aed" : "#d97706")) : "none" }}>
                   {t === "OEM" ? "🔵 OEM" : t === "IAM" ? "🟣 IAM" : "♻️ CATV"}
                   <p style={{ fontSize: 12, fontWeight: 400, marginTop: 4, opacity: 0.8 }}>
                     {t === "OEM" ? "Servicio oficial — referencias originales de fabricante" : t === "IAM" ? "Distribuidor — aftermarket / equivalentes" : "Desguace — piezas recuperadas (requiere imágenes)"}
@@ -357,7 +357,7 @@ export default function ImportarStock({
           <div onClick={() => inputRef.current?.click()} onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) leerArchivo(f); }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>📂</div>
             <h3 style={{ fontSize: 22, fontWeight: 900, marginBottom: 10 }}>Arrastra tu Excel aquí</h3>
-            <p style={{ color: "#94a3b8", marginBottom: 16 }}>o haz clic para seleccionar el archivo</p>
+            <p style={{ color: "#64748B", marginBottom: 16 }}>o haz clic para seleccionar el archivo</p>
             {provinciaPerfil ? <div style={provinciaBadge}>📍 Provincia automática: <strong>{provinciaPerfil}</strong></div> : <div style={avisoSinProvincia}>⚠️ Sin provincia configurada en tu perfil</div>}
             <div style={{ ...dropBadge, marginTop: 12 }}>.xlsx / .xls / .csv</div>
             <input ref={inputRef} type="file" accept=".xlsx,.xls,.csv" style={{ display: "none" }} onChange={e => { const f = e.target.files?.[0]; if (f) leerArchivo(f); }} />
@@ -369,9 +369,9 @@ export default function ImportarStock({
         <div>
           <div style={mapeoHeader}>
             <div>
-              <div style={{ color: "#60a5fa", fontWeight: 700, marginBottom: 4 }}>📄 {nombreArchivo}</div>
+              <div style={{ color: "#2563EB", fontWeight: 700, marginBottom: 4 }}>📄 {nombreArchivo}</div>
               <h3 style={{ fontSize: 22, fontWeight: 900 }}>{filas.length.toLocaleString()} filas detectadas</h3>
-              <p style={{ color: "#94a3b8", marginTop: 4, fontSize: 14 }}>Asigna qué columna de tu Excel corresponde a cada campo</p>
+              <p style={{ color: "#64748B", marginTop: 4, fontSize: 14 }}>Asigna qué columna de tu Excel corresponde a cada campo</p>
             </div>
             <button onClick={resetear} style={btnCancelar}>← Cambiar archivo</button>
           </div>
@@ -379,7 +379,7 @@ export default function ImportarStock({
           <div style={mapeoGrid}>
             {CAMPOS_OBLIGATORIOS.map(campo => (
               <div key={campo} style={mapeoCard}>
-                <p style={mapeoLabel}><span style={{ color: "#f87171" }}>* </span>{CAMPOS_LABELS[campo]}</p>
+                <p style={mapeoLabel}><span style={{ color: "#DC2626" }}>* </span>{CAMPOS_LABELS[campo]}</p>
                 <select value={mapeo[campo as keyof MapeoColumnas]} onChange={e => setMapeo(prev => ({ ...prev, [campo]: e.target.value }))} style={mapeoSelect}>
                   <option value="">— Seleccionar columna —</option>
                   {columnas.map(col => <option key={col} value={col}>{col}</option>)}
@@ -388,30 +388,30 @@ export default function ImportarStock({
               </div>
             ))}
             <div style={{ ...mapeoCard, border: "1px solid rgba(245,158,11,0.3)" }}>
-              <p style={mapeoLabel}><span style={{ color: "#fbbf24", marginRight: 6 }}>○</span>{CAMPOS_LABELS["impuesto"]}<span style={{ color: "#94a3b8", fontSize: 11, marginLeft: 6 }}>(opcional)</span></p>
+              <p style={mapeoLabel}><span style={{ color: "#B45309", marginRight: 6 }}>○</span>{CAMPOS_LABELS["impuesto"]}<span style={{ color: "#64748B", fontSize: 11, marginLeft: 6 }}>(opcional)</span></p>
               <select value={mapeo.impuesto} onChange={e => setMapeo(prev => ({ ...prev, impuesto: e.target.value }))} style={{ ...mapeoSelect, borderColor: "rgba(245,158,11,0.3)" }}>
                 <option value="">— Sin impuesto —</option>
                 {columnas.map(col => <option key={col} value={col}>{col}</option>)}
               </select>
               {mapeo.impuesto && <div style={mapeoPreviewVal}>Vista previa: <strong>{getVal(filas[0], mapeo.impuesto || "") || "—"}€</strong></div>}
-              <p style={{ color: "#94a3b8", fontSize: 11, marginTop: 8 }}>Ecotasa, casco, recargo especial...</p>
+              <p style={{ color: "#64748B", fontSize: 11, marginTop: 8 }}>Ecotasa, casco, recargo especial...</p>
             </div>
             {tipoDefecto === "CATV" && (
               <div style={{ ...mapeoCard, border: "1px solid rgba(217,119,6,0.4)", background: "rgba(217,119,6,0.05)" }}>
-                <p style={mapeoLabel}><span style={{ color: "#fbbf24" }}>* </span>{CAMPOS_LABELS["imagenes"]}</p>
+                <p style={mapeoLabel}><span style={{ color: "#B45309" }}>* </span>{CAMPOS_LABELS["imagenes"]}</p>
                 <select value={mapeo.imagenes} onChange={e => setMapeo(prev => ({ ...prev, imagenes: e.target.value }))} style={{ ...mapeoSelect, borderColor: "rgba(217,119,6,0.4)" }}>
                   <option value="">— Seleccionar columna —</option>
                   {columnas.map(col => <option key={col} value={col}>{col}</option>)}
                 </select>
                 {mapeo.imagenes && <div style={mapeoPreviewVal}>Vista previa: <strong>{getVal(filas[0], mapeo.imagenes || "") || "—"}</strong></div>}
-                <p style={{ color: "#fbbf24", fontSize: 11, marginTop: 8 }}>📷 URLs separadas por comas. Las filas sin imágenes serán rechazadas.</p>
+                <p style={{ color: "#B45309", fontSize: 11, marginTop: 8 }}>📷 URLs separadas por comas. Las filas sin imágenes serán rechazadas.</p>
               </div>
             )}
           </div>
 
           {mapeoCompleto() && (
             <div style={{ marginTop: 24 }}>
-              <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 10, fontWeight: 700 }}>VISTA PREVIA (5 primeras filas)</p>
+              <p style={{ color: "#64748B", fontSize: 13, marginBottom: 10, fontWeight: 700 }}>VISTA PREVIA (5 primeras filas)</p>
               <div style={tableWrap}>
                 <table style={tableStyle}>
                   <thead><tr>{["REFERENCIA", "DESCRIPCIÓN", "MARCA", "PRECIO", "STOCK"].map(h => <th key={h} style={thStyle}>{h}</th>)}</tr></thead>
@@ -420,8 +420,8 @@ export default function ImportarStock({
                       <tr key={i} style={i % 2 === 0 ? {} : { background: "rgba(255,255,255,0.02)" }}>
                         <td style={tdStyle}><strong>{fila.referencia || "⚠️"}</strong></td>
                         <td style={tdStyle}>{fila.descripcion || "⚠️"}</td>
-                        <td style={{ ...tdStyle, color: fila.marca ? "white" : "#f87171" }}>{fila.marca || "⚠️ VACÍA"}</td>
-                        <td style={{ ...tdStyle, color: "#22c55e", fontWeight: 700 }}>{fila.precio || "⚠️"}€</td>
+                        <td style={{ ...tdStyle, color: fila.marca ? "#0F172A" : "#DC2626" }}>{fila.marca || "⚠️ VACÍA"}</td>
+                        <td style={{ ...tdStyle, color: "#15803D", fontWeight: 700 }}>{fila.precio || "⚠️"}€</td>
                         <td style={tdStyle}><span style={stockBadge}>{fila.stock || "⚠️"} uds</span></td>
                       </tr>
                     ))}
@@ -442,7 +442,7 @@ export default function ImportarStock({
           <div style={mapeoHeader}>
             <div>
               <h3 style={{ fontSize: 22, fontWeight: 900 }}>Listo para importar</h3>
-              <p style={{ color: "#94a3b8", marginTop: 6 }}><strong style={{ color: "white" }}>{filas.length.toLocaleString()}</strong> referencias · Provincia: <strong style={{ color: "white" }}>{provinciaPerfil || "Sin configurar"}</strong></p>
+              <p style={{ color: "#64748B", marginTop: 6 }}><strong style={{ color: "#0F172A" }}>{filas.length.toLocaleString()}</strong> referencias · Provincia: <strong style={{ color: "#0F172A" }}>{provinciaPerfil || "Sin configurar"}</strong></p>
             </div>
             <div style={{ display: "flex", gap: 12 }}>
               <button onClick={() => setFase("mapeo")} style={btnCancelar}>← Editar mapeo</button>
@@ -453,21 +453,21 @@ export default function ImportarStock({
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <p style={{ color: "#94a3b8", fontSize: 13, fontWeight: 700, marginBottom: 10 }}>TIPO DE REFERENCIA POR DEFECTO</p>
+            <p style={{ color: "#64748B", fontSize: 13, fontWeight: 700, marginBottom: 10 }}>TIPO DE REFERENCIA POR DEFECTO</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {(["OEM", "IAM", "UNIVERSAL", "CATV"] as const).map(t => (
-                <button key={t} onClick={() => setTipoDefecto(t)} style={{ padding: "10px 20px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: tipoDefecto === t ? (t === "OEM" ? "rgba(37,99,235,0.3)" : t === "IAM" ? "rgba(139,92,246,0.3)" : t === "CATV" ? "rgba(217,119,6,0.3)" : "rgba(22,163,74,0.3)") : "rgba(255,255,255,0.05)", color: tipoDefecto === t ? (t === "OEM" ? "#60a5fa" : t === "IAM" ? "#a78bfa" : t === "CATV" ? "#fbbf24" : "#4ade80") : "#94a3b8", outline: tipoDefecto === t ? "2px solid currentColor" : "none" }}>{t === "CATV" ? "♻️ CATV" : t}</button>
+                <button key={t} onClick={() => setTipoDefecto(t)} style={{ padding: "10px 20px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: tipoDefecto === t ? (t === "OEM" ? "rgba(37,99,235,0.3)" : t === "IAM" ? "rgba(139,92,246,0.3)" : t === "CATV" ? "rgba(217,119,6,0.3)" : "rgba(22,163,74,0.3)") : "rgba(15,23,42,0.045)", color: tipoDefecto === t ? (t === "OEM" ? "#2563EB" : t === "IAM" ? "#7C3AED" : t === "CATV" ? "#B45309" : "#16A34A") : "#64748B", outline: tipoDefecto === t ? "2px solid currentColor" : "none" }}>{t === "CATV" ? "♻️ CATV" : t}</button>
               ))}
             </div>
-            <p style={{ color: "#94a3b8", fontSize: 11, marginTop: 8 }}>Todas las referencias del fichero se importaran como {tipoDefecto}</p>
+            <p style={{ color: "#64748B", fontSize: 11, marginTop: 8 }}>Todas las referencias del fichero se importaran como {tipoDefecto}</p>
           </div>
 
           <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-            <button onClick={() => setModoImport("reemplazar")} style={{ flex: 1, padding: "16px 20px", borderRadius: 14, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: modoImport === "reemplazar" ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.05)", color: modoImport === "reemplazar" ? "#f87171" : "#94a3b8", outline: modoImport === "reemplazar" ? "2px solid rgba(239,68,68,0.5)" : "none" }}>
+            <button onClick={() => setModoImport("reemplazar")} style={{ flex: 1, padding: "16px 20px", borderRadius: 14, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: modoImport === "reemplazar" ? "rgba(239,68,68,0.2)" : "rgba(15,23,42,0.045)", color: modoImport === "reemplazar" ? "#DC2626" : "#64748B", outline: modoImport === "reemplazar" ? "2px solid rgba(239,68,68,0.5)" : "none" }}>
               🔄 Reemplazar todo el stock
               <p style={{ fontSize: 12, fontWeight: 400, marginTop: 4, opacity: 0.8 }}>Borra todo lo actual e importa solo este fichero. Ideal para exportaciones diarias del ERP.</p>
             </button>
-            <button onClick={() => setModoImport("actualizar")} style={{ flex: 1, padding: "16px 20px", borderRadius: 14, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: modoImport === "actualizar" ? "rgba(22,163,74,0.2)" : "rgba(255,255,255,0.05)", color: modoImport === "actualizar" ? "#4ade80" : "#94a3b8", outline: modoImport === "actualizar" ? "2px solid rgba(22,163,74,0.5)" : "none" }}>
+            <button onClick={() => setModoImport("actualizar")} style={{ flex: 1, padding: "16px 20px", borderRadius: 14, fontWeight: 700, cursor: "pointer", fontSize: 14, border: "none", background: modoImport === "actualizar" ? "rgba(22,163,74,0.2)" : "rgba(15,23,42,0.045)", color: modoImport === "actualizar" ? "#16A34A" : "#64748B", outline: modoImport === "actualizar" ? "2px solid rgba(22,163,74,0.5)" : "none" }}>
               ➕ Añadir / Actualizar
               <p style={{ fontSize: 12, fontWeight: 400, marginTop: 4, opacity: 0.8 }}>Mantiene el stock actual, añade nuevas refs y actualiza precios de las existentes.</p>
             </button>
@@ -475,12 +475,12 @@ export default function ImportarStock({
 
           {modoImport === "reemplazar" && (
             <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 14, padding: "14px 18px", marginBottom: 16 }}>
-              <p style={{ color: "#f87171", fontSize: 14, fontWeight: 700 }}>⚠️ ATENCIÓN: Se eliminarán las referencias <strong>{tipoDefecto}</strong> importadas por FTP/Excel. Las creadas manualmente no se verán afectadas.</p>
+              <p style={{ color: "#DC2626", fontSize: 14, fontWeight: 700 }}>⚠️ ATENCIÓN: Se eliminarán las referencias <strong>{tipoDefecto}</strong> importadas por FTP/Excel. Las creadas manualmente no se verán afectadas.</p>
             </div>
           )}
           {modoImport === "actualizar" && (
             <div style={{ background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.2)", borderRadius: 14, padding: "14px 18px", marginBottom: 16 }}>
-              <p style={{ color: "#4ade80", fontSize: 14 }}>✅ Las referencias nuevas se <strong>añadirán</strong>. Las existentes se <strong>actualizarán</strong>. Las que no estén en el fichero se <strong>mantienen</strong>.</p>
+              <p style={{ color: "#16A34A", fontSize: 14 }}>✅ Las referencias nuevas se <strong>añadirán</strong>. Las existentes se <strong>actualizarán</strong>. Las que no estén en el fichero se <strong>mantienen</strong>.</p>
             </div>
           )}
 
@@ -493,7 +493,7 @@ export default function ImportarStock({
                     <td style={tdStyle}><strong>{fila.referencia || "—"}</strong></td>
                     <td style={tdStyle}>{fila.descripcion || "—"}</td>
                     <td style={tdStyle}>{fila.marca || "—"}</td>
-                    <td style={{ ...tdStyle, color: "#22c55e", fontWeight: 700 }}>{fila.precio || "—"}€</td>
+                    <td style={{ ...tdStyle, color: "#15803D", fontWeight: 700 }}>{fila.precio || "—"}€</td>
                     <td style={tdStyle}><span style={stockBadge}>{fila.stock || "—"} uds</span></td>
                   </tr>
                 ))}
@@ -508,10 +508,10 @@ export default function ImportarStock({
         <div style={progressContainer}>
           <div style={{ fontSize: 48, marginBottom: 20 }}>⚙️</div>
           <h3 style={{ fontSize: 22, fontWeight: 900, marginBottom: 10 }}>Importando referencias...</h3>
-          <p style={{ color: "#94a3b8", marginBottom: 8 }}>No cierres esta ventana</p>
-          <p style={{ color: "#60a5fa", fontSize: 14, marginBottom: 28, fontWeight: 600 }}>{progresoTexto}</p>
+          <p style={{ color: "#64748B", marginBottom: 8 }}>No cierres esta ventana</p>
+          <p style={{ color: "#2563EB", fontSize: 14, marginBottom: 28, fontWeight: 600 }}>{progresoTexto}</p>
           <div style={progressBar}><div style={{ ...progressFill, width: `${progreso}%` }} /></div>
-          <p style={{ marginTop: 16, fontSize: 28, fontWeight: 900, color: "#60a5fa" }}>{progreso}%</p>
+          <p style={{ marginTop: 16, fontSize: 28, fontWeight: 900, color: "#2563EB" }}>{progreso}%</p>
         </div>
       )}
 
@@ -521,16 +521,16 @@ export default function ImportarStock({
           <h3 style={{ fontSize: 26, fontWeight: 900, marginBottom: 24 }}>Importación completada</h3>
           <div style={statsGrid}>
             <div style={statCard}><p style={statLabel}>TOTAL</p><p style={statNum}>{resultado.total.toLocaleString()}</p></div>
-            <div style={{ ...statCard, borderColor: "rgba(22,163,74,0.3)" }}><p style={statLabel}>NUEVAS</p><p style={{ ...statNum, color: "#4ade80" }}>{resultado.insertadas.toLocaleString()}</p></div>
-            <div style={{ ...statCard, borderColor: "rgba(37,99,235,0.3)" }}><p style={statLabel}>ACTUALIZADAS</p><p style={{ ...statNum, color: "#60a5fa" }}>{resultado.actualizadas.toLocaleString()}</p></div>
-            <div style={{ ...statCard, borderColor: "rgba(239,68,68,0.3)" }}><p style={statLabel}>ERRORES</p><p style={{ ...statNum, color: "#f87171" }}>{resultado.errores.length}</p></div>
+            <div style={{ ...statCard, borderColor: "rgba(22,163,74,0.3)" }}><p style={statLabel}>NUEVAS</p><p style={{ ...statNum, color: "#16A34A" }}>{resultado.insertadas.toLocaleString()}</p></div>
+            <div style={{ ...statCard, borderColor: "rgba(37,99,235,0.3)" }}><p style={statLabel}>ACTUALIZADAS</p><p style={{ ...statNum, color: "#2563EB" }}>{resultado.actualizadas.toLocaleString()}</p></div>
+            <div style={{ ...statCard, borderColor: "rgba(239,68,68,0.3)" }}><p style={statLabel}>ERRORES</p><p style={{ ...statNum, color: "#DC2626" }}>{resultado.errores.length}</p></div>
           </div>
           {resultado.errores.length > 0 && (
             <div style={erroresBox}>
-              <p style={{ fontWeight: 700, marginBottom: 10, color: "#f87171" }}>Filas con errores ({resultado.errores.length}):</p>
+              <p style={{ fontWeight: 700, marginBottom: 10, color: "#DC2626" }}>Filas con errores ({resultado.errores.length}):</p>
               <div style={{ maxHeight: 200, overflowY: "auto" }}>
-                {resultado.errores.slice(0, 50).map((e, i) => <p key={i} style={{ fontSize: 13, color: "#fca5a5", marginBottom: 4 }}>• {e}</p>)}
-                {resultado.errores.length > 50 && <p style={{ color: "#94a3b8", fontSize: 12 }}>... y {resultado.errores.length - 50} errores más</p>}
+                {resultado.errores.slice(0, 50).map((e, i) => <p key={i} style={{ fontSize: 13, color: "#B91C1C", marginBottom: 4 }}>• {e}</p>)}
+                {resultado.errores.length > 50 && <p style={{ color: "#64748B", fontSize: 12 }}>... y {resultado.errores.length - 50} errores más</p>}
               </div>
             </div>
           )}
@@ -543,30 +543,30 @@ export default function ImportarStock({
 
 const btnPlantilla = { background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "10px 18px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 13, whiteSpace: "nowrap" as const };
 const instruccionesBox = { background: "rgba(37,99,235,0.06)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 16, padding: "20px 24px", marginBottom: 20 };
-const campoBadge = { background: "rgba(15,23,42,0.8)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, padding: "8px 14px", fontSize: 13, color: "white" };
-const dropBadge = { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "8px 18px", borderRadius: 999, fontWeight: 700, fontSize: 13 };
-const provinciaBadge = { display: "inline-block", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#4ade80", padding: "10px 18px", borderRadius: 12, fontSize: 14 };
-const avisoSinProvincia = { display: "inline-block", background: "rgba(245,158,11,0.15)", border: "1px solid rgba(245,158,11,0.3)", color: "#fbbf24", padding: "10px 18px", borderRadius: 12, fontSize: 14 };
+const campoBadge = { background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 8, padding: "8px 14px", fontSize: 13, color: "#0F172A" };
+const dropBadge = { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#2563EB", padding: "8px 18px", borderRadius: 999, fontWeight: 700, fontSize: 13 };
+const provinciaBadge = { display: "inline-block", background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#16A34A", padding: "10px 18px", borderRadius: 12, fontSize: 14 };
+const avisoSinProvincia = { display: "inline-block", background: "rgba(245,158,11,0.15)", border: "1px solid rgba(245,158,11,0.3)", color: "#B45309", padding: "10px 18px", borderRadius: 12, fontSize: 14 };
 const mapeoHeader = { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 };
 const mapeoGrid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16, marginBottom: 8 };
-const mapeoCard = { background: "rgba(15,23,42,0.95)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: 18 };
-const mapeoLabel = { color: "#94a3b8", fontSize: 13, fontWeight: 700, marginBottom: 10 };
-const mapeoSelect = { width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", cursor: "pointer", boxSizing: "border-box" as const };
-const mapeoPreviewVal = { marginTop: 8, color: "#94a3b8", fontSize: 12, background: "rgba(255,255,255,0.04)", borderRadius: 6, padding: "4px 10px" };
-const tableWrap = { background: "rgba(2,6,23,0.6)", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,0.06)" };
+const mapeoCard = { background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 14, padding: 18 };
+const mapeoLabel = { color: "#64748B", fontSize: 13, fontWeight: 700, marginBottom: 10 };
+const mapeoSelect = { width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", fontSize: 14, outline: "none", cursor: "pointer", boxSizing: "border-box" as const };
+const mapeoPreviewVal = { marginTop: 8, color: "#64748B", fontSize: 12, background: "rgba(15,23,42,0.036)", borderRadius: 6, padding: "4px 10px" };
+const tableWrap = { background: "#EEF2F7", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(15,23,42,0.08)" };
 const tableStyle = { width: "100%", borderCollapse: "collapse" as const };
-const thStyle = { padding: "12px 16px", textAlign: "left" as const, color: "#94a3b8", fontSize: 11, fontWeight: 700, background: "rgba(0,0,0,0.3)", borderBottom: "1px solid rgba(255,255,255,0.06)" };
-const tdStyle = { padding: "12px 16px", fontSize: 13, borderBottom: "1px solid rgba(255,255,255,0.04)" };
-const stockBadge = { background: "rgba(22,163,74,0.2)", color: "#4ade80", padding: "3px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700 };
-const masFilas = { padding: "14px 16px", textAlign: "center" as const, color: "#94a3b8", fontSize: 13, borderTop: "1px solid rgba(255,255,255,0.06)" };
+const thStyle = { padding: "12px 16px", textAlign: "left" as const, color: "#64748B", fontSize: 11, fontWeight: 700, background: "rgba(15,23,42,0.09)", borderBottom: "1px solid rgba(15,23,42,0.08)" };
+const tdStyle = { padding: "12px 16px", fontSize: 13, borderBottom: "1px solid rgba(15,23,42,0.08)" };
+const stockBadge = { background: "rgba(22,163,74,0.2)", color: "#16A34A", padding: "3px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700 };
+const masFilas = { padding: "14px 16px", textAlign: "center" as const, color: "#64748B", fontSize: 13, borderTop: "1px solid rgba(15,23,42,0.08)" };
 const btnImportar = { background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "14px 28px", borderRadius: 14, fontWeight: 900, cursor: "pointer", fontSize: 15 };
-const btnCancelar = { background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "14px 24px", borderRadius: 14, cursor: "pointer", fontWeight: 700, fontSize: 14 };
+const btnCancelar = { background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "14px 24px", borderRadius: 14, cursor: "pointer", fontWeight: 700, fontSize: 14 };
 const progressContainer = { textAlign: "center" as const, padding: "60px 40px" };
-const progressBar = { width: "100%", height: 12, background: "rgba(255,255,255,0.08)", borderRadius: 999, overflow: "hidden" };
+const progressBar = { width: "100%", height: 12, background: "rgba(15,23,42,0.072)", borderRadius: 999, overflow: "hidden" };
 const progressFill = { height: "100%", background: "linear-gradient(90deg,#2563eb,#16a34a)", borderRadius: 999, transition: "width 0.3s ease" };
 const resultContainer = { textAlign: "center" as const, padding: "40px" };
 const statsGrid = { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginBottom: 28 };
-const statCard = { background: "rgba(15,23,42,0.95)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, padding: 20 };
-const statLabel = { color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 8 };
+const statCard = { background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 16, padding: 20 };
+const statLabel = { color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 8 };
 const statNum = { fontSize: 36, fontWeight: 900 };
 const erroresBox = { background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 14, padding: 20, marginBottom: 24, textAlign: "left" as const };

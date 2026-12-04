@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { supabase } from "../lib/supabase";
@@ -12,6 +11,19 @@ import { supabase } from "../lib/supabase";
 const CACHE_MARCO = "rd_marco_v1";
 
 const SONIDO_NOTIF = "data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhS0lrlrarlX9oYWBslqOqp5h6ZVZPVXOQoKSdj3tiU0lFTWmGmZ6bko9/cWZeW2B0i5uhoJqQfmpZTUVGVXCJm52YkY57bWVha3yPn6Cclol0X1FJSFhxipmcmJCLfm5oZmpzhJWdoJuSiXtpWU9KUGqDlpuamJGKfG9pampyhJOamJeUjYF1amFcXGVzmJqZmJWPh3tvaWdpb3iKmJmYlpGMg3lyb3BzeouYmpiVkYuFfHZ0dnx/iZSXl5WTj4mCfnx8fX+Bh5GWl5aUkY2Hg4GAfn1+goiOk5WVlJKPi4eDgH59fX+ChouPlJWUk5CMinZ=";
+
+// Logo de engranajes de la marca (mismo dibujo que la web pública), recortado para que llene su caja
+function LogoEngranajes({ ancho }: { ancho: number }) {
+  const dientes = (r: number, w: number, color: string, giro = 0) =>
+    Array.from({ length: 8 }, (_, i) => <rect key={i} x={-w / 2} y={-r} width={w} height={w} rx={2} fill={color} transform={`rotate(${giro + i * 45})`} />);
+  return (
+    <svg width={ancho} height={Math.round(ancho * 66 / 136)} viewBox="207 122 136 66" role="img" aria-label="Recambio Directo">
+      <g transform="translate(240,155)"><circle r={22} fill="none" stroke="#3b82f6" strokeWidth={3.5} /><circle r={9} fill="#3b82f6" />{dientes(31, 10, "#3b82f6")}</g>
+      <path d="M272 155h21m-6-5 6 5-6 5" fill="none" stroke="#22c55e" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(322,155)"><circle r={17} fill="none" stroke="#22c55e" strokeWidth={3} /><circle r={7} fill="#22c55e" />{dientes(24, 8, "#22c55e", 22.5)}</g>
+    </svg>
+  );
+}
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -194,7 +206,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   ];
 
   if (fueraDelPanel) {
-    if (!perfilCargado) return <div style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)" }} />;
+    if (!perfilCargado) return <div style={{ minHeight: "100vh", background: "#EEF2F7" }} />;
     // En el móvil estas páginas se quedan exactamente como estaban
     if (isMobile || tipoUsuario !== "taller") return <>{children}</>;
   }
@@ -214,19 +226,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (esProveedor) {
     const enCatalogos = pathname?.startsWith("/dashboard/catalogos");
     return (
-      <div style={{ minHeight: "100vh", background: "linear-gradient(180deg,#020617 0%,#020817 100%)", color: "white" }}>
+      <div style={{ minHeight: "100vh", background: "#EEF2F7", color: "#0F172A" }}>
+      <style>{`.rd-busca-cabecera::placeholder{color:#1e3a5f;opacity:1;font-weight:500}`}</style>
         {/* Header proveedor con buscador, chat y notificaciones */}
-        <header style={{ height: isMobile ? 56 : 72, display: "flex", alignItems: "center", justifyContent: "space-between", padding: isMobile ? "0 12px" : "0 28px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(2,6,23,0.95)", backdropFilter: "blur(16px)", position: "sticky", top: 0, zIndex: 999 }}>
+        <header style={{ color: "white", height: isMobile ? 56 : 72, display: "flex", alignItems: "center", justifyContent: "space-between", padding: isMobile ? "0 12px" : "0 28px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(2,6,23,0.95)", backdropFilter: "blur(16px)", position: "sticky", top: 0, zIndex: 999 }}>
           <Link href="/dashboard/proveedor" scroll={false} onClick={() => window.scrollTo({ top: 0 })} style={{ display: "flex", alignItems: "center", gap: isMobile ? 8 : 14, textDecoration: "none", color: "white" }}>
             <div style={{ width: isMobile ? 32 : 44, height: isMobile ? 32 : 44, borderRadius: 10, background: "rgba(255,255,255,0.04)", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,0.08)", flexShrink: 0 }}>
-              <Image src="/logo.svg" alt="Recambio Directo" width={isMobile ? 24 : 34} height={isMobile ? 24 : 34} priority />
+              <LogoEngranajes ancho={isMobile ? 28 : 40} />
             </div>
             {!isMobile && <div><h1 style={{ margin: 0, fontSize: 17, fontWeight: 900 }}>RECAMBIO DIRECTO</h1><p style={{ margin: 0, color: "#94a3b8", fontSize: 11 }}>Panel Proveedor</p></div>}
           </Link>
 
           {!isMobile && (
             <div style={{ width: "420px", display: "flex" }}>
-              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#0f172a", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px 0 0 14px", padding: "12px 16px", color: "white", fontSize: 14, outline: "none" }} />
+              <input className="rd-busca-cabecera" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#FFFFFF", border: "2px solid #22c55e", borderRight: "none", borderRadius: "14px 0 0 14px", padding: "12px 16px", color: "#0B1222", fontWeight: 600, fontSize: 14, outline: "none" }} />
               <button onClick={buscarAhora} style={{ width: 60, border: "none", borderRadius: "0 14px 14px 0", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", cursor: "pointer", fontSize: 16, fontWeight: 800 }}>🔍</button>
             </div>
           )}
@@ -275,9 +288,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </header>
 
         {isMobile && (
-          <div style={{ position: "sticky", top: 56, zIndex: 998, background: "rgba(2,6,23,0.97)", padding: "8px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+          <div style={{ position: "sticky", top: 56, zIndex: 998, color: "white", background: "rgba(2,6,23,0.97)", padding: "8px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
             <div style={{ display: "flex" }}>
-              <input value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="🔍  Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#0f172a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "10px 0 0 10px", padding: "10px 12px", color: "white", fontSize: 14, outline: "none" }} />
+              <input className="rd-busca-cabecera" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="🔍  Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#FFFFFF", border: "2px solid #22c55e", borderRight: "none", borderRadius: "10px 0 0 10px", padding: "10px 12px", color: "#0B1222", fontWeight: 600, fontSize: 14, outline: "none" }} />
               <button onClick={buscarAhora} style={{ padding: "10px 16px", border: "none", borderRadius: "0 10px 10px 0", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", cursor: "pointer", fontSize: 14, fontWeight: 800 }}>Ir</button>
             </div>
           </div>
@@ -298,13 +311,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     // --rd-alto-cabecera: lo usan Cesta, Mi Cuenta y Chat para ajustarse a la cabecera cuando van dentro del marco
-    <div style={{ minHeight: "100vh", background: "linear-gradient(180deg,#020617 0%,#020817 100%)", color: "white", ...(isMobile ? {} : { "--rd-alto-cabecera": "90px" }) } as React.CSSProperties}>
+    <div style={{ minHeight: "100vh", background: "#EEF2F7", color: "#0F172A", ...(isMobile ? {} : { "--rd-alto-cabecera": "90px" }) } as React.CSSProperties}>
+      <style>{`.rd-busca-cabecera::placeholder{color:#1e3a5f;opacity:1;font-weight:500}`}</style>
 
-      <header style={{ height: isMobile ? 60 : 90, display: "flex", alignItems: "center", justifyContent: "space-between", padding: isMobile ? "0 16px" : "0 34px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(2,6,23,0.95)", backdropFilter: "blur(16px)", position: "sticky", top: 0, zIndex: 999 }}>
+      <header style={{ color: "white", height: isMobile ? 60 : 90, display: "flex", alignItems: "center", justifyContent: "space-between", padding: isMobile ? "0 16px" : "0 34px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(2,6,23,0.95)", backdropFilter: "blur(16px)", position: "sticky", top: 0, zIndex: 999 }}>
 
         <Link href={logoHref} scroll={false} onClick={() => window.scrollTo({ top: 0 })} style={{ display: "flex", alignItems: "center", gap: isMobile ? 8 : 16, textDecoration: "none", color: "white" }}>
           <div style={{ width: isMobile ? 36 : 54, height: isMobile ? 36 : 54, borderRadius: 12, background: "rgba(255,255,255,0.04)", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,0.08)", flexShrink: 0 }}>
-            <Image src="/logo.svg" alt="Recambio Directo" width={isMobile ? 28 : 42} height={isMobile ? 28 : 42} priority />
+            <LogoEngranajes ancho={isMobile ? 32 : 48} />
           </div>
           {!isMobile && <div><h1 style={{ margin: 0, fontSize: 20, fontWeight: 900 }}>RECAMBIO DIRECTO</h1><p style={{ margin: 0, color: "#94a3b8", fontSize: 13 }}>Marketplace B2B</p></div>}
           {isMobile && <span style={{ fontWeight: 900, fontSize: 15 }}>RECAMBIO DIRECTO</span>}
@@ -312,7 +326,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         {!isMobile && (
           <div style={{ width: "520px", display: "flex" }}>
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar referencia OEM, IAM o equivalente..." style={{ flex: 1, background: "#0f172a", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "16px 0 0 16px", padding: "16px 18px", color: "white", fontSize: 15, outline: "none" }} />
+            <input className="rd-busca-cabecera" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="Buscar referencia OEM, IAM o equivalente..." style={{ flex: 1, background: "#FFFFFF", border: "2px solid #22c55e", borderRight: "none", borderRadius: "16px 0 0 16px", padding: "16px 18px", color: "#0B1222", fontWeight: 600, fontSize: 15, outline: "none" }} />
             <button onClick={buscarAhora} style={{ width: 74, border: "none", borderRadius: "0 16px 16px 0", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", cursor: "pointer", fontSize: 18, fontWeight: 800 }}>🔍</button>
           </div>
         )}
@@ -379,14 +393,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {isMobile && (
         <div style={{ position: "sticky", top: 60, zIndex: 998, background: "rgba(2,6,23,0.97)", padding: "10px 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
           <div style={{ display: "flex" }}>
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="🔍  Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#0f172a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "12px 0 0 12px", padding: "12px 14px", color: "white", fontSize: 15, outline: "none" }} />
+            <input className="rd-busca-cabecera" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={handleKeyDown} placeholder="🔍  Buscar referencia OEM, IAM..." style={{ flex: 1, background: "#FFFFFF", border: "2px solid #22c55e", borderRight: "none", borderRadius: "12px 0 0 12px", padding: "12px 14px", color: "#0B1222", fontWeight: 600, fontSize: 15, outline: "none" }} />
             <button onClick={buscarAhora} style={{ padding: "12px 18px", border: "none", borderRadius: "0 12px 12px 0", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", cursor: "pointer", fontSize: 16, fontWeight: 800 }}>Ir</button>
           </div>
         </div>
       )}
 
       {isMobile && showNotifs && (
-        <div style={{ position: "fixed", top: 60, right: 0, left: 0, background: "#0f172a", borderBottom: "1px solid rgba(255,255,255,0.1)", zIndex: 9998, maxHeight: "55vh", overflowY: "auto" }}>
+        <div style={{ position: "fixed", top: 60, right: 0, left: 0, color: "white", background: "#0f172a", borderBottom: "1px solid rgba(255,255,255,0.1)", zIndex: 9998, maxHeight: "55vh", overflowY: "auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
             <span style={{ fontWeight: 700 }}>Notificaciones {noLeidas > 0 && <span style={{ background: "#ef4444", color: "white", borderRadius: 999, padding: "1px 8px", fontSize: 11, marginLeft: 6 }}>{noLeidas}</span>}</span>
             <div style={{ display: "flex", gap: 12 }}>
@@ -415,7 +429,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div style={{ display: "flex", alignItems: "flex-start" }}>
           {/* Menú lateral común a todas las páginas del taller (los proveedores que entran a Catálogos no lo ven) */}
           {tipoUsuario === "taller" && (
-          <aside style={{ position: "sticky", top: 90, height: "calc(100dvh - 90px)", width: 240, flexShrink: 0, boxSizing: "border-box", background: "rgba(15,23,42,0.92)", borderRight: "1px solid rgba(255,255,255,0.06)", padding: "18px 16px", display: "flex", flexDirection: "column", gap: 6, overflowY: "auto", zIndex: 50 }}>
+          <aside style={{ color: "white", position: "sticky", top: 90, height: "calc(100dvh - 90px)", width: 240, flexShrink: 0, boxSizing: "border-box", background: "rgba(15,23,42,0.92)", borderRight: "1px solid rgba(255,255,255,0.06)", padding: "18px 16px", display: "flex", flexDirection: "column", gap: 6, overflowY: "auto", zIndex: 50 }}>
             {menuLateral.map(({ href, label, badge }) => {
               const activo = href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
               return (

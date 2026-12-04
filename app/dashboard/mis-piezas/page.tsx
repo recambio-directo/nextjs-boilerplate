@@ -182,9 +182,9 @@ export default function MisPiezasPage() {
 
           {piezas.length === 0 ? (
             <div style={emptyState}>
-              <p style={{ fontSize: 60, marginBottom: 16 }}>🔧</p>
-              <h2 style={{ fontSize: 24, fontWeight: 900 }}>No tienes piezas publicadas</h2>
-              <p style={{ color: "#94a3b8", marginTop: 10, marginBottom: 24 }}>Publica tu primera pieza suelta y empieza a vender</p>
+              <p style={{ fontSize: 36, marginBottom: 10 }}>🔧</p>
+              <h2 style={{ fontSize: 18, fontWeight: 800 }}>No tienes piezas publicadas</h2>
+              <p style={{ color: "#64748B", marginTop: 10, marginBottom: 24 }}>Publica tu primera pieza suelta y empieza a vender</p>
               <button onClick={() => setSeccion("publicar")} style={btnPublicar}>➕ PUBLICAR PIEZA</button>
             </div>
           ) : (
@@ -207,11 +207,11 @@ export default function MisPiezasPage() {
                   <tbody>
                     {piezasFiltradas.map(pieza => (
                       <tr key={pieza.id} style={trStyle}>
-                        <td style={tdStyle}><strong style={{ color: "#60a5fa" }}>{pieza.referencia}</strong></td>
+                        <td style={tdStyle}><strong style={{ color: "#2563EB" }}>{pieza.referencia}</strong></td>
                         <td style={tdStyle}>
                           <span style={{
                             background: pieza.tipo === "OEM" ? "rgba(37,99,235,0.2)" : "rgba(139,92,246,0.2)",
-                            color: pieza.tipo === "OEM" ? "#60a5fa" : "#a78bfa",
+                            color: pieza.tipo === "OEM" ? "#2563EB" : "#7C3AED",
                             padding: "3px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700
                           }}>
                             {pieza.tipo || "OEM"}
@@ -222,7 +222,7 @@ export default function MisPiezasPage() {
                         <td style={tdStyle}>
                           <span style={{
                             background: pieza.categoria === "devolucion" ? "rgba(239,68,68,0.15)" : "rgba(245,158,11,0.15)",
-                            color: pieza.categoria === "devolucion" ? "#f87171" : "#fbbf24",
+                            color: pieza.categoria === "devolucion" ? "#DC2626" : "#B45309",
                             padding: "3px 10px", borderRadius: 999, fontSize: 12, fontWeight: 700
                           }}>
                             {pieza.categoria === "devolucion" ? "Devolución" : "Excedente"}
@@ -231,7 +231,7 @@ export default function MisPiezasPage() {
                         <td style={tdStyle}>
                           {editandoId === pieza.id
                             ? <input value={editPrecio} onChange={e => setEditPrecio(e.target.value)} style={miniInput} type="number" />
-                            : <span style={{ color: "#22c55e", fontWeight: 900 }}>{pieza.precio}€</span>}
+                            : <span style={{ color: "#15803D", fontWeight: 900 }}>{pieza.precio}€</span>}
                         </td>
                         <td style={tdStyle}>
                           {editandoId === pieza.id
@@ -258,7 +258,7 @@ export default function MisPiezasPage() {
       {seccion === "publicar" && (
         <div style={formCard}>
           <h2 style={{ fontSize: 28, fontWeight: 900, marginBottom: 8 }}>Nueva pieza suelta</h2>
-          <p style={{ color: "#94a3b8", fontSize: 15, marginBottom: 32 }}>Rellena los datos de la pieza que quieres vender.</p>
+          <p style={{ color: "#64748B", fontSize: 15, marginBottom: 32 }}>Rellena los datos de la pieza que quieres vender.</p>
 
           {/* MOTIVO */}
           <div style={{ marginBottom: 28 }}>
@@ -266,13 +266,13 @@ export default function MisPiezasPage() {
             <div style={{ display: "flex", gap: 12 }}>
               <button
                 onClick={() => setFormMotivo("devolucion")}
-                style={{ ...motivoBtn, background: formMotivo === "devolucion" ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.05)", border: formMotivo === "devolucion" ? "1px solid rgba(239,68,68,0.4)" : "1px solid rgba(255,255,255,0.08)", color: formMotivo === "devolucion" ? "#f87171" : "#94a3b8" }}
+                style={{ ...motivoBtn, background: formMotivo === "devolucion" ? "rgba(239,68,68,0.2)" : "rgba(15,23,42,0.045)", border: formMotivo === "devolucion" ? "1px solid rgba(239,68,68,0.4)" : "1px solid rgba(15,23,42,0.104)", color: formMotivo === "devolucion" ? "#DC2626" : "#64748B" }}
               >
                 🔄 Devolución
               </button>
               <button
                 onClick={() => setFormMotivo("excedente")}
-                style={{ ...motivoBtn, background: formMotivo === "excedente" ? "rgba(245,158,11,0.2)" : "rgba(255,255,255,0.05)", border: formMotivo === "excedente" ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(255,255,255,0.08)", color: formMotivo === "excedente" ? "#fbbf24" : "#94a3b8" }}
+                style={{ ...motivoBtn, background: formMotivo === "excedente" ? "rgba(245,158,11,0.2)" : "rgba(15,23,42,0.045)", border: formMotivo === "excedente" ? "1px solid rgba(245,158,11,0.4)" : "1px solid rgba(15,23,42,0.104)", color: formMotivo === "excedente" ? "#B45309" : "#64748B" }}
               >
                 📦 Excedente de stock
               </button>
@@ -313,13 +313,13 @@ export default function MisPiezasPage() {
               }}>
                 {formTipo === "OEM" ? (
                   <>
-                    <p style={{ color: "#60a5fa", fontWeight: 700, fontSize: 13, marginBottom: 4 }}>🔵 OEM — Original</p>
-                    <p style={{ color: "#94a3b8", fontSize: 12 }}>Referencia del fabricante original del vehículo. Mayor valor de mercado.</p>
+                    <p style={{ color: "#2563EB", fontWeight: 700, fontSize: 13, marginBottom: 4 }}>🔵 OEM — Original</p>
+                    <p style={{ color: "#64748B", fontSize: 12 }}>Referencia del fabricante original del vehículo. Mayor valor de mercado.</p>
                   </>
                 ) : (
                   <>
-                    <p style={{ color: "#a78bfa", fontWeight: 700, fontSize: 13, marginBottom: 4 }}>🟣 IAM — Aftermarket</p>
-                    <p style={{ color: "#94a3b8", fontSize: 12 }}>Pieza equivalente de fabricante aftermarket. Compatible con la referencia original.</p>
+                    <p style={{ color: "#7C3AED", fontWeight: 700, fontSize: 13, marginBottom: 4 }}>🟣 IAM — Aftermarket</p>
+                    <p style={{ color: "#64748B", fontSize: 12 }}>Pieza equivalente de fabricante aftermarket. Compatible con la referencia original.</p>
                   </>
                 )}
               </div>
@@ -334,14 +334,14 @@ export default function MisPiezasPage() {
           {/* FOTO — solo si UNIVERSAL */}
           {formTipo === "UNIVERSAL" && (
             <div style={{ marginTop: 20 }}>
-              <p style={formLabel}>Foto de la pieza * <span style={{ color: "#f87171", fontSize: 12 }}>(obligatoria para Universal)</span></p>
+              <p style={formLabel}>Foto de la pieza * <span style={{ color: "#DC2626", fontSize: 12 }}>(obligatoria para Universal)</span></p>
               {formFotoPreview ? (
                 <div style={{ position: "relative", display: "inline-block" }}>
-                  <img src={formFotoPreview} alt="Preview" style={{ width: 200, height: 150, objectFit: "cover", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)" }} />
+                  <img src={formFotoPreview} alt="Preview" style={{ width: 200, height: 150, objectFit: "cover", borderRadius: 12, border: "1px solid rgba(15,23,42,0.13)" }} />
                   <button onClick={() => { setFormFoto(null); setFormFotoPreview(null); }} style={{ position: "absolute", top: 6, right: 6, background: "rgba(239,68,68,0.8)", border: "none", color: "white", width: 26, height: 26, borderRadius: "50%", cursor: "pointer", fontWeight: 900, fontSize: 14 }}>✕</button>
                 </div>
               ) : (
-                <label style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(22,163,74,0.1)", border: "2px dashed rgba(22,163,74,0.4)", borderRadius: 14, padding: "20px 24px", cursor: "pointer", color: "#4ade80", fontWeight: 700 }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 10, background: "rgba(22,163,74,0.1)", border: "2px dashed rgba(22,163,74,0.4)", borderRadius: 14, padding: "20px 24px", cursor: "pointer", color: "#16A34A", fontWeight: 700 }}>
                   📸 Subir foto (JPG, PNG)
                   <input type="file" accept="image/*" style={{ display: "none" }} onChange={e => {
                     const file = e.target.files?.[0];
@@ -352,7 +352,7 @@ export default function MisPiezasPage() {
                 </label>
               )}
               {formTipo === "UNIVERSAL" && !formFoto && (
-                <p style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>⚠️ Debes subir una foto para continuar</p>
+                <p style={{ color: "#DC2626", fontSize: 12, marginTop: 8 }}>⚠️ Debes subir una foto para continuar</p>
               )}
             </div>
           )}
@@ -382,39 +382,39 @@ export default function MisPiezasPage() {
 }
 
 /* STYLES */
-const mainStyle = { padding: "20px 28px", minHeight: "calc(100dvh - 90px)", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white" };
-const cabeceraFija = { position: "sticky" as const, top: 90, zIndex: 40, background: "#020617", margin: "-20px -28px 0", padding: "16px 28px 4px", boxShadow: "0 10px 20px -12px rgba(0,0,0,0.8)" };
+const mainStyle = { padding: "20px 28px", minHeight: "calc(100dvh - 90px)", background: "linear-gradient(135deg,#EEF2F7,#EEF2F7)", color: "#0F172A" };
+const cabeceraFija = { position: "sticky" as const, top: 90, zIndex: 40, background: "#EEF2F7", margin: "-20px -28px 0", padding: "16px 28px 4px", boxShadow: "0 10px 20px -12px rgba(15,23,42,0.15)" };
 const topHeader = { display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 };
-const badgeStyle = { display: "inline-block", padding: "4px 12px", borderRadius: "999px", background: "rgba(139,92,246,0.18)", color: "#a78bfa", border: "1px solid rgba(139,92,246,0.3)", marginBottom: "8px", fontWeight: 700, fontSize: 11 };
-const titleStyle = { fontSize: "34px", fontWeight: 900, lineHeight: 1, marginBottom: "6px" };
-const subtitleStyle = { color: "#94a3b8", fontSize: "14px", maxWidth: "600px", lineHeight: 1.5 };
-const statsBox = { background: "rgba(15,23,42,0.92)", borderRadius: "14px", padding: "8px 18px", border: "1px solid rgba(255,255,255,0.06)", textAlign: "center" as const };
-const statsLabel = { color: "#94a3b8", marginBottom: "2px", fontSize: 10, fontWeight: 700 };
+const badgeStyle = { display: "inline-block", padding: "4px 12px", borderRadius: "999px", background: "rgba(139,92,246,0.18)", color: "#7C3AED", border: "1px solid rgba(139,92,246,0.3)", marginBottom: "8px", fontWeight: 700, fontSize: 11 };
+const titleStyle = { fontSize: "24px", fontWeight: 800, lineHeight: 1.1, marginBottom: "6px" };
+const subtitleStyle = { color: "#64748B", fontSize: "14px", maxWidth: "600px", lineHeight: 1.5 };
+const statsBox = { background: "#FFFFFF", borderRadius: "14px", padding: "8px 18px", border: "1px solid rgba(15,23,42,0.08)", textAlign: "center" as const };
+const statsLabel = { color: "#64748B", marginBottom: "2px", fontSize: 10, fontWeight: 700 };
 const statsValue = { fontSize: "24px", fontWeight: 900 };
-const avisoBox = { display: "flex", gap: 14, alignItems: "flex-start", background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.2)", borderRadius: 14, padding: "10px 16px", marginBottom: 12, color: "#c4b5fd" };
-const tabsContainer = { display: "flex", gap: 0, marginBottom: 12, background: "rgba(15,23,42,0.95)", borderRadius: 14, padding: 5, width: "fit-content", border: "1px solid rgba(255,255,255,0.06)" };
+const avisoBox = { display: "flex", gap: 14, alignItems: "flex-start", background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.2)", borderRadius: 14, padding: "10px 16px", marginBottom: 12, color: "#6D28D9" };
+const tabsContainer = { display: "flex", gap: 0, marginBottom: 12, background: "#FFFFFF", borderRadius: 14, padding: 5, width: "fit-content", border: "1px solid rgba(15,23,42,0.08)" };
 const tabActive = { padding: "9px 20px", borderRadius: 10, background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", fontWeight: 800, cursor: "pointer", fontSize: 14 };
-const tabInactive = { padding: "9px 20px", borderRadius: 10, background: "transparent", border: "none", color: "#94a3b8", fontWeight: 700, cursor: "pointer", fontSize: 14 };
-const successBanner = { background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#4ade80", padding: "16px 24px", borderRadius: 16, marginBottom: 24, fontWeight: 700 };
+const tabInactive = { padding: "9px 20px", borderRadius: 10, background: "transparent", border: "none", color: "#64748B", fontWeight: 700, cursor: "pointer", fontSize: 14 };
+const successBanner = { background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#16A34A", padding: "16px 24px", borderRadius: 16, marginBottom: 24, fontWeight: 700 };
 const emptyState = { textAlign: "center" as const, padding: "40px 0" };
-const searchBox = { display: "flex", alignItems: "center", background: "rgba(15,23,42,0.95)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "0 14px", height: 42, marginBottom: 12, maxWidth: 500 };
-const searchInput = { flex: 1, background: "transparent", border: "none", color: "white", fontSize: 15, outline: "none" };
-const btnLimpiar = { background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 16 };
-const tableContainer = { background: "rgba(15,23,42,0.95)", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,0.06)" };
+const searchBox = { display: "flex", alignItems: "center", background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 12, padding: "0 14px", height: 42, marginBottom: 12, maxWidth: 500 };
+const searchInput = { flex: 1, background: "transparent", border: "none", color: "#0F172A", fontSize: 15, outline: "none" };
+const btnLimpiar = { background: "transparent", border: "none", color: "#64748B", cursor: "pointer", fontSize: 16 };
+const tableContainer = { background: "#FFFFFF", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(15,23,42,0.08)" };
 const tableStyle = { width: "100%", borderCollapse: "collapse" as const };
-const thStyle = { padding: "10px 16px", textAlign: "left" as const, color: "#94a3b8", fontSize: 12, fontWeight: 700, borderBottom: "1px solid rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.2)" };
-const trStyle = { borderBottom: "1px solid rgba(255,255,255,0.04)" };
+const thStyle = { padding: "10px 16px", textAlign: "left" as const, color: "#64748B", fontSize: 12, fontWeight: 700, borderBottom: "1px solid rgba(15,23,42,0.08)", background: "rgba(15,23,42,0.06)" };
+const trStyle = { borderBottom: "1px solid rgba(15,23,42,0.08)" };
 const tdStyle = { padding: "10px 16px", fontSize: 14 };
-const stockBadge = { background: "rgba(22,163,74,0.2)", color: "#4ade80", padding: "4px 12px", borderRadius: 999, fontWeight: 700, fontSize: 13 };
-const miniInput = { background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8, padding: "6px 10px", width: 80, fontSize: 14, outline: "none" };
-const btnEditar = { background: "rgba(37,99,235,0.2)", color: "#60a5fa", border: "none", padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 13, marginRight: 8 };
-const btnGuardar = { background: "rgba(22,163,74,0.2)", color: "#4ade80", border: "none", padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 13, marginRight: 8 };
-const btnEliminar = { background: "rgba(239,68,68,0.15)", color: "#f87171", border: "none", padding: "6px 10px", borderRadius: 8, cursor: "pointer", fontSize: 13 };
-const formCard = { background: "rgba(15,23,42,0.95)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 20, padding: "24px", maxWidth: 800 };
+const stockBadge = { background: "rgba(22,163,74,0.2)", color: "#16A34A", padding: "4px 12px", borderRadius: 999, fontWeight: 700, fontSize: 13 };
+const miniInput = { background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.16)", borderRadius: 8, padding: "6px 10px", width: 80, fontSize: 14, outline: "none" };
+const btnEditar = { background: "rgba(37,99,235,0.2)", color: "#2563EB", border: "none", padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 13, marginRight: 8 };
+const btnGuardar = { background: "rgba(22,163,74,0.2)", color: "#16A34A", border: "none", padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontWeight: 700, fontSize: 13, marginRight: 8 };
+const btnEliminar = { background: "rgba(239,68,68,0.15)", color: "#DC2626", border: "none", padding: "6px 10px", borderRadius: 8, cursor: "pointer", fontSize: 13 };
+const formCard = { background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 20, padding: "24px", maxWidth: 800 };
 const formGrid = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 };
-const formLabel = { color: "#94a3b8", fontSize: 13, marginBottom: 6 };
-const formInput = { width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: "12px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const };
-const selectInput = { width: "100%", background: "#020617", color: "white", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: "12px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const, cursor: "pointer" };
+const formLabel = { color: "#64748B", fontSize: 13, marginBottom: 6 };
+const formInput = { width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 12, padding: "12px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const };
+const selectInput = { width: "100%", background: "#EEF2F7", color: "#0F172A", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 12, padding: "12px 14px", fontSize: 14, outline: "none", boxSizing: "border-box" as const, cursor: "pointer" };
 const motivoBtn = { padding: "12px 20px", borderRadius: 12, cursor: "pointer", fontWeight: 700, fontSize: 14 };
-const btnPublicar = { background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "14px 26px", borderRadius: 14, fontWeight: 900, cursor: "pointer", fontSize: 15 };
-const btnCancelar = { background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", padding: "18px 28px", borderRadius: 16, cursor: "pointer", fontWeight: 700, fontSize: 15 };
+const btnPublicar = { background: "linear-gradient(135deg,#16a34a,#15803d)", border: "none", color: "white", padding: "11px 22px", borderRadius: 10, fontWeight: 800, cursor: "pointer", fontSize: 14 };
+const btnCancelar = { background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", padding: "18px 28px", borderRadius: 16, cursor: "pointer", fontWeight: 700, fontSize: 15 };

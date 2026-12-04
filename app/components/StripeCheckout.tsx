@@ -38,7 +38,7 @@ function CheckoutForm({ onSuccess, onError }: { onSuccess: () => void; onError: 
 
   return (
     <form onSubmit={handleSubmit}>
-      <div style={{ background: "#0f172a", borderRadius: 14, padding: 20, marginBottom: 16, border: "1px solid rgba(255,255,255,0.08)" }}>
+      <div style={{ background: "#FFFFFF", borderRadius: 14, padding: 20, marginBottom: 16, border: "1px solid rgba(15,23,42,0.104)" }}>
         <PaymentElement options={{ layout: "tabs" }} />
       </div>
       <button
@@ -93,44 +93,44 @@ export default function StripeCheckout({
   }, [totalConRecargo]);
 
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 99999, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "20px", overflowY: "auto" }}>
-      <div style={{ background: "#0f172a", borderRadius: 24, padding: "clamp(20px,4vw,32px)", width: "100%", maxWidth: 480, border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 30px 80px rgba(0,0,0,0.8)", margin: "20px auto", flexShrink: 0 }}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", zIndex: 99999, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "20px", overflowY: "auto" }}>
+      <div style={{ background: "#FFFFFF", borderRadius: 24, padding: "clamp(20px,4vw,32px)", width: "100%", maxWidth: 480, border: "1px solid rgba(15,23,42,0.13)", boxShadow: "0 30px 80px rgba(15,23,42,0.15)", margin: "20px auto", flexShrink: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <h2 style={{ fontWeight: 900, fontSize: 22, margin: 0 }}>Pago con tarjeta</h2>
-          <button onClick={onCancel} style={{ background: "rgba(255,255,255,0.06)", border: "none", color: "#94a3b8", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 16 }}>✕</button>
+          <button onClick={onCancel} style={{ background: "rgba(15,23,42,0.054)", border: "none", color: "#64748B", width: 32, height: 32, borderRadius: "50%", cursor: "pointer", fontSize: 16 }}>✕</button>
         </div>
 
         {/* DESGLOSE */}
-        <div style={{ background: "rgba(15,23,42,0.8)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 12, padding: "14px 16px", marginBottom: 20 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#94a3b8" }}>
+        <div style={{ background: "#FFFFFF", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 12, padding: "14px 16px", marginBottom: 20 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 14, color: "#64748B" }}>
             <span>Pedido</span>
             <span>{total.toFixed(2)}€</span>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 14, color: "#fbbf24" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10, fontSize: 14, color: "#B45309" }}>
             <span>Gastos de gestión (3%)</span>
             <span>+{recargo.toFixed(2)}€</span>
           </div>
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ color: "#94a3b8", fontSize: 14 }}>Total a pagar</span>
-            <span style={{ color: "#22c55e", fontWeight: 900, fontSize: 22 }}>{totalConRecargo.toFixed(2)}€</span>
+          <div style={{ borderTop: "1px solid rgba(15,23,42,0.104)", paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ color: "#64748B", fontSize: 14 }}>Total a pagar</span>
+            <span style={{ color: "#15803D", fontWeight: 900, fontSize: 22 }}>{totalConRecargo.toFixed(2)}€</span>
           </div>
         </div>
 
         <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "10px 14px", marginBottom: 20 }}>
-          <p style={{ color: "#fbbf24", fontSize: 12, margin: 0, lineHeight: 1.5 }}>
+          <p style={{ color: "#B45309", fontSize: 12, margin: 0, lineHeight: 1.5 }}>
             ℹ️ Los gastos de gestión (3%) cubren el procesamiento seguro del pago con tarjeta. Se incluirán en tu albarán.
           </p>
         </div>
 
         {cargando && (
-          <div style={{ textAlign: "center", padding: "32px 0", color: "#94a3b8" }}>
+          <div style={{ textAlign: "center", padding: "32px 0", color: "#64748B" }}>
             <p style={{ fontSize: 24, marginBottom: 8 }}>💳</p>
             <p>Preparando el pago seguro...</p>
           </div>
         )}
 
         {error && (
-          <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#f87171", padding: "12px 16px", borderRadius: 12, marginBottom: 16 }}>{error}</div>
+          <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#DC2626", padding: "12px 16px", borderRadius: 12, marginBottom: 16 }}>{error}</div>
         )}
 
         {clientSecret && (
@@ -139,7 +139,7 @@ export default function StripeCheckout({
           </Elements>
         )}
 
-        <p style={{ color: "#94a3b8", fontSize: 11, textAlign: "center", marginTop: 16 }}>
+        <p style={{ color: "#64748B", fontSize: 11, textAlign: "center", marginTop: 16 }}>
           🔒 Pago seguro procesado por Stripe. Recambio Directo no almacena datos de tarjeta.
         </p>
       </div>

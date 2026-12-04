@@ -10669,16 +10669,16 @@ export default function CatalogosPage() {
   // ═══════════════════════════════════════
   if (catalogoSeleccionado) {
     return (
-      <div style={{ minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "#020617", color: "#f8fafc" }}>
+      <div style={{ minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "#E6EBF2", color: "#0F172A" }}>
 
 
         {/* Cabecera */}
-        <div style={{ background: "#0f172a", borderBottom: "1px solid #1e293b", padding: isMobile ? "20px 24px" : "14px 24px", ...cabeceraFija }}>
+        <div style={{ background: "#E6EBF2", borderBottom: "1px solid #D3DBE7", padding: isMobile ? "20px 24px" : "14px 24px", ...cabeceraFija }}>
           <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
             <button
               onClick={() => { setCatalogoSeleccionado(null); setBusquedaCatalogo(""); }}
               style={{
-                background: "none", border: "1px solid #334155", color: "#94a3b8",
+                background: "none", border: "1px solid #E2E8F0", color: "#64748B",
                 padding: "8px 16px", borderRadius: "8px", cursor: "pointer",
                 fontSize: "14px", marginBottom: "16px", display: "flex", alignItems: "center", gap: "6px",
               }}
@@ -10694,7 +10694,7 @@ export default function CatalogosPage() {
                 <h1 style={{ fontSize: "24px", fontWeight: 800, margin: 0 }}>
                   {catalogoSeleccionado.marca}
                 </h1>
-                <p style={{ color: "#94a3b8", fontSize: "14px", marginTop: "4px" }}>
+                <p style={{ color: "#64748B", fontSize: "14px", marginTop: "4px" }}>
                   {catalogoSeleccionado.descripcion}
                 </p>
               </div>
@@ -10709,7 +10709,7 @@ export default function CatalogosPage() {
                 onChange={(e) => setBusquedaCatalogo(e.target.value)}
                 style={{
                   flex: 1, minWidth: "200px", padding: "10px 14px", borderRadius: "8px",
-                  border: "1px solid #334155", background: "#1e293b", color: "#f8fafc",
+                  border: "1px solid #E2E8F0", background: "#FFFFFF", color: "#0F172A",
                   fontSize: "14px", outline: "none",
                 }}
               />
@@ -10718,8 +10718,8 @@ export default function CatalogosPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  padding: "10px 16px", borderRadius: "8px", border: "1px solid #334155",
-                  background: "#1e293b", color: "#94a3b8", textDecoration: "none",
+                  padding: "10px 16px", borderRadius: "8px", border: "1px solid #E2E8F0",
+                  background: "#FFFFFF", color: "#64748B", textDecoration: "none",
                   fontSize: "13px", fontWeight: 600, cursor: "pointer",
                 }}
               >
@@ -10729,8 +10729,8 @@ export default function CatalogosPage() {
                 href={catalogoSeleccionado.pdfUrl}
                 download
                 style={{
-                  padding: "10px 16px", borderRadius: "8px", border: "1px solid #334155",
-                  background: "#1e293b", color: "#94a3b8", textDecoration: "none",
+                  padding: "10px 16px", borderRadius: "8px", border: "1px solid #E2E8F0",
+                  background: "#FFFFFF", color: "#64748B", textDecoration: "none",
                   fontSize: "13px", fontWeight: 600,
                 }}
               >
@@ -10761,9 +10761,9 @@ export default function CatalogosPage() {
                 onClick={() => setSeccionAbierta(seccionAbierta === seccion.titulo ? null : seccion.titulo)}
                 style={{
                   width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-                  padding: "16px 20px", background: "#0f172a", border: "1px solid #1e293b",
+                  padding: "16px 20px", background: "#FFFFFF", border: "1px solid #E2E8F0",
                   borderRadius: seccionAbierta === seccion.titulo ? "12px 12px 0 0" : "12px",
-                  cursor: "pointer", color: "#f8fafc", fontSize: "16px", fontWeight: 700,
+                  cursor: "pointer", color: "#0F172A", fontSize: "16px", fontWeight: 700,
                   textAlign: "left",
                 }}
               >
@@ -10773,7 +10773,7 @@ export default function CatalogosPage() {
 
               {seccionAbierta === seccion.titulo && (
                 <div style={{
-                  background: "#0f172a", border: "1px solid #1e293b", borderTop: "none",
+                  background: "#FFFFFF", border: "1px solid #E2E8F0", borderTop: "none",
                   borderRadius: "0 0 12px 12px", overflow: "hidden",
                 }}>
                   {seccion.productos.map((producto, idx) => (
@@ -10781,7 +10781,7 @@ export default function CatalogosPage() {
                       key={`${producto.ref}-${idx}`}
                       style={{
                         display: "flex", alignItems: "center", justifyContent: "space-between",
-                        padding: "14px 20px", borderTop: idx > 0 ? "1px solid #1e293b" : "none",
+                        padding: "14px 20px", borderTop: idx > 0 ? "1px solid #E2E8F0" : "none",
                         gap: "12px", flexWrap: "wrap",
                       }}
                     >
@@ -10789,18 +10789,18 @@ export default function CatalogosPage() {
                         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                           <span style={{
                             background: catalogoSeleccionado.slug === "liqui-moly" ? "rgba(220,38,38,0.15)" : catalogoSeleccionado.slug === "toolhub" ? "rgba(225,29,72,0.15)" : catalogoSeleccionado.slug === "jbm" ? "rgba(22,163,74,0.15)" : catalogoSeleccionado.slug === "sta" ? "rgba(217,119,6,0.15)" : "rgba(205,127,50,0.15)",
-                            color: catalogoSeleccionado.slug === "liqui-moly" ? "#fca5a5" : catalogoSeleccionado.slug === "toolhub" ? "#fb7185" : catalogoSeleccionado.slug === "jbm" ? "#4ade80" : catalogoSeleccionado.slug === "sta" ? "#fbbf24" : catalogoSeleccionado.slug === "ferve" ? "#fca5a5" : catalogoSeleccionado.slug === "dunlop-zapatos" ? "#FFD700" : catalogoSeleccionado.slug === "abarth-zapatos" ? "#fca5a5" : catalogoSeleccionado.slug === "rzt-herramientas" ? "#93c5fd" : "#E8B86D",
+                            color: catalogoSeleccionado.slug === "liqui-moly" ? "#B91C1C" : catalogoSeleccionado.slug === "toolhub" ? "#fb7185" : catalogoSeleccionado.slug === "jbm" ? "#16A34A" : catalogoSeleccionado.slug === "sta" ? "#B45309" : catalogoSeleccionado.slug === "ferve" ? "#B91C1C" : catalogoSeleccionado.slug === "dunlop-zapatos" ? "#FFD700" : catalogoSeleccionado.slug === "abarth-zapatos" ? "#B91C1C" : catalogoSeleccionado.slug === "rzt-herramientas" ? "#1D4ED8" : "#E8B86D",
                             padding: "3px 10px", borderRadius: "6px",
                             fontSize: "13px", fontWeight: 700, fontFamily: "monospace",
                           }}>
                             {producto.ref}
                           </span>
-                          <span style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 600 }}>
+                          <span style={{ color: "#1E293B", fontSize: "14px", fontWeight: 600 }}>
                             {producto.nombre}
                           </span>
                         </div>
                         {producto.desc ? (
-                          <p style={{ color: "#94a3b8", fontSize: "13px", margin: "4px 0 0 0" }}>
+                          <p style={{ color: "#64748B", fontSize: "13px", margin: "4px 0 0 0" }}>
                             {producto.desc}
                           </p>
                         ) : null}
@@ -10809,7 +10809,7 @@ export default function CatalogosPage() {
                         href={`/dashboard/buscar?q=${encodeURIComponent(producto.ref)}&exact=1`}
                         style={{
                           padding: "8px 16px", borderRadius: "8px", fontSize: "13px", fontWeight: 600,
-                          background: "rgba(37,99,235,0.15)", color: "#60a5fa",
+                          background: "rgba(37,99,235,0.15)", color: "#2563EB",
                           border: "1px solid rgba(37,99,235,0.3)", textDecoration: "none",
                           whiteSpace: "nowrap",
                         }}
@@ -10831,15 +10831,15 @@ export default function CatalogosPage() {
   // VISTA MARKETPLACE (LISTA DE CATÁLOGOS)
   // ═══════════════════════════════════════
   return (
-    <div style={{ minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "#020617", color: "#f8fafc" }}>
+    <div style={{ minHeight: isMobile ? "100vh" : "calc(100dvh - 90px)", background: "#E6EBF2", color: "#0F172A" }}>
 
       {/* Cabecera */}
-      <div style={{ background: "#0f172a", borderBottom: "1px solid #1e293b", padding: isMobile ? "24px" : "16px 24px", ...cabeceraFija }}>
+      <div style={{ background: "#E6EBF2", borderBottom: "1px solid #D3DBE7", padding: isMobile ? "24px" : "16px 24px", ...cabeceraFija }}>
         <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
           <h1 style={{ fontSize: "26px", fontWeight: 800, margin: "0 0 6px 0" }}>
             📚 Catálogos de Proveedores
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: "14px", margin: 0 }}>
+          <p style={{ color: "#64748B", fontSize: "14px", margin: 0 }}>
             Consulta catálogos completos de nuestros proveedores y busca referencias directamente en el stock disponible
           </p>
 
@@ -10852,7 +10852,7 @@ export default function CatalogosPage() {
               onChange={(e) => setBusqueda(e.target.value)}
               style={{
                 width: "100%", maxWidth: "400px", padding: "10px 14px", borderRadius: "8px",
-                border: "1px solid #334155", background: "#1e293b", color: "#f8fafc",
+                border: "1px solid #E2E8F0", background: "#FFFFFF", color: "#0F172A",
                 fontSize: "14px", outline: "none",
               }}
             />
@@ -10867,9 +10867,9 @@ export default function CatalogosPage() {
                 style={{
                   padding: "8px 14px", borderRadius: "8px", fontSize: "13px", fontWeight: 600,
                   cursor: "pointer",
-                  background: categoriaActiva === cat.id ? "rgba(37,99,235,0.2)" : "#1e293b",
-                  color: categoriaActiva === cat.id ? "#60a5fa" : "#94a3b8",
-                  border: categoriaActiva === cat.id ? "1px solid #2563eb" : "1px solid #334155",
+                  background: categoriaActiva === cat.id ? "rgba(37,99,235,0.2)" : "#FFFFFF",
+                  color: categoriaActiva === cat.id ? "#2563EB" : "#64748B",
+                  border: categoriaActiva === cat.id ? "1px solid #2563eb" : "1px solid #E2E8F0",
                 }}
               >
                 {cat.icon} {cat.nombre}
@@ -10889,16 +10889,16 @@ export default function CatalogosPage() {
               <div
                 key={catalogo.slug}
                 style={{
-                  background: "#0f172a", borderRadius: "16px", overflow: "hidden",
-                  border: "1px solid #1e293b", transition: "border-color 0.2s, transform 0.2s",
+                  background: "#FFFFFF", borderRadius: "16px", overflow: "hidden",
+                  border: "1px solid #E2E8F0", transition: "border-color 0.2s, transform 0.2s",
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = catalogo.color; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#1e293b"; e.currentTarget.style.transform = "none"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#E2E8F0"; e.currentTarget.style.transform = "none"; }}
               >
                 {/* Logo header */}
                 <div style={{
                   padding: "24px", display: "flex", alignItems: "center", gap: "16px",
-                  borderBottom: "1px solid #1e293b",
+                  borderBottom: "1px solid #E2E8F0",
                   background: `linear-gradient(135deg, ${catalogo.color}15, transparent)`,
                 }}>
                   {catalogo.slug === "liqui-moly" ? <LiquiMolyLogo size={90} /> : catalogo.slug === "carpriss" ? <CarprissLogo size={90} /> : catalogo.slug === "toolhub" ? <ToolhubLogo size={90} /> : catalogo.slug === "jbm" ? <JBMLogo size={90} /> : catalogo.slug === "sta" ? <STALogo size={90} /> : catalogo.slug === "ferve" ? <FerveLogo size={90} /> : catalogo.slug === "dunlop-zapatos" ? <DunlopLogo size={90} /> : catalogo.slug === "abarth-zapatos" ? <AbarthLogo size={90} /> : catalogo.slug === "rzt-herramientas" ? <RZTLogo size={90} /> : <AuxolLogo size={90} />}
@@ -10914,7 +10914,7 @@ export default function CatalogosPage() {
 
                 {/* Descripción */}
                 <div style={{ padding: "16px 24px" }}>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", margin: 0, lineHeight: "1.5" }}>
+                  <p style={{ color: "#64748B", fontSize: "13px", margin: 0, lineHeight: "1.5" }}>
                     {catalogo.descripcion}
                   </p>
                 </div>
@@ -10950,10 +10950,10 @@ export default function CatalogosPage() {
             // Slide 1 - Intro
             <div key="s1" style={{ textAlign: "center", padding: "48px 32px" }}>
               <div style={{ fontSize: "48px", marginBottom: "16px" }}>🚀</div>
-              <h2 style={{ color: "#e2e8f0", fontSize: "28px", fontWeight: 800, margin: "0 0 12px" }}>
+              <h2 style={{ color: "#1E293B", fontSize: "28px", fontWeight: 800, margin: "0 0 12px" }}>
                 Publica tu catálogo en Recambio Directo
               </h2>
-              <p style={{ color: "#94a3b8", fontSize: "16px", lineHeight: "1.6", maxWidth: "600px", margin: "0 auto 24px" }}>
+              <p style={{ color: "#64748B", fontSize: "16px", lineHeight: "1.6", maxWidth: "600px", margin: "0 auto 24px" }}>
                 El medio más directo para hacer llegar la información de tu empresa a cientos de talleres profesionales en toda España.
               </p>
               <div style={{ display: "flex", gap: "24px", justifyContent: "center", flexWrap: "wrap", marginTop: "32px" }}>
@@ -10965,7 +10965,7 @@ export default function CatalogosPage() {
                 ].map((s, i) => (
                   <div key={i} style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: "12px", padding: "20px 24px", minWidth: "130px" }}>
                     <div style={{ color: "#2563eb", fontSize: "24px", fontWeight: 800 }}>{s.num}</div>
-                    <div style={{ color: "#94a3b8", fontSize: "12px", marginTop: "4px" }}>{s.label}</div>
+                    <div style={{ color: "#64748B", fontSize: "12px", marginTop: "4px" }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -10974,8 +10974,8 @@ export default function CatalogosPage() {
             <div key="s2" style={{ padding: "48px 32px" }}>
               <div style={{ textAlign: "center", marginBottom: "32px" }}>
                 <div style={{ fontSize: "40px", marginBottom: "12px" }}>⚙️</div>
-                <h2 style={{ color: "#e2e8f0", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Cómo funciona</h2>
-                <p style={{ color: "#94a3b8", fontSize: "14px" }}>Los talleres encuentran tus productos a través del buscador de la plataforma</p>
+                <h2 style={{ color: "#1E293B", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Cómo funciona</h2>
+                <p style={{ color: "#64748B", fontSize: "14px" }}>Los talleres encuentran tus productos a través del buscador de la plataforma</p>
               </div>
               <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap" }}>
                 {[
@@ -10983,10 +10983,10 @@ export default function CatalogosPage() {
                   { icon: "🔍", title: "2. Los talleres buscan", desc: "Cuando un taller busca una referencia o categoría, encuentra tus productos al instante." },
                   { icon: "📞", title: "3. Te contactan", desc: "El taller te contacta directamente para realizar el pedido. Sin intermediarios." },
                 ].map((step, i) => (
-                  <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid #1e293b", borderRadius: "14px", padding: "24px", flex: "1", minWidth: "220px", maxWidth: "280px" }}>
+                  <div key={i} style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "14px", padding: "24px", flex: "1", minWidth: "220px", maxWidth: "280px" }}>
                     <div style={{ fontSize: "32px", marginBottom: "12px" }}>{step.icon}</div>
-                    <h3 style={{ color: "#e2e8f0", fontSize: "16px", fontWeight: 700, margin: "0 0 8px" }}>{step.title}</h3>
-                    <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>{step.desc}</p>
+                    <h3 style={{ color: "#1E293B", fontSize: "16px", fontWeight: 700, margin: "0 0 8px" }}>{step.title}</h3>
+                    <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>{step.desc}</p>
                   </div>
                 ))}
               </div>
@@ -10995,8 +10995,8 @@ export default function CatalogosPage() {
             <div key="s3" style={{ padding: "48px 32px" }}>
               <div style={{ textAlign: "center", marginBottom: "32px" }}>
                 <div style={{ fontSize: "40px", marginBottom: "12px" }}>🏢</div>
-                <h2 style={{ color: "#e2e8f0", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Tu ficha de empresa</h2>
-                <p style={{ color: "#94a3b8", fontSize: "14px" }}>Muestra toda la información de tu empresa a los talleres de la plataforma</p>
+                <h2 style={{ color: "#1E293B", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Tu ficha de empresa</h2>
+                <p style={{ color: "#64748B", fontSize: "14px" }}>Muestra toda la información de tu empresa a los talleres de la plataforma</p>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", maxWidth: "700px", margin: "0 auto" }}>
                 {[
@@ -11007,9 +11007,9 @@ export default function CatalogosPage() {
                   { icon: "🖼️", title: "Imágenes", desc: "Fotos de tu empresa, almacén e instalaciones" },
                   { icon: "💬", title: "Chat directo", desc: "Comunicación directa con los talleres interesados" },
                 ].map((item, i) => (
-                  <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid #1e293b", borderRadius: "12px", padding: "20px" }}>
+                  <div key={i} style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "20px" }}>
                     <div style={{ fontSize: "24px", marginBottom: "8px" }}>{item.icon}</div>
-                    <h4 style={{ color: "#e2e8f0", fontSize: "14px", fontWeight: 700, margin: "0 0 4px" }}>{item.title}</h4>
+                    <h4 style={{ color: "#1E293B", fontSize: "14px", fontWeight: 700, margin: "0 0 4px" }}>{item.title}</h4>
                     <p style={{ color: "#64748b", fontSize: "12px", lineHeight: "1.4", margin: 0 }}>{item.desc}</p>
                   </div>
                 ))}
@@ -11019,8 +11019,8 @@ export default function CatalogosPage() {
             <div key="s4" style={{ padding: "48px 32px" }}>
               <div style={{ textAlign: "center", marginBottom: "32px" }}>
                 <div style={{ fontSize: "40px", marginBottom: "12px" }}>🛒</div>
-                <h2 style={{ color: "#e2e8f0", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Tu catálogo online</h2>
-                <p style={{ color: "#94a3b8", fontSize: "14px" }}>Haz visibles todos tus productos a los profesionales del sector</p>
+                <h2 style={{ color: "#1E293B", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Tu catálogo online</h2>
+                <p style={{ color: "#64748B", fontSize: "14px" }}>Haz visibles todos tus productos a los profesionales del sector</p>
               </div>
               <div style={{ display: "flex", gap: "24px", justifyContent: "center", flexWrap: "wrap" }}>
                 {[
@@ -11029,10 +11029,10 @@ export default function CatalogosPage() {
                   { icon: "📊", title: "Secciones organizadas", desc: "Productos ordenados por familias y categorías para una navegación fácil." },
                   { icon: "📱", title: "Siempre disponible", desc: "Accesible 24h, 7 días a la semana, desde cualquier dispositivo." },
                 ].map((item, i) => (
-                  <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid #1e293b", borderRadius: "14px", padding: "24px", flex: "1", minWidth: "200px", maxWidth: "240px", textAlign: "center" }}>
+                  <div key={i} style={{ background: "rgba(15,23,42,0.03)", border: "1px solid #E2E8F0", borderRadius: "14px", padding: "24px", flex: "1", minWidth: "200px", maxWidth: "240px", textAlign: "center" }}>
                     <div style={{ fontSize: "32px", marginBottom: "12px" }}>{item.icon}</div>
-                    <h3 style={{ color: "#e2e8f0", fontSize: "15px", fontWeight: 700, margin: "0 0 8px" }}>{item.title}</h3>
-                    <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>{item.desc}</p>
+                    <h3 style={{ color: "#1E293B", fontSize: "15px", fontWeight: 700, margin: "0 0 8px" }}>{item.title}</h3>
+                    <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>{item.desc}</p>
                   </div>
                 ))}
               </div>
@@ -11041,35 +11041,35 @@ export default function CatalogosPage() {
             <div key="s5" style={{ padding: "48px 32px" }}>
               <div style={{ textAlign: "center", marginBottom: "32px" }}>
                 <div style={{ fontSize: "40px", marginBottom: "12px" }}>📢</div>
-                <h2 style={{ color: "#e2e8f0", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Promociones y documentación</h2>
-                <p style={{ color: "#94a3b8", fontSize: "14px" }}>Comparte ofertas, tarifas y documentación técnica con los talleres</p>
+                <h2 style={{ color: "#1E293B", fontSize: "24px", fontWeight: 800, margin: "0 0 8px" }}>Promociones y documentación</h2>
+                <p style={{ color: "#64748B", fontSize: "14px" }}>Comparte ofertas, tarifas y documentación técnica con los talleres</p>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", maxWidth: "650px", margin: "0 auto" }}>
                 <div style={{ background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: "14px", padding: "24px" }}>
                   <h3 style={{ color: "#2563eb", fontSize: "16px", fontWeight: 700, margin: "0 0 12px" }}>📣 Promociones</h3>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Publica ofertas y campañas promocionales. Los talleres las ven directamente en su panel.</p>
+                  <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Publica ofertas y campañas promocionales. Los talleres las ven directamente en su panel.</p>
                 </div>
                 <div style={{ background: "rgba(22,163,106,0.08)", border: "1px solid rgba(22,163,106,0.2)", borderRadius: "14px", padding: "24px" }}>
                   <h3 style={{ color: "#16a34a", fontSize: "16px", fontWeight: 700, margin: "0 0 12px" }}>📑 Tarifas</h3>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Comparte tu información de tarifas actualizada para que los talleres consulten tus precios.</p>
+                  <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Comparte tu información de tarifas actualizada para que los talleres consulten tus precios.</p>
                 </div>
                 <div style={{ background: "rgba(234,179,8,0.08)", border: "1px solid rgba(234,179,8,0.2)", borderRadius: "14px", padding: "24px" }}>
                   <h3 style={{ color: "#eab308", fontSize: "16px", fontWeight: 700, margin: "0 0 12px" }}>📖 Manuales técnicos</h3>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Sube manuales e información técnica de tus productos para los profesionales.</p>
+                  <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Sube manuales e información técnica de tus productos para los profesionales.</p>
                 </div>
                 <div style={{ background: "rgba(168,85,247,0.08)", border: "1px solid rgba(168,85,247,0.2)", borderRadius: "14px", padding: "24px" }}>
-                  <h3 style={{ color: "#a855f7", fontSize: "16px", fontWeight: 700, margin: "0 0 12px" }}>🔧 Garantías</h3>
-                  <p style={{ color: "#94a3b8", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Centraliza la gestión de garantías y devoluciones en un solo lugar.</p>
+                  <h3 style={{ color: "#5E0EAA", fontSize: "16px", fontWeight: 700, margin: "0 0 12px" }}>🔧 Garantías</h3>
+                  <p style={{ color: "#64748B", fontSize: "13px", lineHeight: "1.5", margin: 0 }}>Centraliza la gestión de garantías y devoluciones en un solo lugar.</p>
                 </div>
               </div>
             </div>,
             // Slide 6 - CTA
             <div key="s6" style={{ textAlign: "center", padding: "48px 32px" }}>
               <div style={{ fontSize: "48px", marginBottom: "16px" }}>🤝</div>
-              <h2 style={{ color: "#e2e8f0", fontSize: "28px", fontWeight: 800, margin: "0 0 12px" }}>
+              <h2 style={{ color: "#1E293B", fontSize: "28px", fontWeight: 800, margin: "0 0 12px" }}>
                 ¿Listo para empezar?
               </h2>
-              <p style={{ color: "#94a3b8", fontSize: "16px", lineHeight: "1.6", maxWidth: "500px", margin: "0 auto 32px" }}>
+              <p style={{ color: "#64748B", fontSize: "16px", lineHeight: "1.6", maxWidth: "500px", margin: "0 auto 32px" }}>
                 Contacta con nosotros y te ayudamos a dar de alta tu catálogo en Recambio Directo. Sin compromiso.
               </p>
               <div style={{ display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -11079,7 +11079,7 @@ export default function CatalogosPage() {
                 }}>✉️ info@recambiodirecto.com</a>
                 <a href="tel:+34650495270" style={{
                   display: "inline-flex", alignItems: "center", gap: "8px", padding: "14px 28px", borderRadius: "12px",
-                  border: "1px solid #334155", background: "transparent", color: "#e2e8f0", fontSize: "15px", fontWeight: 700, textDecoration: "none",
+                  border: "1px solid #E2E8F0", background: "transparent", color: "#1E293B", fontSize: "15px", fontWeight: 700, textDecoration: "none",
                 }}>📞 +34 744 487 895</a>
               </div>
             </div>,
@@ -11102,14 +11102,14 @@ export default function CatalogosPage() {
                     position: "absolute", left: "8px", top: "50%", transform: "translateY(-50%)",
                     background: "rgba(37,99,235,0.2)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: "50%",
                     width: "40px", height: "40px", display: "flex", alignItems: "center", justifyContent: "center",
-                    color: "#93c5fd", fontSize: "20px", cursor: "pointer",
+                    color: "#1D4ED8", fontSize: "20px", cursor: "pointer",
                   }}>‹</button>
                 <button onClick={() => setSlideActual((slideActual + 1) % totalSlides)}
                   style={{
                     position: "absolute", right: "8px", top: "50%", transform: "translateY(-50%)",
                     background: "rgba(37,99,235,0.2)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: "50%",
                     width: "40px", height: "40px", display: "flex", alignItems: "center", justifyContent: "center",
-                    color: "#93c5fd", fontSize: "20px", cursor: "pointer",
+                    color: "#1D4ED8", fontSize: "20px", cursor: "pointer",
                   }}>›</button>
                 {/* Dots */}
                 <div style={{ display: "flex", justifyContent: "center", gap: "8px", padding: "0 0 20px" }}>
@@ -11117,7 +11117,7 @@ export default function CatalogosPage() {
                     <button key={i} onClick={() => setSlideActual(i)}
                       style={{
                         width: slideActual === i ? "24px" : "8px", height: "8px", borderRadius: "4px", border: "none",
-                        background: slideActual === i ? "#2563eb" : "#334155", cursor: "pointer",
+                        background: slideActual === i ? "#2563eb" : "#E2E8F0", cursor: "pointer",
                         transition: "all 0.3s ease",
                       }} />
                   ))}
@@ -11136,10 +11136,10 @@ export default function CatalogosPage() {
               border: "1px solid rgba(37,99,235,0.2)", borderRadius: "16px", textAlign: "center",
             }}>
               <div style={{ fontSize: "36px", marginBottom: "12px" }}>🤝</div>
-              <h3 style={{ color: "#e2e8f0", fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>
+              <h3 style={{ color: "#1E293B", fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>
                 ¿Eres proveedor? Publica tu catálogo en Recambio Directo
               </h3>
-              <p style={{ color: "#94a3b8", fontSize: "14px", margin: "0 0 16px 0", lineHeight: "1.5" }}>
+              <p style={{ color: "#64748B", fontSize: "14px", margin: "0 0 16px 0", lineHeight: "1.5" }}>
                 Haz visible tus productos a cientos de talleres en toda España. Contacta con nosotros y te ayudamos a dar de alta tu catálogo en nuestra plataforma.
               </p>
               <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center", justifyContent: "center" }}>
@@ -11159,8 +11159,8 @@ export default function CatalogosPage() {
                   style={{
                     display: "inline-flex", alignItems: "center", gap: "8px",
                     padding: "10px 20px", borderRadius: "10px",
-                    border: "1px solid #334155", background: "transparent",
-                    color: "#e2e8f0", fontSize: "14px", fontWeight: 600,
+                    border: "1px solid #E2E8F0", background: "transparent",
+                    color: "#1E293B", fontSize: "14px", fontWeight: 600,
                     textDecoration: "none",
                   }}
                 >

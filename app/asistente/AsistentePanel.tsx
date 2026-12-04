@@ -220,34 +220,34 @@ export default function AsistentePanel() {
       aria-label="Asistente de recambios"
       onKeyDown={(e) => { if (e.key === "Escape") setAbierto(false); }}
       style={{
-        position: "fixed", zIndex: 10001, background: "#020617", color: "#e2e8f0",
+        position: "fixed", zIndex: 10001, background: "#EEF2F7", color: "#1E293B",
         display: "flex", flexDirection: "column", fontFamily: "inherit",
         ...(movil
           ? { inset: 0 }
-          : { top: 0, right: 0, bottom: 0, width: 440, borderLeft: "1px solid #1e293b", boxShadow: "-20px 0 50px rgba(0,0,0,0.5)" }),
+          : { top: 0, right: 0, bottom: 0, width: 440, borderLeft: "1px solid #E2E8F0", boxShadow: "-20px 0 50px rgba(15,23,42,0.125)" }),
       }}
     >
       {/* Cabecera */}
-      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px", background: "#0b1736", borderBottom: "1px solid #1e293b" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ margin: 0, fontWeight: 800, fontSize: 16, color: "#fff" }}>Asistente de recambios</p>
-          <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>
+          <p style={{ margin: 0, fontWeight: 800, fontSize: 16, color: "#0F172A" }}>Asistente de recambios</p>
+          <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>
             {restantes !== null ? `Te quedan ${restantes} consultas hoy` : "Solo stock real de la plataforma"}
           </p>
         </div>
         <Link href="/checkout" onClick={() => setAbierto(false)} aria-label={`Ver la cesta (${cesta.unidades} piezas)`}
-          style={{ position: "relative", width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center", color: "#cbd5e1", textDecoration: "none" }}>
+          style={{ position: "relative", width: 40, height: 40, borderRadius: 10, background: "rgba(15,23,42,0.054)", display: "flex", alignItems: "center", justifyContent: "center", color: "#334155", textDecoration: "none" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6" /></svg>
           {cesta.unidades > 0 && (
             <span style={{ position: "absolute", top: -6, right: -6, minWidth: 20, height: 20, padding: "0 5px", borderRadius: 999, background: "#22c55e", color: "#fff", fontSize: 11, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{cesta.unidades}</span>
           )}
         </Link>
         {mensajes.length > 0 && (
-          <button type="button" onClick={nuevaConsulta} style={{ background: "transparent", border: "1px solid #334155", color: "#cbd5e1", borderRadius: 10, padding: "8px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer", minHeight: 36 }}>
+          <button type="button" onClick={nuevaConsulta} style={{ background: "transparent", border: "1px solid #E2E8F0", color: "#334155", borderRadius: 10, padding: "8px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer", minHeight: 36 }}>
             Nueva consulta
           </button>
         )}
-        <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar el asistente" style={{ background: "rgba(255,255,255,0.06)", border: "none", color: "#cbd5e1", width: 40, height: 40, borderRadius: 10, cursor: "pointer", fontSize: 18 }}>
+        <button type="button" onClick={() => setAbierto(false)} aria-label="Cerrar el asistente" style={{ background: "rgba(15,23,42,0.054)", border: "none", color: "#334155", width: 40, height: 40, borderRadius: 10, cursor: "pointer", fontSize: 18 }}>
           ✕
         </button>
       </div>
@@ -255,19 +255,19 @@ export default function AsistentePanel() {
       {/* Conversación */}
       <div style={{ flex: 1, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
         {!disponible && (
-          <div style={{ background: "#2a1d05", border: "1px solid #78350f", color: "#fde68a", borderRadius: 12, padding: 12, fontSize: 13 }}>
+          <div style={{ background: "#F9F2E7", border: "1px solid #78350f", color: "#92400E", borderRadius: 12, padding: 12, fontSize: 13 }}>
             El asistente no está disponible en este momento. El resto de la web funciona con normalidad.
           </div>
         )}
 
         {mensajes.length === 0 && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <p style={{ margin: 0, lineHeight: 1.6, color: "#cbd5e1" }}>
+            <p style={{ margin: 0, lineHeight: 1.6, color: "#334155" }}>
               Dime la matrícula, el bastidor o una referencia y te busco las piezas en stock. También te oriento con averías y códigos de error.
             </p>
             {SUGERENCIAS.map((s) => (
               <button key={s} type="button" onClick={() => (s.includes("1234ABC") || s.includes("esta referencia") ? setTexto(s) : enviar(s))}
-                style={{ textAlign: "left", background: "#0f1d3d", border: "1px solid #1e3a8a", color: "#bfdbfe", borderRadius: 12, padding: "12px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                style={{ textAlign: "left", background: "#FFFFFF", border: "1px solid #1e3a8a", color: "#1E40AF", borderRadius: 12, padding: "12px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                 {s}
               </button>
             ))}
@@ -282,44 +282,44 @@ export default function AsistentePanel() {
           ) : (
             <div key={i} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {m.vehiculo && (i === 0 || mensajes[i - 2]?.vehiculo?.id !== m.vehiculo.id) && (
-                <div style={{ background: "#0b1736", border: "1px solid #1e293b", borderRadius: 12, padding: "10px 12px" }}>
-                  <p style={{ margin: 0, fontWeight: 700, color: "#fff", fontSize: 14 }}>{m.vehiculo.nombre}</p>
-                  {m.vehiculo.detalle && <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>{m.vehiculo.detalle}</p>}
+                <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: "10px 12px" }}>
+                  <p style={{ margin: 0, fontWeight: 700, color: "#0F172A", fontSize: 14 }}>{m.vehiculo.nombre}</p>
+                  {m.vehiculo.detalle && <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>{m.vehiculo.detalle}</p>}
                 </div>
               )}
               {m.texto && (
-                <div style={{ fontSize: 14, lineHeight: 1.6, whiteSpace: "pre-wrap", wordBreak: "break-word", color: m.error ? "#fca5a5" : "#e2e8f0" }}>
+                <div style={{ fontSize: 14, lineHeight: 1.6, whiteSpace: "pre-wrap", wordBreak: "break-word", color: m.error ? "#B91C1C" : "#1E293B" }}>
                   {limpiarTexto(m.texto)}
                 </div>
               )}
               {(m.bloques || []).map((b, j) => (
-                <section key={j} aria-label={b.titulo} style={{ background: "#0b1736", border: "1px solid #1e293b", borderRadius: 14, overflow: "hidden" }}>
-                  <p style={{ margin: 0, padding: "10px 12px", fontSize: 13, fontWeight: 700, color: "#fff", borderBottom: "1px solid #1e293b" }}>{b.titulo}</p>
+                <section key={j} aria-label={b.titulo} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, overflow: "hidden" }}>
+                  <p style={{ margin: 0, padding: "10px 12px", fontSize: 13, fontWeight: 700, color: "#0F172A", borderBottom: "1px solid #E2E8F0" }}>{b.titulo}</p>
                   {b.items.map((p, k) => {
                     const estado = anadidos[p.id];
                     return (
-                      <div key={p.id} style={{ padding: "10px 12px", borderBottom: k < b.items.length - 1 ? "1px solid #1e293b" : "none", display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div key={p.id} style={{ padding: "10px 12px", borderBottom: k < b.items.length - 1 ? "1px solid #E2E8F0" : "none", display: "flex", flexDirection: "column", gap: 8 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
                           <div style={{ minWidth: 0 }}>
-                            <p style={{ margin: 0, fontWeight: 700, color: "#fff", fontSize: 14 }}>
+                            <p style={{ margin: 0, fontWeight: 700, color: "#0F172A", fontSize: 14 }}>
                               {p.marca || "Sin marca"}{" "}
-                              {p.tipo === "OEM" && <span style={{ fontSize: 10, color: "#93c5fd", background: "#0f2a5c", padding: "2px 6px", borderRadius: 6, verticalAlign: "middle" }}>OEM</span>}
+                              {p.tipo === "OEM" && <span style={{ fontSize: 10, color: "#1D4ED8", background: "#E7EDF9", padding: "2px 6px", borderRadius: 6, verticalAlign: "middle" }}>OEM</span>}
                             </p>
-                            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#94a3b8" }}>Ref. {p.referencia}{p.descripcion ? ` · ${p.descripcion}` : ""}</p>
-                            {p.detalle && <p style={{ margin: "2px 0 0", fontSize: 11, color: "#94a3b8" }}>{p.detalle}</p>}
-                            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#cbd5e1" }}>{p.proveedor_nombre}{p.poblacion ? ` · ${p.poblacion}` : ""} · {p.stock} uds</p>
+                            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#64748B" }}>Ref. {p.referencia}{p.descripcion ? ` · ${p.descripcion}` : ""}</p>
+                            {p.detalle && <p style={{ margin: "2px 0 0", fontSize: 11, color: "#64748B" }}>{p.detalle}</p>}
+                            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#334155" }}>{p.proveedor_nombre}{p.poblacion ? ` · ${p.poblacion}` : ""} · {p.stock} uds</p>
                           </div>
-                          <p style={{ margin: 0, fontWeight: 800, color: "#fff", fontSize: 15, textAlign: "right", whiteSpace: "nowrap" }}>
+                          <p style={{ margin: 0, fontWeight: 800, color: "#0F172A", fontSize: 15, textAlign: "right", whiteSpace: "nowrap" }}>
                             {euros(p.precio)}
-                            <span style={{ display: "block", fontSize: 10, fontWeight: 500, color: "#94a3b8" }}>sin IVA</span>
+                            <span style={{ display: "block", fontSize: 10, fontWeight: 500, color: "#64748B" }}>sin IVA</span>
                           </p>
                         </div>
                         <button type="button" onClick={() => anadirACesta(p)} disabled={estado === "ok" || estado === "cargando"}
-                          style={{ border: "none", borderRadius: 10, padding: "10px 12px", minHeight: 44, cursor: estado === "ok" ? "default" : "pointer", fontWeight: 700, fontSize: 13, fontFamily: "inherit", color: "#fff", background: estado === "ok" ? "#14532d" : estado === "error" ? "#7f1d1d" : "#16a34a" }}>
+                          style={{ border: "none", borderRadius: 10, padding: "10px 12px", minHeight: 44, cursor: estado === "ok" ? "default" : "pointer", fontWeight: 700, fontSize: 13, fontFamily: "inherit", color: "#fff", background: estado === "ok" ? "#E7F9EE" : estado === "error" ? "#7f1d1d" : "#16a34a" }}>
                           {estado === "ok" ? "Añadida a la cesta ✓" : estado === "cargando" ? "Añadiendo…" : estado === "error" ? "No se pudo añadir · reintentar" : "Añadir a la cesta"}
                         </button>
                         {estado === "ok" && (
-                          <Link href="/checkout" onClick={() => setAbierto(false)} style={{ textAlign: "center", fontSize: 13, fontWeight: 700, color: "#86efac", textDecoration: "none", padding: "4px 0" }}>
+                          <Link href="/checkout" onClick={() => setAbierto(false)} style={{ textAlign: "center", fontSize: 13, fontWeight: 700, color: "#15803D", textDecoration: "none", padding: "4px 0" }}>
                             Ir a la cesta y tramitar el pedido →
                           </Link>
                         )}
@@ -333,7 +333,7 @@ export default function AsistentePanel() {
         )}
 
         {cargando && (
-          <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#94a3b8", fontSize: 13 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#64748B", fontSize: 13 }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#3b82f6", display: "inline-block" }} />
             Buscando en el catálogo y en el stock…
           </div>
@@ -343,12 +343,12 @@ export default function AsistentePanel() {
 
       {/* Barra de cesta: siempre visible cuando hay piezas */}
       {cesta.unidades > 0 && (
-        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: recienAnadida ? "#14532d" : "#052e1a", borderTop: "1px solid #166534", transition: "background 0.4s" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", background: recienAnadida ? "#BBF7D0" : "#ECFDF3", borderTop: "1px solid #166534", transition: "background 0.4s" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "#fff" }}>
+            <p style={{ margin: 0, fontSize: 13, fontWeight: 800, color: "#0F172A" }}>
               {recienAnadida ? "¡Añadida! " : ""}{cesta.unidades} {cesta.unidades === 1 ? "pieza" : "piezas"} en tu cesta
             </p>
-            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#86efac" }}>{euros(cesta.total)} sin IVA ni portes</p>
+            <p style={{ margin: "2px 0 0", fontSize: 12, color: "#15803D" }}>{euros(cesta.total)} sin IVA ni portes</p>
           </div>
           <Link href="/checkout" onClick={() => setAbierto(false)}
             style={{ flexShrink: 0, background: "#16a34a", color: "#fff", textDecoration: "none", fontWeight: 800, fontSize: 13, borderRadius: 10, padding: "12px 14px", minHeight: 44, display: "flex", alignItems: "center" }}>
@@ -358,8 +358,8 @@ export default function AsistentePanel() {
       )}
 
       {/* Entrada */}
-      <div style={{ padding: 12, borderTop: "1px solid #1e293b", background: "#020617" }}>
-        <form onSubmit={(e) => { e.preventDefault(); enviar(); }} style={{ display: "flex", gap: 8, alignItems: "flex-end", background: "#0b1736", border: "1px solid #334155", borderRadius: 14, padding: "8px 8px 8px 12px" }}>
+      <div style={{ padding: 12, borderTop: "1px solid #E2E8F0", background: "#EEF2F7" }}>
+        <form onSubmit={(e) => { e.preventDefault(); enviar(); }} style={{ display: "flex", gap: 8, alignItems: "flex-end", background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "8px 8px 8px 12px" }}>
           <label htmlFor="rd-asistente-entrada" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>Tu consulta</label>
           <textarea
             id="rd-asistente-entrada"
@@ -370,14 +370,14 @@ export default function AsistentePanel() {
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); } }}
             placeholder="Matrícula, bastidor, referencia o describe la avería…"
             disabled={!disponible}
-            style={{ flex: 1, minWidth: 0, resize: "none", background: "transparent", border: "none", outline: "none", color: "#e2e8f0", fontFamily: "inherit", fontSize: 14, lineHeight: 1.5 }}
+            style={{ flex: 1, minWidth: 0, resize: "none", background: "transparent", border: "none", outline: "none", color: "#1E293B", fontFamily: "inherit", fontSize: 14, lineHeight: 1.5 }}
           />
           <button type="submit" aria-label="Enviar consulta" disabled={cargando || !texto.trim() || !disponible}
             style={{ width: 44, height: 44, flexShrink: 0, border: "none", borderRadius: 10, background: cargando || !texto.trim() ? "#1e3a8a" : "#2563eb", cursor: cargando || !texto.trim() ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </button>
         </form>
-        <p style={{ margin: "8px 2px 0", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>
+        <p style={{ margin: "8px 2px 0", fontSize: 11, color: "#64748B", lineHeight: 1.4 }}>
           Solo usa el catálogo de recambios y el stock publicado en Recambio Directo. Nada va a la cesta sin que lo pulses tú. Los diagnósticos son orientativos: verifica siempre en el vehículo.
         </p>
       </div>

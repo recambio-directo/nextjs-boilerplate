@@ -428,7 +428,7 @@ export default function ProveedorDashboard() {
     location.href = "/";
   }
 
-  if (cargando) return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", background: "#0a0a1a", color: "white", fontSize: 18 }}>Cargando...</div>;
+  if (cargando) return <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh", background: "#FFFFFF", color: "#0F172A", fontSize: 18 }}>Cargando...</div>;
   if (!autenticado) return null;
 
   const displayName = alias || nombreEmpresa;
@@ -501,7 +501,7 @@ export default function ProveedorDashboard() {
     else alert("Error al abrir el chat");
   }
 
-  const estadoColor: Record<string, string> = { entregado: "#4ade80", enviado: "#60a5fa", en_transito: "#38bdf8", recogido: "#818cf8", preparando: "#a78bfa", pendiente: "#f59e0b", anulado: "#f87171" };
+  const estadoColor: Record<string, string> = { entregado: "#16A34A", enviado: "#2563EB", en_transito: "#0284C7", recogido: "#818cf8", preparando: "#7C3AED", pendiente: "#f59e0b", anulado: "#DC2626" };
   const estadoEmoji: Record<string, string> = { entregado: "✅", enviado: "🚚", en_transito: "📍", recogido: "📦", preparando: "🔧", pendiente: "⏳", anulado: "❌" };
 
   /* ── RENDER SECCIÓN ACTIVA ── */
@@ -557,7 +557,7 @@ export default function ProveedorDashboard() {
             <div style={S.tableContainer}>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
-                  <tr style={{ background: "rgba(255,255,255,0.03)" }}>
+                  <tr style={{ background: "rgba(15,23,42,0.03)" }}>
                     {["Referencia", "Descripción", "Marca", "Precio", "Stock", "Tipo", ""].map(h => (
                       <th key={h} style={S.thStyle}>{h}</th>
                     ))}
@@ -565,14 +565,14 @@ export default function ProveedorDashboard() {
                 </thead>
                 <tbody>
                   {piezas.map(p => (
-                    <tr key={p.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                    <tr key={p.id} style={{ borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
                       <td style={{ ...S.tdStyle, fontWeight: 700 }}>{p.referencia}</td>
                       <td style={S.tdStyle}>{(p.descripcion || "").substring(0, 40)}</td>
                       <td style={S.tdStyle}>{p.marca}</td>
-                      <td style={{ ...S.tdStyle, color: "#22c55e" }}>{Number(p.precio).toFixed(2)}€</td>
+                      <td style={{ ...S.tdStyle, color: "#15803D" }}>{Number(p.precio).toFixed(2)}€</td>
                       <td style={S.tdStyle}>{p.stock}</td>
-                      <td style={S.tdStyle}><span style={{ background: p.tipo === "OEM" ? "rgba(37,99,235,0.15)" : "rgba(168,85,247,0.15)", color: p.tipo === "OEM" ? "#60a5fa" : "#c084fc", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700 }}>{p.tipo}</span></td>
-                      <td style={S.tdStyle}><button onClick={() => eliminarPieza(p.id)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer", fontSize: 14 }}>🗑️</button></td>
+                      <td style={S.tdStyle}><span style={{ background: p.tipo === "OEM" ? "rgba(37,99,235,0.15)" : "rgba(168,85,247,0.15)", color: p.tipo === "OEM" ? "#2563EB" : "#9333EA", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700 }}>{p.tipo}</span></td>
+                      <td style={S.tdStyle}><button onClick={() => eliminarPieza(p.id)} style={{ background: "none", border: "none", color: "#DC2626", cursor: "pointer", fontSize: 14 }}>🗑️</button></td>
                     </tr>
                   ))}
                   {piezas.length === 0 && <tr><td colSpan={7} style={{ ...S.tdStyle, textAlign: "center", color: "#64748b" }}>Sin resultados</td></tr>}
@@ -581,7 +581,7 @@ export default function ProveedorDashboard() {
             </div>
             <div style={{ display: "flex", justifyContent: "center", gap: 8, marginTop: 8 }}>
               <button style={S.addButton} onClick={() => setPaginaAlmacen(Math.max(0, paginaAlmacen - 1))} disabled={paginaAlmacen === 0}>← Anterior</button>
-              <span style={{ color: "#94a3b8", fontSize: 12, padding: "6px 10px" }}>Pág. {paginaAlmacen + 1}</span>
+              <span style={{ color: "#64748B", fontSize: 12, padding: "6px 10px" }}>Pág. {paginaAlmacen + 1}</span>
               <button style={S.addButton} onClick={() => { setPaginaAlmacen(paginaAlmacen + 1); }} disabled={piezas.length < PIEZAS_POR_PAGINA}>Siguiente →</button>
             </div>
           </div>
@@ -677,27 +677,27 @@ export default function ProveedorDashboard() {
                 const productos = p.productos || [];
                 const refs = productos.map((pr: any) => pr.referencia).filter(Boolean).join(", ");
                 return (
-                  <div key={p.id} style={{ background: "rgba(255,255,255,0.03)", border: `1px solid ${expanded ? "rgba(37,99,235,0.3)" : "rgba(255,255,255,0.06)"}`, borderRadius: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
+                  <div key={p.id} style={{ background: "rgba(15,23,42,0.03)", border: `1px solid ${expanded ? "rgba(37,99,235,0.3)" : "rgba(15,23,42,0.08)"}`, borderRadius: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
                     {/* Fila principal — clic para expandir */}
                     <div onClick={() => setPedidoExpandido(expanded ? null : p.id)} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr auto" : "100px 1.2fr 1.2fr 80px 100px auto", gap: 8, alignItems: "center", padding: "12px 16px", cursor: "pointer" }}>
                       {isMobile ? (
                         <>
                           <div>
                             <div style={{ fontWeight: 700, fontSize: 13 }}>{p.codigo || `#${p.id}`}</div>
-                            <div style={{ fontSize: 11, color: "#94a3b8" }}>{refs || "—"}</div>
-                            <div style={{ fontSize: 11, color: "#94a3b8" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
+                            <div style={{ fontSize: 11, color: "#64748B" }}>{refs || "—"}</div>
+                            <div style={{ fontSize: 11, color: "#64748B" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
                           </div>
                           <div style={{ textAlign: "right" }}>
-                            <div style={{ color: "#22c55e", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
+                            <div style={{ color: "#15803D", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
                             <span style={{ background: `${estadoColor[estado]}22`, color: estadoColor[estado], padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700 }}>{estadoEmoji[estado]} {estado.toUpperCase()}</span>
                           </div>
                         </>
                       ) : (
                         <>
-                          <div style={{ fontSize: 12, color: "#94a3b8" }}>{new Date(p.created_at).toLocaleDateString("es-ES")}</div>
+                          <div style={{ fontSize: 12, color: "#64748B" }}>{new Date(p.created_at).toLocaleDateString("es-ES")}</div>
                           <div style={{ fontWeight: 700, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.codigo || `#${p.id}`} — {refs || "—"}</div>
-                          <div style={{ fontSize: 12, color: "#cbd5e1" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
-                          <div style={{ color: "#22c55e", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
+                          <div style={{ fontSize: 12, color: "#334155" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
+                          <div style={{ color: "#15803D", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
                           <span style={{ background: `${estadoColor[estado]}22`, color: estadoColor[estado], padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700, textAlign: "center" }}>{estadoEmoji[estado]} {estado.toUpperCase()}</span>
                           <span style={{ color: "#64748b", fontSize: 16 }}>{expanded ? "▲" : "▼"}</span>
                         </>
@@ -705,14 +705,14 @@ export default function ProveedorDashboard() {
                     </div>
                     {/* Panel expandido */}
                     {expanded && (
-                      <div style={{ padding: "0 16px 16px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                      <div style={{ padding: "0 16px 16px", borderTop: "1px solid rgba(15,23,42,0.08)" }}>
                         {/* Productos */}
                         <div style={{ margin: "12px 0" }}>
-                          <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>PRODUCTOS</p>
+                          <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>PRODUCTOS</p>
                           {productos.map((pr: any, i: number) => (
-                            <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: 12, borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+                            <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: 12, borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
                               <span>{pr.referencia} {pr.descripcion ? `— ${pr.descripcion}` : ""} {pr.marca ? `(${pr.marca})` : ""} x{pr.cantidad || 1}</span>
-                              <span style={{ color: "#22c55e", fontWeight: 700 }}>{Number(pr.precio || 0).toFixed(2)}€</span>
+                              <span style={{ color: "#15803D", fontWeight: 700 }}>{Number(pr.precio || 0).toFixed(2)}€</span>
                             </div>
                           ))}
                         </div>
@@ -720,17 +720,17 @@ export default function ProveedorDashboard() {
                         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 8, marginBottom: 12 }}>
                           {p.direccion && (
                             <div style={{ background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.2)", borderRadius: 12, padding: "10px 14px" }}>
-                              <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>📍 DIRECCIÓN DE ENVÍO</p>
-                              <p style={{ color: "white", fontSize: 13, fontWeight: 600, margin: 0 }}>{p.cliente_nombre || "—"}</p>
-                              <p style={{ color: "#cbd5e1", fontSize: 12, margin: "2px 0 0" }}>{p.direccion}</p>
-                              {p.cliente_telefono && <p style={{ color: "#94a3b8", fontSize: 11, margin: "2px 0 0" }}>📞 {p.cliente_telefono}</p>}
+                              <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>📍 DIRECCIÓN DE ENVÍO</p>
+                              <p style={{ color: "#0F172A", fontSize: 13, fontWeight: 600, margin: 0 }}>{p.cliente_nombre || "—"}</p>
+                              <p style={{ color: "#334155", fontSize: 12, margin: "2px 0 0" }}>{p.direccion}</p>
+                              {p.cliente_telefono && <p style={{ color: "#64748B", fontSize: 11, margin: "2px 0 0" }}>📞 {p.cliente_telefono}</p>}
                             </div>
                           )}
                           {agencia && (
                             <div style={{ background: "rgba(168,85,247,0.08)", border: "1px solid rgba(168,85,247,0.2)", borderRadius: 12, padding: "10px 14px" }}>
-                              <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>🚛 AGENCIA DE TRANSPORTE</p>
-                              <p style={{ color: "white", fontSize: 14, fontWeight: 700, margin: 0 }}>{agencia.toUpperCase()}</p>
-                              {p.peso_kg && <p style={{ color: "#94a3b8", fontSize: 11, margin: "2px 0 0" }}>Peso: {p.peso_kg} kg {p.tramo_peso ? `(${p.tramo_peso})` : ""}</p>}
+                              <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 4 }}>🚛 AGENCIA DE TRANSPORTE</p>
+                              <p style={{ color: "#0F172A", fontSize: 14, fontWeight: 700, margin: 0 }}>{agencia.toUpperCase()}</p>
+                              {p.peso_kg && <p style={{ color: "#64748B", fontSize: 11, margin: "2px 0 0" }}>Peso: {p.peso_kg} kg {p.tramo_peso ? `(${p.tramo_peso})` : ""}</p>}
 
                             </div>
                           )}
@@ -738,20 +738,20 @@ export default function ProveedorDashboard() {
                         {/* Tracking */}
                         {trackingInfo && !anulado && (
                           <div style={{ background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 12, padding: "10px 14px", marginBottom: 12 }}>
-                            <p style={{ color: "#94a3b8", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>🚚 SEGUIMIENTO</p>
+                            <p style={{ color: "#64748B", fontSize: 11, fontWeight: 700, marginBottom: 6 }}>🚚 SEGUIMIENTO</p>
                             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                              <span style={{ color: "white", fontWeight: 700, fontSize: 13, fontFamily: "monospace" }}>{trackingInfo.tracking}</span>
-                              {trackingInfo.url && <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", fontSize: 12, fontWeight: 700 }}>Rastrear →</a>}
+                              <span style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, fontFamily: "monospace" }}>{trackingInfo.tracking}</span>
+                              {trackingInfo.url && <a href={trackingInfo.url} target="_blank" rel="noopener noreferrer" style={{ color: "#2563EB", fontSize: 12, fontWeight: 700 }}>Rastrear →</a>}
                             </div>
                           </div>
                         )}
                         {/* Documentos */}
                         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-                          {(p.albaran_proveedor_url || p.albaran_url) && <a href={p.albaran_proveedor_url || p.albaran_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", color: "#60a5fa", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>📄 Albarán</a>}
-                          {esNacex && p.etiqueta_nacex_url && <a href={p.etiqueta_nacex_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(234,179,8,0.15)", border: "1px solid rgba(234,179,8,0.3)", color: "#fde047", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>🟡 Etiqueta NACEX</a>}
+                          {(p.albaran_proveedor_url || p.albaran_url) && <a href={p.albaran_proveedor_url || p.albaran_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(37,99,235,0.15)", border: "1px solid rgba(37,99,235,0.3)", color: "#2563EB", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>📄 Albarán</a>}
+                          {esNacex && p.etiqueta_nacex_url && <a href={p.etiqueta_nacex_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(234,179,8,0.15)", border: "1px solid rgba(234,179,8,0.3)", color: "#A16207", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>🟡 Etiqueta NACEX</a>}
                           {esSeur && p.etiqueta_seur_url && <a href={p.etiqueta_seur_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(245,168,0,0.15)", border: "1px solid rgba(245,168,0,0.3)", color: "#F5A800", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>🟠 Etiqueta SEUR</a>}
-                          {!esNacex && !esSeur && p.etiqueta_envio_url && <a href={p.etiqueta_envio_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(220,38,38,0.15)", border: "1px solid rgba(220,38,38,0.3)", color: "#f87171", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>📦 Etiqueta envío</a>}
-                          {p.factura_url && <a href={p.factura_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#4ade80", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>🧾 Factura</a>}
+                          {!esNacex && !esSeur && p.etiqueta_envio_url && <a href={p.etiqueta_envio_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(220,38,38,0.15)", border: "1px solid rgba(220,38,38,0.3)", color: "#DC2626", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>📦 Etiqueta envío</a>}
+                          {p.factura_url && <a href={p.factura_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(22,163,74,0.15)", border: "1px solid rgba(22,163,74,0.3)", color: "#16A34A", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, textDecoration: "none" }}>🧾 Factura</a>}
                           {!p.albaran_proveedor_url && !p.albaran_url && (
                             <button
                               onClick={async () => {
@@ -770,22 +770,22 @@ export default function ProveedorDashboard() {
                                 } catch (err) { alert("❌ Error de conexión"); }
                               }}
                               id={`regen-btn-${p.id}`}
-                              style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(251,146,60,0.15)", border: "1px solid rgba(251,146,60,0.3)", color: "#fb923c", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, cursor: "pointer" }}
+                              style={{ display: "inline-flex", alignItems: "center", gap: 4, background: "rgba(251,146,60,0.15)", border: "1px solid rgba(251,146,60,0.3)", color: "#EA580C", padding: "6px 12px", borderRadius: 8, fontWeight: 700, fontSize: 11, cursor: "pointer" }}
                             >🔄 Regenerar Albarán</button>
                           )}
                         </div>
                         {/* Factura upload */}
                         {!anulado && (
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 12 }}>
-                            <p style={{ color: "#94a3b8", fontSize: 12, fontWeight: 700, margin: 0 }}>📄 FACTURA:</p>
+                            <p style={{ color: "#64748B", fontSize: 12, fontWeight: 700, margin: 0 }}>📄 FACTURA:</p>
                             {p.factura_url ? (
                               <>
-                                <span style={{ color: "#4ade80", fontSize: 12, fontWeight: 700 }}>✅ Subida</span>
-                                <a href={p.factura_url} target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", fontSize: 12, fontWeight: 700 }}>Ver PDF</a>
-                                <label style={{ background: "rgba(37,99,235,0.15)", color: "#60a5fa", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontSize: 11, fontWeight: 700 }}>🔄 Reemplazar<input type="file" accept=".pdf" style={{ display: "none" }} onChange={e => { if (e.target.files?.[0]) subirFactura(p.id, e.target.files[0]); }} /></label>
+                                <span style={{ color: "#16A34A", fontSize: 12, fontWeight: 700 }}>✅ Subida</span>
+                                <a href={p.factura_url} target="_blank" rel="noopener noreferrer" style={{ color: "#2563EB", fontSize: 12, fontWeight: 700 }}>Ver PDF</a>
+                                <label style={{ background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontSize: 11, fontWeight: 700 }}>🔄 Reemplazar<input type="file" accept=".pdf" style={{ display: "none" }} onChange={e => { if (e.target.files?.[0]) subirFactura(p.id, e.target.files[0]); }} /></label>
                               </>
                             ) : (
-                              <label style={{ background: "rgba(37,99,235,0.15)", color: "#60a5fa", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontSize: 11, fontWeight: 700, opacity: subiendoFactura === p.id ? 0.7 : 1 }}>
+                              <label style={{ background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontSize: 11, fontWeight: 700, opacity: subiendoFactura === p.id ? 0.7 : 1 }}>
                                 {subiendoFactura === p.id ? "⏳ Subiendo..." : "📤 Subir factura PDF"}
                                 <input type="file" accept=".pdf" style={{ display: "none" }} disabled={subiendoFactura === p.id} onChange={e => { if (e.target.files?.[0]) subirFactura(p.id, e.target.files[0]); }} />
                               </label>
@@ -797,14 +797,14 @@ export default function ProveedorDashboard() {
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                             <button onClick={() => abrirChat(p)} style={{ background: "linear-gradient(135deg,#2563eb,#1d4ed8)", border: "none", color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 12 }}>💬 Abrir chat</button>
                             {puedeAnular && (
-                              <button onClick={() => { setModalAnular(p); setMotivoSeleccionado(""); }} disabled={anulando === p.id} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#f87171", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 12, opacity: anulando === p.id ? 0.7 : 1 }}>
+                              <button onClick={() => { setModalAnular(p); setMotivoSeleccionado(""); }} disabled={anulando === p.id} style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", color: "#DC2626", padding: "8px 14px", borderRadius: 10, fontWeight: 700, cursor: "pointer", fontSize: 12, opacity: anulando === p.id ? 0.7 : 1 }}>
                                 {anulando === p.id ? "Anulando..." : "❌ Anular"}
                               </button>
                             )}
                           </div>
                         )}
                         {anulado && p.motivo_anulacion && (
-                          <p style={{ color: "#f87171", fontSize: 12, marginTop: 8 }}>Motivo: {p.motivo_anulacion}</p>
+                          <p style={{ color: "#DC2626", fontSize: 12, marginTop: 8 }}>Motivo: {p.motivo_anulacion}</p>
                         )}
                       </div>
                     )}
@@ -814,10 +814,10 @@ export default function ProveedorDashboard() {
             </div>
             {/* Modal anular */}
             {modalAnular && (
-              <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999 }} onClick={() => setModalAnular(null)}>
-                <div style={{ background: "#1e293b", borderRadius: 16, padding: 24, maxWidth: 400, width: "90%" }} onClick={e => e.stopPropagation()}>
+              <div style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.5)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999 }} onClick={() => setModalAnular(null)}>
+                <div style={{ background: "#FFFFFF", borderRadius: 16, padding: 24, maxWidth: 400, width: "90%" }} onClick={e => e.stopPropagation()}>
                   <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 12 }}>Anular pedido {modalAnular.codigo || `#${modalAnular.id}`}</h3>
-                  <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 12 }}>Selecciona un motivo:</p>
+                  <p style={{ color: "#64748B", fontSize: 13, marginBottom: 12 }}>Selecciona un motivo:</p>
                   {["Sin stock", "Precio incorrecto", "Error en el pedido", "Cliente solicita anulación", "Otro motivo"].map(m => (
                     <label key={m} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", fontSize: 13, cursor: "pointer" }}>
                       <input type="radio" name="motivo" value={m} checked={motivoSeleccionado === m} onChange={() => setMotivoSeleccionado(m)} />
@@ -825,8 +825,8 @@ export default function ProveedorDashboard() {
                     </label>
                   ))}
                   <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-                    <button onClick={() => setModalAnular(null)} style={{ flex: 1, background: "rgba(255,255,255,0.05)", color: "#94a3b8", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px", cursor: "pointer", fontSize: 13, fontWeight: 700 }}>Cancelar</button>
-                    <button onClick={confirmarAnulacion} disabled={!motivoSeleccionado} style={{ flex: 1, background: motivoSeleccionado ? "rgba(239,68,68,0.2)" : "rgba(255,255,255,0.03)", color: motivoSeleccionado ? "#f87171" : "#64748b", border: `1px solid ${motivoSeleccionado ? "rgba(239,68,68,0.3)" : "rgba(255,255,255,0.06)"}`, borderRadius: 10, padding: "10px", cursor: motivoSeleccionado ? "pointer" : "default", fontSize: 13, fontWeight: 700 }}>Confirmar anulación</button>
+                    <button onClick={() => setModalAnular(null)} style={{ flex: 1, background: "rgba(15,23,42,0.045)", color: "#64748B", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px", cursor: "pointer", fontSize: 13, fontWeight: 700 }}>Cancelar</button>
+                    <button onClick={confirmarAnulacion} disabled={!motivoSeleccionado} style={{ flex: 1, background: motivoSeleccionado ? "rgba(239,68,68,0.2)" : "rgba(15,23,42,0.03)", color: motivoSeleccionado ? "#DC2626" : "#64748b", border: `1px solid ${motivoSeleccionado ? "rgba(239,68,68,0.3)" : "rgba(15,23,42,0.08)"}`, borderRadius: 10, padding: "10px", cursor: motivoSeleccionado ? "pointer" : "default", fontSize: 13, fontWeight: 700 }}>Confirmar anulación</button>
                   </div>
                 </div>
               </div>
@@ -853,7 +853,7 @@ export default function ProveedorDashboard() {
               {dias.map(d => {
                 const h = horarios[d];
                 return (
-                  <div key={d} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", background: "rgba(255,255,255,0.03)", borderRadius: 8, border: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div key={d} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px", background: "rgba(15,23,42,0.03)", borderRadius: 8, border: "1px solid rgba(15,23,42,0.08)" }}>
                     <label style={{ display: "flex", alignItems: "center", gap: 6, width: 110, fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
                       <input type="checkbox" checked={h.activo} onChange={e => setHorarios({ ...horarios, [d]: { ...h, activo: e.target.checked } })} />
                       {diasLabel[d]}
@@ -897,8 +897,8 @@ export default function ProveedorDashboard() {
           { id: "cp", label: "Código postal", icono: "📮" },
           { id: "taller", label: "Taller o CIF", icono: "🏢" },
         ];
-        const fila: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "9px 12px", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" };
-        const btnExcluir: React.CSSProperties = { background: "rgba(239,68,68,0.12)", color: "#f87171", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" };
+        const fila: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "9px 12px", borderRadius: 10, background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)" };
+        const btnExcluir: React.CSSProperties = { background: "rgba(239,68,68,0.12)", color: "#DC2626", border: "1px solid rgba(239,68,68,0.25)", borderRadius: 8, padding: "5px 12px", cursor: "pointer", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" };
         const etiquetaYa: React.CSSProperties = { color: "#64748b", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" };
         return (
           <div style={{ maxWidth: 900 }}>
@@ -907,9 +907,9 @@ export default function ProveedorDashboard() {
 
             {/* Añadir */}
             <div style={{ ...S.cuentaCard, marginBottom: 14 }}>
-              <div style={{ display: "inline-flex", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: 4, gap: 4, marginBottom: 14, flexWrap: "wrap" }}>
+              <div style={{ display: "inline-flex", background: "rgba(15,23,42,0.036)", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 12, padding: 4, gap: 4, marginBottom: 14, flexWrap: "wrap" }}>
                 {tabs.map(t => (
-                  <button key={t.id} onClick={() => cambiarTabExcl(t.id)} style={{ border: "none", borderRadius: 9, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", background: tabExcl === t.id ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "transparent", color: tabExcl === t.id ? "white" : "#94a3b8" }}>
+                  <button key={t.id} onClick={() => cambiarTabExcl(t.id)} style={{ border: "none", borderRadius: 9, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer", background: tabExcl === t.id ? "linear-gradient(135deg,#2563eb,#1d4ed8)" : "transparent", color: tabExcl === t.id ? "white" : "#64748B" }}>
                     {t.icono} {t.label}
                   </button>
                 ))}
@@ -931,7 +931,7 @@ export default function ProveedorDashboard() {
               {tabExcl === "provincia" && (
                 <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
                   {!qCanon && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Se excluye a todos los talleres cuyo código postal pertenezca a esa provincia.</p>}
-                  {qCanon && provinciasSugeridas.length === 0 && <p style={{ color: "#f87171", fontSize: 12, margin: "4px 2px 0" }}>No hay ninguna provincia con ese nombre.</p>}
+                  {qCanon && provinciasSugeridas.length === 0 && <p style={{ color: "#DC2626", fontSize: 12, margin: "4px 2px 0" }}>No hay ninguna provincia con ese nombre.</p>}
                   {provinciasSugeridas.map(p => (
                     <div key={p.pref} style={fila}>
                       <span style={{ fontSize: 13, fontWeight: 600 }}>{p.etiqueta} <span style={{ color: "#64748b", fontWeight: 500, fontSize: 12 }}>· CP {p.pref}xxx</span></span>
@@ -958,12 +958,12 @@ export default function ProveedorDashboard() {
                 <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
                   {qExcl.trim().length < 2 && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Escribe al menos 2 letras. Si pones un CIF puedes excluir todas las cuentas de esa empresa, también las que se registren más adelante.</p>}
                   {buscandoTaller && <p style={{ color: "#64748b", fontSize: 12, margin: "4px 2px 0" }}>Buscando…</p>}
-                  {!buscandoTaller && qExcl.trim().length >= 2 && resultadosTaller.length === 0 && !cifEscrito && <p style={{ color: "#94a3b8", fontSize: 12, margin: "4px 2px 0" }}>No hay ningún taller registrado con ese nombre, CIF o email.</p>}
+                  {!buscandoTaller && qExcl.trim().length >= 2 && resultadosTaller.length === 0 && !cifEscrito && <p style={{ color: "#64748B", fontSize: 12, margin: "4px 2px 0" }}>No hay ningún taller registrado con ese nombre, CIF o email.</p>}
                   {resultadosTaller.map(t => (
                     <div key={t.id} style={fila}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.nombre_empresa || "Sin nombre"}</div>
-                        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{[t.cif && `CIF ${t.cif}`, [t.ciudad, t.provincia].filter(Boolean).join(", ")].filter(Boolean).join(" · ") || "—"}</div>
+                        <div style={{ fontSize: 11, color: "#64748B", marginTop: 2 }}>{[t.cif && `CIF ${t.cif}`, [t.ciudad, t.provincia].filter(Boolean).join(", ")].filter(Boolean).join(" · ") || "—"}</div>
                       </div>
                       {yaUsuario.has(t.id) || (t.cif && yaCif.has(normalizarCIF(t.cif))) ? <span style={etiquetaYa}>Ya excluido</span> : <button style={btnExcluir} disabled={guardandoExcl} onClick={() => anadirExclusion("usuario", [t.id])}>Excluir</button>}
                     </div>
@@ -972,7 +972,7 @@ export default function ProveedorDashboard() {
                     <div style={{ ...fila, borderStyle: "dashed" }}>
                       <div>
                         <div style={{ fontSize: 13, fontWeight: 700 }}>CIF {cifEscrito}</div>
-                        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>Todas las cuentas con este CIF, también las futuras</div>
+                        <div style={{ fontSize: 11, color: "#64748B", marginTop: 2 }}>Todas las cuentas con este CIF, también las futuras</div>
                       </div>
                       {yaCif.has(cifEscrito) ? <span style={etiquetaYa}>Ya excluido</span> : <button style={btnExcluir} disabled={guardandoExcl} onClick={() => anadirExclusion("cif", [cifEscrito])}>Excluir CIF</button>}
                     </div>
@@ -995,27 +995,27 @@ export default function ProveedorDashboard() {
                 {grupos.filter(g => g.filas.length).map(g => (
                   <div key={g.clave}>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-                      <span style={{ fontSize: 11, fontWeight: 800, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em" }}>{g.icono} {g.titulo} · {g.filas.length}</span>
+                      <span style={{ fontSize: 11, fontWeight: 800, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em" }}>{g.icono} {g.titulo} · {g.filas.length}</span>
                       {g.filas.length > 1 && <button onClick={() => quitarExclusiones(g.filas.map(e => e.id), `¿Quitar ${g.filas.length} exclusiones de "${g.titulo}"?`)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Quitar todas</button>}
                     </div>
                     {g.clave === "cp" ? (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, maxHeight: 220, overflowY: "auto" }}>
                         {g.filas.map(e => (
-                          <span key={e.id} title={e.detalle || ""} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 6px 5px 10px", borderRadius: 999, background: e.invalida ? "rgba(239,68,68,0.08)" : "rgba(168,85,247,0.1)", border: `1px solid ${e.invalida ? "rgba(239,68,68,0.3)" : "rgba(168,85,247,0.25)"}`, fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>
-                            {e.titulo}{e.detalle && <span style={{ color: "#94a3b8", fontWeight: 500, fontSize: 11 }}>{String(e.detalle).split(" · ")[0]}</span>}
-                            <button onClick={() => quitarExclusiones([e.id])} aria-label="Quitar" style={{ background: "rgba(255,255,255,0.06)", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 10, width: 18, height: 18, borderRadius: 999, lineHeight: "18px", padding: 0 }}>✕</button>
+                          <span key={e.id} title={e.detalle || ""} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 6px 5px 10px", borderRadius: 999, background: e.invalida ? "rgba(239,68,68,0.08)" : "rgba(168,85,247,0.1)", border: `1px solid ${e.invalida ? "rgba(239,68,68,0.3)" : "rgba(168,85,247,0.25)"}`, fontSize: 12, fontWeight: 600, color: "#1E293B" }}>
+                            {e.titulo}{e.detalle && <span style={{ color: "#64748B", fontWeight: 500, fontSize: 11 }}>{String(e.detalle).split(" · ")[0]}</span>}
+                            <button onClick={() => quitarExclusiones([e.id])} aria-label="Quitar" style={{ background: "rgba(15,23,42,0.054)", border: "none", color: "#64748B", cursor: "pointer", fontSize: 10, width: 18, height: 18, borderRadius: 999, lineHeight: "18px", padding: 0 }}>✕</button>
                           </span>
                         ))}
                       </div>
                     ) : (
                       <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 260, overflowY: "auto" }}>
                         {g.filas.map(e => (
-                          <div key={e.id} style={{ ...fila, borderColor: e.invalida ? "rgba(239,68,68,0.3)" : "rgba(255,255,255,0.06)" }}>
+                          <div key={e.id} style={{ ...fila, borderColor: e.invalida ? "rgba(239,68,68,0.3)" : "rgba(15,23,42,0.08)" }}>
                             <div style={{ minWidth: 0 }}>
                               <div style={{ fontSize: 13, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.titulo}</div>
-                              {e.detalle && <div style={{ fontSize: 11, color: e.invalida ? "#f87171" : "#94a3b8", marginTop: 2 }}>{e.invalida ? "⚠️ " : ""}{e.detalle}</div>}
+                              {e.detalle && <div style={{ fontSize: 11, color: e.invalida ? "#DC2626" : "#64748B", marginTop: 2 }}>{e.invalida ? "⚠️ " : ""}{e.detalle}</div>}
                             </div>
-                            <button onClick={() => quitarExclusiones([e.id])} style={{ background: "none", border: "1px solid rgba(255,255,255,0.1)", color: "#94a3b8", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>Quitar</button>
+                            <button onClick={() => quitarExclusiones([e.id])} style={{ background: "none", border: "1px solid rgba(15,23,42,0.13)", color: "#64748B", borderRadius: 8, padding: "4px 10px", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>Quitar</button>
                           </div>
                         ))}
                       </div>
@@ -1041,7 +1041,7 @@ export default function ProveedorDashboard() {
                 <p style={{ color: "#64748b", fontSize: 11, marginBottom: 10 }}>Se muestra en el panel lateral. Máx. 2MB, formato imagen.</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   {logoUrl ? (
-                    <img src={logoUrl} alt="Logo" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "cover", border: "2px solid rgba(255,255,255,0.1)" }} />
+                    <img src={logoUrl} alt="Logo" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "cover", border: "2px solid rgba(15,23,42,0.13)" }} />
                   ) : (
                     <div style={{ width: 56, height: 56, borderRadius: 12, background: "linear-gradient(135deg,#2563eb,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 24 }}>{inicial}</div>
                   )}
@@ -1051,7 +1051,7 @@ export default function ProveedorDashboard() {
                       <input type="file" accept="image/*" onChange={subirLogo} style={{ display: "none" }} disabled={subiendoLogo} />
                     </label>
                     {logoUrl && (
-                      <button onClick={eliminarLogo} disabled={subiendoLogo} style={{ background: "rgba(239,68,68,0.1)", color: "#f87171", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontSize: 12, fontWeight: 600, opacity: subiendoLogo ? 0.5 : 1 }}>Eliminar</button>
+                      <button onClick={eliminarLogo} disabled={subiendoLogo} style={{ background: "rgba(239,68,68,0.1)", color: "#DC2626", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontSize: 12, fontWeight: 600, opacity: subiendoLogo ? 0.5 : 1 }}>Eliminar</button>
                     )}
                   </div>
                 </div>
@@ -1062,18 +1062,18 @@ export default function ProveedorDashboard() {
                 <p style={{ color: "#64748b", fontSize: 11, marginBottom: 8 }}>Donde las agencias recogen tus pedidos y entregan las devoluciones. Desde aquí se calculan los portes.</p>
                 <input style={S.formInput} value={recDireccion} onChange={e => setRecDireccion(e.target.value)} placeholder="Calle y número (ej: Avda. Libertad, 15)" />
                 <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 6, marginTop: 6 }}>
-                  <input style={{ ...S.formInput, borderColor: recCPError ? "rgba(239,68,68,0.5)" : recCP.length === 5 && recProvincia ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.1)" }} value={recCP} onChange={e => cambiarCP(e.target.value, "recogida")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
+                  <input style={{ ...S.formInput, borderColor: recCPError ? "rgba(239,68,68,0.5)" : recCP.length === 5 && recProvincia ? "rgba(22,163,74,0.4)" : "rgba(15,23,42,0.13)" }} value={recCP} onChange={e => cambiarCP(e.target.value, "recogida")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
                   <input style={S.formInput} value={recCiudad} onChange={e => setRecCiudad(e.target.value)} placeholder="Población (automática con el CP)" />
                 </div>
-                <input style={{ ...S.formInput, marginTop: 6, color: "#94a3b8" }} value={recProvincia} readOnly placeholder="Provincia (automática con el CP)" />
-                {recCPError && <p style={{ color: "#f87171", fontSize: 11, margin: "4px 0 0" }}>{recCPError}</p>}
+                <input style={{ ...S.formInput, marginTop: 6, color: "#64748B" }} value={recProvincia} readOnly placeholder="Provincia (automática con el CP)" />
+                {recCPError && <p style={{ color: "#DC2626", fontSize: 11, margin: "4px 0 0" }}>{recCPError}</p>}
                 <button style={{ ...S.addButton, marginTop: 6, width: "100%", opacity: guardandoDireccion === "recogida" ? 0.5 : 1 }} disabled={!!guardandoDireccion || !!recCPError} onClick={() => guardarDireccion("recogida")}>{guardandoDireccion === "recogida" ? "Guardando…" : "Guardar"}</button>
               </div>
               {/* Dirección de facturación */}
               <div style={S.cuentaCard}>
                 <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>🧾 Dirección de facturación</div>
                 <p style={{ color: "#64748b", fontSize: 11, marginBottom: 8 }}>Es la que aparece en los albaranes de tus pedidos.</p>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#cbd5e1", cursor: "pointer", marginBottom: 6 }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#334155", cursor: "pointer", marginBottom: 6 }}>
                   <input type="checkbox" checked={factIgual} onChange={e => {
                     const igual = e.target.checked;
                     setFactIgual(igual); setFactCPError("");
@@ -1083,18 +1083,18 @@ export default function ProveedorDashboard() {
                   Igual que la dirección de recogida
                 </label>
                 {factIgual ? (
-                  <div style={{ background: "rgba(255,255,255,0.03)", border: "1px dashed rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", fontSize: 12, color: "#94a3b8" }}>
+                  <div style={{ background: "rgba(15,23,42,0.03)", border: "1px dashed rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", fontSize: 12, color: "#64748B" }}>
                     {recDireccion ? <>{recDireccion}<br />{[recCP, recCiudad].filter(Boolean).join(" ")}{recProvincia ? ` (${recProvincia})` : ""}</> : "Completa primero la dirección de recogida"}
                   </div>
                 ) : (
                   <>
                     <input style={S.formInput} value={factDireccion} onChange={e => setFactDireccion(e.target.value)} placeholder="Calle y número de facturación" />
                     <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 6, marginTop: 6 }}>
-                      <input style={{ ...S.formInput, borderColor: factCPError ? "rgba(239,68,68,0.5)" : factCP.length === 5 && factProvincia ? "rgba(22,163,74,0.4)" : "rgba(255,255,255,0.1)" }} value={factCP} onChange={e => cambiarCP(e.target.value, "facturacion")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
+                      <input style={{ ...S.formInput, borderColor: factCPError ? "rgba(239,68,68,0.5)" : factCP.length === 5 && factProvincia ? "rgba(22,163,74,0.4)" : "rgba(15,23,42,0.13)" }} value={factCP} onChange={e => cambiarCP(e.target.value, "facturacion")} placeholder="C. postal" inputMode="numeric" maxLength={5} />
                       <input style={S.formInput} value={factCiudad} onChange={e => setFactCiudad(e.target.value)} placeholder="Población (automática con el CP)" />
                     </div>
-                    <input style={{ ...S.formInput, marginTop: 6, color: "#94a3b8" }} value={factProvincia} readOnly placeholder="Provincia (automática con el CP)" />
-                    {factCPError && <p style={{ color: "#f87171", fontSize: 11, margin: "4px 0 0" }}>{factCPError}</p>}
+                    <input style={{ ...S.formInput, marginTop: 6, color: "#64748B" }} value={factProvincia} readOnly placeholder="Provincia (automática con el CP)" />
+                    {factCPError && <p style={{ color: "#DC2626", fontSize: 11, margin: "4px 0 0" }}>{factCPError}</p>}
                   </>
                 )}
                 <button style={{ ...S.addButton, marginTop: 6, width: "100%", opacity: guardandoDireccion === "facturacion" ? 0.5 : 1 }} disabled={!!guardandoDireccion || (!factIgual && !!factCPError)} onClick={() => guardarDireccion("facturacion")}>{guardandoDireccion === "facturacion" ? "Guardando…" : "Guardar"}</button>
@@ -1130,8 +1130,8 @@ export default function ProveedorDashboard() {
                 </div>
               </div>
             </div>
-            <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-              <button onClick={cerrarSesion} style={{ background: "rgba(239,68,68,0.1)", color: "#f87171", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cerrar sesión</button>
+            <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid rgba(15,23,42,0.08)" }}>
+              <button onClick={cerrarSesion} style={{ background: "rgba(239,68,68,0.1)", color: "#DC2626", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>Cerrar sesión</button>
             </div>
           </div>
         );
@@ -1144,20 +1144,20 @@ export default function ProveedorDashboard() {
   /* ── LAYOUT ── */
   if (isMobile) {
     return (
-      <div style={{ minHeight: "100vh", background: "#0a0a1a", color: "white" }}>
+      <div style={{ minHeight: "100vh", background: "#EEF2F7", color: "#0F172A" }}>
         {/* Header mobile */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ width: 32, height: 32, borderRadius: 8, background: "linear-gradient(135deg,#2563eb,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 14 }}>{inicial}</div>
             <span style={{ fontWeight: 700, fontSize: 14 }}>{displayName}</span>
           </div>
         </div>
         {/* Tabs mobile */}
-        <div style={{ display: "flex", overflowX: "auto", gap: 2, padding: "6px 10px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <div style={{ display: "flex", overflowX: "auto", gap: 2, padding: "6px 10px", borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
           {SECCIONES.map(s => (
             <button key={s.id} onClick={() => setSeccionActiva(s.id)} style={{
               background: seccionActiva === s.id ? "rgba(37,99,235,0.15)" : "transparent",
-              color: seccionActiva === s.id ? "#60a5fa" : "#94a3b8",
+              color: seccionActiva === s.id ? "#2563EB" : "#64748B",
               border: "none", borderRadius: 6, padding: "6px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0,
             }}>
               {s.icon} {s.label}
@@ -1174,7 +1174,7 @@ export default function ProveedorDashboard() {
 
   /* Desktop */
   return (
-    <div style={{ display: "flex", height: "calc(100dvh - 72px)", background: "#0a0a1a", color: "white", overflow: "hidden" }}>
+    <div style={{ display: "flex", height: "calc(100dvh - 72px)", background: "#FFFFFF", color: "#0F172A", overflow: "hidden" }}>
       {/* Sidebar */}
       <aside style={S.sidebar}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
@@ -1193,7 +1193,7 @@ export default function ProveedorDashboard() {
             <button key={s.id} onClick={() => setSeccionActiva(s.id)} style={{
               display: "flex", alignItems: "center", gap: 8,
               background: seccionActiva === s.id ? "rgba(37,99,235,0.15)" : "transparent",
-              color: seccionActiva === s.id ? "#60a5fa" : "#cbd5e1",
+              color: seccionActiva === s.id ? "#2563EB" : "#334155",
               border: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: seccionActiva === s.id ? 700 : 500, cursor: "pointer", textAlign: "left", width: "100%",
               transition: "all 0.15s",
             }}>
@@ -1202,7 +1202,7 @@ export default function ProveedorDashboard() {
           ))}
         </nav>
         <div style={{ marginTop: "auto", paddingTop: 12 }}>
-          <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.08)", color: "#f87171", border: "1px solid rgba(239,68,68,0.15)", borderRadius: 8, padding: "7px 10px", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Cerrar sesión</button>
+          <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.08)", color: "#DC2626", border: "1px solid rgba(239,68,68,0.15)", borderRadius: 8, padding: "7px 10px", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Cerrar sesión</button>
         </div>
       </aside>
       {/* Contenido */}
@@ -1217,31 +1217,31 @@ export default function ProveedorDashboard() {
    ESTILOS COMPACTOS — todo en viewport
    ═══════════════════════════════════════════ */
 const S: Record<string, React.CSSProperties> = {
-  sidebar: { width: 220, background: "rgba(15,23,42,0.95)", borderRight: "1px solid rgba(255,255,255,0.06)", padding: "18px 14px", display: "flex", flexDirection: "column", flexShrink: 0 },
+  sidebar: { width: 220, background: "#FFFFFF", borderRight: "1px solid rgba(15,23,42,0.08)", padding: "18px 14px", display: "flex", flexDirection: "column", flexShrink: 0 },
   content: { flex: 1, padding: "28px 36px", overflowY: "auto" },
-  badge: { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10, letterSpacing: "0.05em" },
+  badge: { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#2563EB", padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10, letterSpacing: "0.05em" },
   title: { fontSize: 28, fontWeight: 900, marginBottom: 6, lineHeight: 1.15 },
-  desc: { color: "#94a3b8", fontSize: 15, marginBottom: 22 },
+  desc: { color: "#64748B", fontSize: 15, marginBottom: 22 },
   kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 28 },
-  kpiCard: { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 16, padding: "20px 22px" },
+  kpiCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 16, padding: "20px 22px" },
   kpiLabel: { fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", marginBottom: 8 },
   kpiNumber: { fontSize: 32, fontWeight: 900 },
   quickGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 },
-  quickCard: { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: "20px 16px", cursor: "pointer", textAlign: "center" as const, transition: "all 0.15s" },
+  quickCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 14, padding: "20px 16px", cursor: "pointer", textAlign: "center" as const, transition: "all 0.15s" },
   quickIcon: { fontSize: 28, marginBottom: 6 },
   quickTitle: { fontSize: 14, fontWeight: 600 },
-  addButton: { background: "rgba(37,99,235,0.15)", color: "#60a5fa", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
-  importButton: { background: "rgba(22,163,74,0.15)", color: "#4ade80", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
-  tableContainer: { borderRadius: 14, border: "1px solid rgba(255,255,255,0.06)", overflow: "hidden" },
+  addButton: { background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
+  importButton: { background: "rgba(22,163,74,0.15)", color: "#16A34A", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
+  tableContainer: { borderRadius: 14, border: "1px solid rgba(15,23,42,0.08)", overflow: "hidden" },
   thStyle: { padding: "10px 14px", textAlign: "left" as const, fontSize: 11, fontWeight: 700, color: "#64748b", textTransform: "uppercase" as const, letterSpacing: "0.05em" },
-  tdStyle: { padding: "9px 14px", fontSize: 13, color: "#e2e8f0" },
-  searchInput: { background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", color: "white", fontSize: 14, outline: "none", flex: 1, maxWidth: 400 },
-  tabActive: { background: "rgba(37,99,235,0.15)", color: "#60a5fa", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 700, cursor: "pointer" },
-  tabInactive: { background: "transparent", color: "#94a3b8", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 500, cursor: "pointer" },
-  formCard: { background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 16, padding: 24, maxWidth: 750 },
+  tdStyle: { padding: "9px 14px", fontSize: 13, color: "#1E293B" },
+  searchInput: { background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", flex: 1, maxWidth: 400 },
+  tabActive: { background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 700, cursor: "pointer" },
+  tabInactive: { background: "transparent", color: "#64748B", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 500, cursor: "pointer" },
+  formCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 16, padding: 24, maxWidth: 750 },
   formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 },
-  formLabel: { display: "block", fontSize: 12, fontWeight: 700, color: "#94a3b8", marginBottom: 5, textTransform: "uppercase" as const, letterSpacing: "0.03em" },
-  formInput: { width: "100%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: "10px 14px", color: "white", fontSize: 14, outline: "none", boxSizing: "border-box" as const },
+  formLabel: { display: "block", fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 5, textTransform: "uppercase" as const, letterSpacing: "0.03em" },
+  formInput: { width: "100%", background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", boxSizing: "border-box" as const },
   publishButton: { width: "100%", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", border: "none", borderRadius: 10, padding: "12px 24px", fontSize: 14, fontWeight: 700, cursor: "pointer" },
-  cuentaCard: { background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: 18 },
+  cuentaCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 14, padding: 18 },
 };
