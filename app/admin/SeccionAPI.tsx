@@ -13,7 +13,7 @@ type ApiKeyInfo = {
   proveedor_id: string;
   nombre: string;
   activa: boolean;
-  creado_en: string;
+  creada_en: string;
   ultimo_uso: string | null;
   total_peticiones: number;
 };
@@ -35,9 +35,9 @@ export default function SeccionAPI({ usuarios }: Props) {
     setCargando(true);
     const { data } = await (supabase
       .from("api_keys_proveedores") as any)
-      .select("id, proveedor_id, nombre, activa, creado_en, ultimo_uso, total_peticiones")
+      .select("id, proveedor_id, nombre, activa, creada_en, ultimo_uso, total_peticiones")
       .eq("activa", true)
-      .order("creado_en", { ascending: false });
+      .order("creada_en", { ascending: false });
     setKeysActivas((data as ApiKeyInfo[]) || []);
     setCargando(false);
   }
@@ -292,7 +292,7 @@ Soporte: info@recambio-directo.com
                     <td style={{ ...tdStyle, color: "#94a3b8", fontSize: 13 }}>{k.nombre || "-"}</td>
                     <td style={tdStyle}>
                       <span style={{ fontSize: 12, color: "#60a5fa" }}>
-                        {k.creado_en ? new Date(k.creado_en).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "-"}
+                        {k.creada_en ? new Date(k.creada_en).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "-"}
                       </span>
                     </td>
                     <td style={tdStyle}>
