@@ -286,10 +286,9 @@ export async function GET(request: NextRequest) {
       const palabrasMarcaEq = marcaEquivalencia.match(/[A-Z0-9]{3,}/g) || [];
       return palabrasMarcaPieza.some((p) => palabrasMarcaEq.some((q) => p.includes(q) || q.includes(p)));
     });
-    // Fallback: si no encontró match por marca, buscar solo por referencia (primera coincidencia con gráfico)
-    const infoFinal = infoEquivalencia || equivalenciasIAM.find((e) =>
-      normalizar(e.articulo_no) === normalizar(pieza.referencia) && e.grafico
-    );
+    // Sin fallback: solo usar info de equivalencia si la marca coincide.
+    // Mostrar foto equivocada es peor que no mostrar foto.
+    const infoFinal = infoEquivalencia || null;
     // Construir URLs de imágenes desde los tokens de IPDA
     const imagenes: string[] = [];
     if (infoFinal?.grafico) {
