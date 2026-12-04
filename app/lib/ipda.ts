@@ -429,7 +429,7 @@ export async function obtenerReferencias(
     nodo: null,
     nodoId,
     nodoLista: null,
-    showAll: 0,
+    showAll: 1, // "Ver todas": todas las marcas TecDoc, no solo las del catálogo del distribuidor
     vehicleId,
   });
 }
@@ -457,15 +457,18 @@ export async function obtenerReferenciasPorNodo(
     nodo: nodoId,
     nodoId,
     nodoLista: null,
-    showAll: 0,
+    showAll: 1, // "Ver todas": todas las marcas TecDoc, no solo las del catálogo del distribuidor
     vehicleId,
   });
 }
 
 // ══════════════════════════════════════════════════════════════
 // Buscar equivalencias/cruces por referencia OEM o IAM
-// Usa tipoBusqueda "loadByReferencia" con buscarIncEquiv=1
-// Devuelve las piezas equivalentes de TecDoc (IPDA)
+// Usa tipoBusqueda "loadByReferencia" con buscarIncEquiv=1 y showAll=1
+// (mismos parámetros que la web de IPDA con "Incluir equivalencias" + "Ver todas").
+// OJO: si el número existe en varias marcas (p. ej. 110025 = filtro, elevalunas,
+// soporte...), IPDA devuelve mezcladas las equivalencias de TODOS esos artículos.
+// Por eso quien use esto debe comprobar SIEMPRE la marca, no solo el número.
 // ══════════════════════════════════════════════════════════════
 export interface IpdaEquivalencia {
   referencia: string;
@@ -478,11 +481,21 @@ export interface IpdaEquivalencia {
   stockCantidad: number;
   stockColor: string;
   ref_ean: string;
+  equiv: number;          // 0 = es el artículo buscado, 1 = es una equivalencia
+  generico: string;       // tipo de pieza TecDoc (7 = filtro de aceite, 854 = amortiguador...)
+  encontradoPor: string;  // número por el que IPDA lo ha cruzado (referEncontradoPor)
 }
 
-export async function buscarEquivalenciasIPDA(
-  referencia: string
-): Promise<IpdaEquivalencia[]> {
+export interface IpdaEquivalenciasResultado {
+  items: IpdaEquivalencia[];
+  error: string | null;   // null = TecDoc respondió bien (aunque sea con 0 resultados)
+}
+
+/** Igual que buscarEquivalenciasIPDA pero indica si TecDoc ha fallado. */
+export async function buscarEquivalenciasIPDAConEstado(
+  referencia: string,
+  tipo: "OE" | "" = ""   // "OE" = buscar solo como referencia original; "" = todas (OE + IAM)
+): Promise<IpdaEquivalenciasResultado> {
   try {
     const data = await ipdaPost("/reference/list", {
       area: null,
@@ -493,7 +506,7 @@ export async function buscarEquivalenciasIPDA(
       company: 1,
       buscarRefer: referencia,
       buscarIncEquiv: 1,
-      buscarTipo: "",
+      buscarTipo: tipo,
       dlnr: null,
       dlnrLista: null,
       groups: null,
@@ -503,13 +516,13 @@ export async function buscarEquivalenciasIPDA(
 
     const refs = data?.refs;
     if (!Array.isArray(refs) || refs.length === 0) {
-      console.log(`[IPDA] buscarEquivalencias: 0 resultados para "${referencia}"`);
-      return [];
+      console.log(`[IPDA] buscarEquivalencias (${tipo || "todas"}): 0 resultados para "${referencia}"`);
+      return { items: [], error: null };
     }
 
-    console.log(`[IPDA] buscarEquivalencias: ${refs.length} resultados para "${referencia}"`);
+    console.log(`[IPDA] buscarEquivalencias (${tipo || "todas"}): ${refs.length} resultados para "${referencia}"`);
 
-    return refs.map((r: any) => ({
+    const items: IpdaEquivalencia[] = refs.map((r: any) => ({
       referencia: r.referencia,
       nombre: r.nombre,
       marca: r.nombreDlnr,
@@ -520,9 +533,20 @@ export async function buscarEquivalenciasIPDA(
       stockCantidad: r.stockCantidad ?? 0,
       stockColor: r.stockColor || "rojo",
       ref_ean: r.ref_ean || "",
+      equiv: Number(r.equiv ?? 1),
+      generico: String(r.generico ?? ""),
+      encontradoPor: String(r.referEncontradoPor ?? ""),
     }));
+    return { items, error: null };
   } catch (error: any) {
     console.error(`[IPDA] buscarEquivalencias error para "${referencia}":`, error.message);
-    return [];
+    return { items: [], error: error?.message || "Error consultando TecDoc" };
   }
+}
+
+/** Compatibilidad: devuelve solo la lista (vacía si TecDoc falla). */
+export async function buscarEquivalenciasIPDA(
+  referencia: string
+): Promise<IpdaEquivalencia[]> {
+  return (await buscarEquivalenciasIPDAConEstado(referencia)).items;
 }

@@ -9,10 +9,11 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-// Normaliza una referencia para comparar: quita espacios, guiones, puntos, barras y pasa a mayúsculas
-// (misma normalización que referencia_normalizada en piezas_publicadas)
+// Normaliza una referencia para comparar: deja solo letras y números, en mayúsculas
+// (misma normalización que el trigger de referencia_normalizada en piezas_publicadas
+// y que referencia_*_norm en cruces_referencias)
 function normalizarRef(ref: string): string {
-  return (ref || "").toUpperCase().replace(/[\s\-_./]/g, "");
+  return (ref || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 }
 
 // ── Comparación de marcas tolerante a cómo las escriben los proveedores ──

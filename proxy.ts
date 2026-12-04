@@ -27,7 +27,9 @@ const PUBLICAS = [
 const BLOQUEADAS = ["/api/debug", "/api/mrw/test"];
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://gharfhzqowuyxighnqbz.supabase.co";
-const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_bh_LpFWtInmkCkZZVS2UIw_IImUDyb1";
+// "vercel env pull" deja "[SENSITIVE]" en las variables secretas: se trata como vacía
+const anonEnv = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "").trim();
+const SUPABASE_KEY = anonEnv && !anonEnv.includes("SENSITIVE") ? anonEnv : "sb_publishable_bh_LpFWtInmkCkZZVS2UIw_IImUDyb1";
 
 // Pequeña caché para no preguntar a Supabase en cada llamada con el mismo token
 const cache = new Map<string, { id: string; hasta: number }>();
