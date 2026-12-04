@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 const badge: React.CSSProperties = {
   display: "inline-block",
-  background: "rgba(37,99,235,0.15)",
-  color: "#60a5fa",
+  background: "#DBEAFE",
+  color: "#1D4ED8",
   padding: "8px 18px",
   borderRadius: 999,
   fontWeight: 700,
@@ -22,10 +22,10 @@ const badge: React.CSSProperties = {
 };
 
 const section: React.CSSProperties = {
-  background: "rgba(15,23,42,0.92)",
+  background: "#FFFFFF",
   borderRadius: 24,
   padding: 32,
-  border: "1px solid rgba(255,255,255,0.06)",
+  border: "1px solid #D5DCE7",
   marginBottom: 24,
 };
 
@@ -64,8 +64,8 @@ export default function ArticuloOemIam() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg,#020617,#020b2d)",
-        color: "white",
+        background: "#F2F4F8",
+        color: "#0B1222",
         padding: "60px 20px",
       }}
     >
@@ -73,7 +73,7 @@ export default function ArticuloOemIam() {
         <div style={{ marginBottom: 32 }}>
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14 }}
+            style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14 }}
           >
             ← Volver al blog
           </a>
@@ -99,7 +99,7 @@ export default function ArticuloOemIam() {
         <div style={section}>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 16,
               lineHeight: 1.8,
               margin: 0,
@@ -117,18 +117,18 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             ¿Qué son los recambios OEM?
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Las piezas OEM son fabricadas por el mismo proveedor que suministra
             al fabricante del vehículo. Llevan la marca del constructor
             (Volkswagen, Renault, Toyota…) y se distribuyen a través de la red
             oficial de concesionarios. Esto implica que cumplen exactamente las
             mismas especificaciones que la pieza original montada en fábrica.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Su principal ventaja es la compatibilidad garantizada: no hay
             sorpresas en el montaje, las tolerancias son idénticas y el cliente
             recibe una pieza con el sello de la marca. Sin embargo, su precio es
@@ -140,11 +140,11 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             ¿Qué son los recambios IAM?
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Las piezas IAM proceden de fabricantes independientes que producen
             recambios compatibles con múltiples marcas y modelos. Empresas como
             Bosch, Valeo, Sachs, TRW, Mann-Filter o SKF son ejemplos de
@@ -153,7 +153,7 @@ export default function ArticuloOemIam() {
             comercializan con su propia marca y sin el sobreprecio del canal
             oficial.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             La calidad de las piezas IAM varía mucho según el fabricante.
             Existen piezas IAM de calidad equivalente (o idéntica) a la original,
             denominadas «calidad OE» o «primer equipo», y piezas IAM de gama
@@ -165,7 +165,7 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Comparativa directa: OEM vs IAM
           </h2>
@@ -174,20 +174,20 @@ export default function ArticuloOemIam() {
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
-                color: "#94a3b8",
+                color: "#55627A",
                 fontSize: 15,
               }}
             >
               <thead>
                 <tr
                   style={{
-                    borderBottom: "1px solid rgba(255,255,255,0.1)",
+                    borderBottom: "1px solid #D5DCE7",
                     textAlign: "left",
                   }}
                 >
-                  <th style={{ padding: "12px 8px", color: "white" }}>Aspecto</th>
-                  <th style={{ padding: "12px 8px", color: "white" }}>OEM</th>
-                  <th style={{ padding: "12px 8px", color: "white" }}>IAM</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>Aspecto</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>OEM</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>IAM</th>
                 </tr>
               </thead>
               <tbody>
@@ -202,10 +202,10 @@ export default function ArticuloOemIam() {
                   <tr
                     key={aspecto}
                     style={{
-                      borderBottom: "1px solid rgba(255,255,255,0.05)",
+                      borderBottom: "1px solid #D5DCE7",
                     }}
                   >
-                    <td style={{ padding: "10px 8px", fontWeight: 600, color: "#e2e8f0" }}>
+                    <td style={{ padding: "10px 8px", fontWeight: 600, color: "#0B1222" }}>
                       {aspecto}
                     </td>
                     <td style={{ padding: "10px 8px" }}>{oem}</td>
@@ -219,18 +219,18 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             ¿Cuándo elegir OEM?
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             La pieza OEM es la mejor opción cuando el vehículo está en garantía
             oficial y el cliente quiere mantenerla sin riesgo alguno. También es
             recomendable en piezas de seguridad crítica como airbags, sensores
             ADAS o componentes del sistema de frenado electrónico donde la
             homologación exacta del constructor es esencial.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Los vehículos premium (Mercedes, BMW, Audi) o de reciente
             fabricación con sistemas electrónicos complejos también se benefician
             del recambio OEM, porque las tolerancias de calibración son más
@@ -241,11 +241,11 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             ¿Cuándo elegir IAM?
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Para la gran mayoría de reparaciones de mantenimiento — pastillas de
             freno, filtros, amortiguadores, kits de distribución, embragues —
             una pieza IAM de primer nivel ofrece la misma calidad a un precio
@@ -253,7 +253,7 @@ export default function ArticuloOemIam() {
             representan la mayor parte del parque automovilístico español, la
             relación calidad-precio del IAM es imbatible.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Además, los fabricantes IAM de referencia (Bosch, Valeo, LuK, TRW,
             NGK) ofrecen sus propias garantías de 2 años que cubren defectos de
             fabricación. Esto da al taller y al cliente final la misma seguridad
@@ -263,11 +263,11 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             El mito de la garantía del vehículo
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Una creencia errónea muy extendida es que montar una pieza IAM anula
             la garantía del fabricante. La normativa europea (Reglamento CE
             461/2010, conocido como «Block Exemption») establece expresamente
@@ -275,7 +275,7 @@ export default function ArticuloOemIam() {
             para rechazar una reclamación de garantía, siempre que la pieza
             instalada no sea la causa directa del fallo.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En la práctica, esto significa que si un taller monta unos discos de
             freno Brembo (IAM) y posteriormente falla el turbo, el fabricante no
             puede rechazar la cobertura del turbo alegando que los discos no eran
@@ -286,11 +286,11 @@ export default function ArticuloOemIam() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Cómo comparar recambios OEM e IAM en Recambio Directo
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En Recambio Directo puedes buscar cualquier pieza por referencia OEM
             o por matrícula y ver de forma inmediata todas las opciones
             disponibles — tanto originales como IAM — con sus precios, plazos de
@@ -298,7 +298,7 @@ export default function ArticuloOemIam() {
             informada en segundos, sin tener que llamar a tres distribuidores
             distintos.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             La plataforma muestra la equivalencia de referencias cruzadas, de
             modo que puedes partir de la referencia OEM del constructor y ver
             qué fabricantes IAM ofrecen una pieza compatible, con qué
@@ -313,9 +313,9 @@ export default function ArticuloOemIam() {
             textAlign: "center",
             marginTop: 40,
             padding: "32px 24px",
-            background: "rgba(37,99,235,0.1)",
+            background: "#EFF4FF",
             borderRadius: 20,
-            border: "1px solid rgba(96,165,250,0.2)",
+            border: "1px solid #BFD0EA",
           }}
         >
           <p
@@ -323,14 +323,14 @@ export default function ArticuloOemIam() {
               fontSize: 20,
               fontWeight: 800,
               marginBottom: 12,
-              color: "white",
+              color: "#0B1222",
             }}
           >
             Compara recambios OEM e IAM en un solo lugar
           </p>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 15,
               marginBottom: 20,
               lineHeight: 1.6,
@@ -357,24 +357,24 @@ export default function ArticuloOemIam() {
         </div>
 
         <div style={{ ...section, marginTop: 32 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "white" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}>
             Artículos relacionados
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <a href="/blog/ventajas-marketplace-b2b-recambios" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/ventajas-marketplace-b2b-recambios" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → 5 ventajas de usar un marketplace B2B para comprar recambios
             </a>
-            <a href="/blog/guia-logistica-recambios-automocion" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/guia-logistica-recambios-automocion" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → Guía de logística para recambios de automoción en España
             </a>
           </div>
           <p style={{ color: "#64748b", fontSize: 14, marginTop: 16, lineHeight: 1.6 }}>
             Encuentra recambios OEM e IAM en tu ciudad:{" "}
-            <a href="/recambios-madrid" style={{ color: "#60a5fa", textDecoration: "none" }}>Madrid</a>{" · "}
-            <a href="/recambios-barcelona" style={{ color: "#60a5fa", textDecoration: "none" }}>Barcelona</a>{" · "}
-            <a href="/recambios-valencia" style={{ color: "#60a5fa", textDecoration: "none" }}>Valencia</a>{" · "}
-            <a href="/recambios-sevilla" style={{ color: "#60a5fa", textDecoration: "none" }}>Sevilla</a>{" · "}
-            <a href="/recambios-vizcaya" style={{ color: "#60a5fa", textDecoration: "none" }}>Bilbao</a>
+            <a href="/recambios-madrid" style={{ color: "#1D4ED8", textDecoration: "none" }}>Madrid</a>{" · "}
+            <a href="/recambios-barcelona" style={{ color: "#1D4ED8", textDecoration: "none" }}>Barcelona</a>{" · "}
+            <a href="/recambios-valencia" style={{ color: "#1D4ED8", textDecoration: "none" }}>Valencia</a>{" · "}
+            <a href="/recambios-sevilla" style={{ color: "#1D4ED8", textDecoration: "none" }}>Sevilla</a>{" · "}
+            <a href="/recambios-vizcaya" style={{ color: "#1D4ED8", textDecoration: "none" }}>Bilbao</a>
           </p>
         </div>
 
@@ -388,7 +388,7 @@ export default function ArticuloOemIam() {
         >
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none" }}
+            style={{ color: "#1D4ED8", textDecoration: "none" }}
           >
             ← Volver al blog
           </a>

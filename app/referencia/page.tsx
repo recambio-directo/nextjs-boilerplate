@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${BASE}/referencia` },
 };
 
-const enlace: React.CSSProperties = { color: "#60a5fa", textDecoration: "none" };
-const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 28, border: "1px solid rgba(255,255,255,0.06)", marginTop: 24 };
+const enlace: React.CSSProperties = { color: "#1D4ED8", textDecoration: "none" };
+const card: React.CSSProperties = { background: "#FFFFFF", borderRadius: 24, padding: 28, border: "1px solid #D5DCE7", marginTop: 24 };
 
 export default async function ReferenciasIndexPage() {
   // PostgREST devuelve 1000 filas por llamada: se pide por bloques
@@ -48,16 +48,16 @@ export default async function ReferenciasIndexPage() {
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "48px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "48px 20px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <nav aria-label="Migas de pan" style={{ marginBottom: 28, fontSize: 13, color: "#64748b" }}>
-          <a href="/" style={enlace}>Inicio</a>{" › "}<span style={{ color: "#94a3b8" }}>Referencias</span>
+          <a href="/" style={enlace}>Inicio</a>{" › "}<span style={{ color: "#55627A" }}>Referencias</span>
         </nav>
         <h1 style={{ fontSize: "clamp(30px, 4.5vw, 46px)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 12px" }}>
           Recambios por referencia y marca
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
+        <p style={{ color: "#55627A", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
           {total.toLocaleString("es-ES")} referencias de {marcas.length.toLocaleString("es-ES")} marcas con stock en proveedores de toda España.
           Elige la marca para ver sus referencias y las equivalencias OEM e IAM de cada pieza.
         </p>
@@ -66,7 +66,7 @@ export default async function ReferenciasIndexPage() {
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: "0 0 14px" }}>Marcas con más referencias</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {top.map((m) => (
-              <a key={m.marca_slug} href={`/referencia/${m.marca_slug}`} style={{ ...enlace, fontSize: 14, padding: "6px 14px", border: "1px solid rgba(96,165,250,0.3)", borderRadius: 999 }}>
+              <a key={m.marca_slug} href={`/referencia/${m.marca_slug}`} style={{ ...enlace, fontSize: 14, padding: "6px 14px", border: "1px solid #BFD0EA", borderRadius: 999 }}>
                 {m.marca} <span style={{ color: "#64748b" }}>({m.num_refs.toLocaleString("es-ES")})</span>
               </a>
             ))}
@@ -89,7 +89,7 @@ export default async function ReferenciasIndexPage() {
 
         <div style={{ ...card, textAlign: "center" }}>
           <h2 style={{ fontSize: 24, fontWeight: 900, margin: "0 0 10px" }}>¿Buscas una pieza concreta?</h2>
-          <p style={{ color: "#94a3b8", margin: "0 0 20px" }}>Dentro de la plataforma buscas por referencia, matrícula o bastidor y comparas precios de todos los proveedores.</p>
+          <p style={{ color: "#55627A", margin: "0 0 20px" }}>Dentro de la plataforma buscas por referencia, matrícula o bastidor y comparas precios de todos los proveedores.</p>
           <a href="/registro" style={{ display: "inline-block", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "16px 36px", borderRadius: 14, fontWeight: 800, textDecoration: "none" }}>
             REGISTRARME GRATIS →
           </a>

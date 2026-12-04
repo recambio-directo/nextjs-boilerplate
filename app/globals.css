@@ -696,3 +696,36 @@ h4 {
     scroll-behavior: auto;
   }
 }
+
+/* ══════════ Portada clara (rdh-*) — solo la usa app/page.tsx ══════════ */
+.rdh-wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; box-sizing: border-box; }
+.rdh-seccion { padding-top: 88px; padding-bottom: 88px; }
+.rdh-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 80px; }
+.rdh-h1 { margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; font-weight: 900; letter-spacing: -0.035em; color: #0B1222; max-width: 760px; }
+.rdh-asistente { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+.rdh-g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rdh-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.rdh-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rdh-span2 { grid-column: span 2; }
+.rdh-faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.rdh-faq-item { border-top: 1px solid #DDE3EC; padding: 20px 0; }
+.rdh-faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 800; color: #0B1222; }
+.rdh-faq-item summary::-webkit-details-marker { display: none; }
+.rdh-faq-item summary::after { content: "+"; color: #2563EB; font-size: 22px; line-height: 1; flex-shrink: 0; }
+.rdh-faq-item[open] summary::after { content: "−"; }
+#acceso, #asistente { scroll-margin-top: 96px; }
+.rdh-chat-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
+.rdh-busca-btn:focus-visible, .rdh-faq-item summary:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+@media (max-width: 1024px) {
+  .rdh-hero, .rdh-asistente, .rdh-faq { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .rdh-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .rdh-wrap { padding-left: 18px; padding-right: 18px; }
+  .rdh-seccion { padding-top: 56px; padding-bottom: 56px; }
+  .rdh-hero { padding-top: 36px; padding-bottom: 48px; }
+  .rdh-g2, .rdh-g3, .rdh-bento { grid-template-columns: minmax(0, 1fr); }
+  .rdh-span2 { grid-column: auto; }
+  .rdh-chat-fila { grid-template-columns: minmax(0, 1fr) auto; }
+  .rdh-chat-fila > :last-child { grid-column: 1 / -1; justify-content: center; }
+}

@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 const badge: React.CSSProperties = {
   display: "inline-block",
-  background: "rgba(37,99,235,0.15)",
-  color: "#60a5fa",
+  background: "#DBEAFE",
+  color: "#1D4ED8",
   padding: "8px 18px",
   borderRadius: 999,
   fontWeight: 700,
@@ -21,10 +21,10 @@ const badge: React.CSSProperties = {
 };
 
 const card: React.CSSProperties = {
-  background: "rgba(15,23,42,0.92)",
+  background: "#FFFFFF",
   borderRadius: 24,
   padding: 32,
-  border: "1px solid rgba(255,255,255,0.06)",
+  border: "1px solid #D5DCE7",
 };
 
 const articles = [
@@ -91,8 +91,8 @@ export default function BlogPage() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg,#020617,#020b2d)",
-        color: "white",
+        background: "#F2F4F8",
+        color: "#0B1222",
         padding: "60px 20px",
       }}
     >
@@ -111,7 +111,7 @@ export default function BlogPage() {
           </h1>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 18,
               maxWidth: 600,
               margin: "0 auto",
@@ -132,7 +132,7 @@ export default function BlogPage() {
             >
               <p
                 style={{
-                  color: "#60a5fa",
+                  color: "#1D4ED8",
                   fontSize: 13,
                   fontWeight: 700,
                   marginBottom: 8,
@@ -151,7 +151,7 @@ export default function BlogPage() {
               </h2>
               <p
                 style={{
-                  color: "#94a3b8",
+                  color: "#55627A",
                   fontSize: 15,
                   lineHeight: 1.7,
                   margin: 0,
@@ -173,7 +173,7 @@ export default function BlogPage() {
         >
           <a
             href="/"
-            style={{ color: "#60a5fa", textDecoration: "none" }}
+            style={{ color: "#1D4ED8", textDecoration: "none" }}
           >
             ← Volver a Recambio Directo
           </a>

@@ -70,7 +70,7 @@ export default function QuienesSomosPage() {
 
         <div style={contactBox}>
           <h2 style={{ fontWeight: 900, fontSize: 28, marginBottom: 12 }}>¿Tienes alguna pregunta?</h2>
-          <p style={{ color: "#94a3b8", marginBottom: 24 }}>Estamos aquí para ayudarte a sacar el máximo partido a la plataforma.</p>
+          <p style={{ color: "#55627A", marginBottom: 24 }}>Estamos aquí para ayudarte a sacar el máximo partido a la plataforma.</p>
           <a href="mailto:info@recambio-directo.com" style={btnContacto}>
             ✉️ Contactar con nosotros
           </a>
@@ -81,25 +81,25 @@ export default function QuienesSomosPage() {
   );
 }
 
-const mainStyle = { minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "60px 40px" };
+const mainStyle = { minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "60px 40px" };
 const wrapper = { maxWidth: 1100, margin: "0 auto" };
 const hero = { textAlign: "center" as const, marginBottom: 60 };
-const heroBadge = { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13 };
+const heroBadge = { display: "inline-block", background: "#DBEAFE", color: "#1D4ED8", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13 };
 const heroTitle = { fontSize: 64, fontWeight: 900, marginBottom: 20 };
-const heroText = { color: "#94a3b8", fontSize: 20, maxWidth: 600, margin: "0 auto" };
+const heroText = { color: "#55627A", fontSize: 20, maxWidth: 600, margin: "0 auto" };
 const grid = { display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, marginBottom: 48 };
-const card = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 32, border: "1px solid rgba(255,255,255,0.06)" };
+const card = { background: "#FFFFFF", borderRadius: 24, padding: 32, border: "1px solid #D5DCE7" };
 const iconBox = { fontSize: 40, marginBottom: 20 };
 const cardTitle = { fontSize: 22, fontWeight: 900, marginBottom: 14 };
-const cardText = { color: "#94a3b8", fontSize: 15, lineHeight: 1.7 };
+const cardText = { color: "#55627A", fontSize: 15, lineHeight: 1.7 };
 const statsRow = { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 20, marginBottom: 60 };
-const statCard = { background: "rgba(37,99,235,0.1)", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 20, padding: "28px", textAlign: "center" as const };
-const statNum = { fontSize: 36, fontWeight: 900, color: "#60a5fa", marginBottom: 8 };
-const statLabel = { color: "#94a3b8", fontSize: 14 };
-const section = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 40, marginBottom: 40, border: "1px solid rgba(255,255,255,0.06)" };
+const statCard = { background: "#EFF4FF", border: "1px solid #BFDBFE", borderRadius: 20, padding: "28px", textAlign: "center" as const };
+const statNum = { fontSize: 36, fontWeight: 900, color: "#1D4ED8", marginBottom: 8 };
+const statLabel = { color: "#55627A", fontSize: 14 };
+const section = { background: "#FFFFFF", borderRadius: 24, padding: 40, marginBottom: 40, border: "1px solid #D5DCE7" };
 const sectionTitle = { fontSize: 32, fontWeight: 900, marginBottom: 28 };
 const listGrid = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 };
 const listItem = { display: "flex", gap: 12, alignItems: "flex-start" };
-const checkIcon = { color: "#22c55e", fontWeight: 900, fontSize: 18, flexShrink: 0, marginTop: 2 };
-const contactBox = { background: "linear-gradient(135deg,rgba(37,99,235,0.15),rgba(37,99,235,0.05))", border: "1px solid rgba(37,99,235,0.2)", borderRadius: 24, padding: 48, textAlign: "center" as const };
+const checkIcon = { color: "#16A34A", fontWeight: 900, fontSize: 18, flexShrink: 0, marginTop: 2 };
+const contactBox = { background: "#EFF4FF", border: "1px solid #BFDBFE", borderRadius: 24, padding: 48, textAlign: "center" as const };
 const btnContacto = { display: "inline-block", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "16px 32px", borderRadius: 14, fontWeight: 800, textDecoration: "none", fontSize: 16 };

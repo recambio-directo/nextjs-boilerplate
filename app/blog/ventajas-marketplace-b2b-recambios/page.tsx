@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 const badge: React.CSSProperties = {
   display: "inline-block",
-  background: "rgba(37,99,235,0.15)",
-  color: "#60a5fa",
+  background: "#DBEAFE",
+  color: "#1D4ED8",
   padding: "8px 18px",
   borderRadius: 999,
   fontWeight: 700,
@@ -23,10 +23,10 @@ const badge: React.CSSProperties = {
 };
 
 const section: React.CSSProperties = {
-  background: "rgba(15,23,42,0.92)",
+  background: "#FFFFFF",
   borderRadius: 24,
   padding: 32,
-  border: "1px solid rgba(255,255,255,0.06)",
+  border: "1px solid #D5DCE7",
   marginBottom: 24,
 };
 
@@ -37,8 +37,8 @@ const ventajaNum: React.CSSProperties = {
   width: 36,
   height: 36,
   borderRadius: 10,
-  background: "rgba(37,99,235,0.2)",
-  color: "#60a5fa",
+  background: "#DBEAFE",
+  color: "#1D4ED8",
   fontWeight: 900,
   fontSize: 16,
   marginRight: 12,
@@ -80,8 +80,8 @@ export default function ArticuloVentajasB2B() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg,#020617,#020b2d)",
-        color: "white",
+        background: "#F2F4F8",
+        color: "#0B1222",
         padding: "60px 20px",
       }}
     >
@@ -89,7 +89,7 @@ export default function ArticuloVentajasB2B() {
         <div style={{ marginBottom: 32 }}>
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14 }}
+            style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14 }}
           >
             ← Volver al blog
           </a>
@@ -115,7 +115,7 @@ export default function ArticuloVentajasB2B() {
         <div style={section}>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 16,
               lineHeight: 1.8,
               margin: 0,
@@ -136,7 +136,7 @@ export default function ArticuloVentajasB2B() {
               fontSize: 22,
               fontWeight: 800,
               marginBottom: 16,
-              color: "white",
+              color: "#0B1222",
               display: "flex",
               alignItems: "center",
             }}
@@ -144,7 +144,7 @@ export default function ArticuloVentajasB2B() {
             <span style={ventajaNum}>1</span>
             Comparar precios de varios proveedores al instante
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Sin un marketplace, comparar precios significa llamar a dos o tres
             distribuidores, esperar a que consulten su stock, apuntar las cifras
             y tomar una decisión. Ese proceso puede llevar entre 10 y 30 minutos
@@ -152,7 +152,7 @@ export default function ArticuloVentajasB2B() {
             referencia una sola vez y ves todos los precios y disponibilidades en
             la misma pantalla, en tiempo real.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Esto no solo ahorra tiempo: la transparencia de precios genera
             competencia entre proveedores, lo que tiende a reducir el coste
             medio de compra para el taller. Varios de nuestros usuarios reportan
@@ -167,7 +167,7 @@ export default function ArticuloVentajasB2B() {
               fontSize: 22,
               fontWeight: 800,
               marginBottom: 16,
-              color: "white",
+              color: "#0B1222",
               display: "flex",
               alignItems: "center",
             }}
@@ -175,7 +175,7 @@ export default function ArticuloVentajasB2B() {
             <span style={ventajaNum}>2</span>
             Reducir errores en los pedidos
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Un porcentaje significativo de las devoluciones en el sector de
             recambios se debe a errores humanos: una referencia mal apuntada por
             teléfono, una confusión entre modelos del mismo vehículo o un pedido
@@ -183,7 +183,7 @@ export default function ArticuloVentajasB2B() {
             es solo la pieza — es el tiempo de gestión, el transporte de vuelta y
             el retraso en la reparación.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Un marketplace elimina la mayoría de estos errores porque la búsqueda
             se hace por referencia exacta o por matrícula del vehículo, con
             filtros de compatibilidad automáticos. El pedido queda registrado
@@ -198,7 +198,7 @@ export default function ArticuloVentajasB2B() {
               fontSize: 22,
               fontWeight: 800,
               marginBottom: 16,
-              color: "white",
+              color: "#0B1222",
               display: "flex",
               alignItems: "center",
             }}
@@ -206,7 +206,7 @@ export default function ArticuloVentajasB2B() {
             <span style={ventajaNum}>3</span>
             Ahorrar tiempo en la gestión diaria
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Un taller medio realiza entre 5 y 15 pedidos de recambios al día. Si
             cada pedido requiere una llamada de 10 minutos (buscar la pieza,
             preguntar precio, confirmar stock, dictar los datos de envío),
@@ -214,7 +214,7 @@ export default function ArticuloVentajasB2B() {
             comprar piezas. Eso es tiempo que el mecánico o el encargado no está
             facturando.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Con un marketplace, el mismo pedido se resuelve en 2-3 minutos:
             buscas, comparas, seleccionas y confirmas. El historial de pedidos
             queda guardado, las direcciones de envío están preconfiguradas y las
@@ -230,7 +230,7 @@ export default function ArticuloVentajasB2B() {
               fontSize: 22,
               fontWeight: 800,
               marginBottom: 16,
-              color: "white",
+              color: "#0B1222",
               display: "flex",
               alignItems: "center",
             }}
@@ -238,7 +238,7 @@ export default function ArticuloVentajasB2B() {
             <span style={ventajaNum}>4</span>
             Logística integrada con tracking en tiempo real
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Una de las mayores frustraciones para un taller es no saber cuándo
             llegará la pieza. El cliente espera con el coche en el elevador, el
             mecánico tiene la bahía ocupada y nadie puede confirmar si el paquete
@@ -247,7 +247,7 @@ export default function ArticuloVentajasB2B() {
             Express, CTT Express) y ofrecen tracking en tiempo real desde el
             momento en que el proveedor confirma el envío.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Recambio Directo, por ejemplo, genera etiquetas de envío
             automáticamente para el proveedor, lo que acelera la preparación del
             pedido y reduce errores en la dirección de entrega. El taller recibe
@@ -262,7 +262,7 @@ export default function ArticuloVentajasB2B() {
               fontSize: 22,
               fontWeight: 800,
               marginBottom: 16,
-              color: "white",
+              color: "#0B1222",
               display: "flex",
               alignItems: "center",
             }}
@@ -270,14 +270,14 @@ export default function ArticuloVentajasB2B() {
             <span style={ventajaNum}>5</span>
             Acceso a financiación y pago aplazado
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             La tesorería es uno de los principales retos de un taller mecánico.
             El cliente no siempre paga al recoger el coche, pero el proveedor
             de recambios necesita cobrar. Este desajuste de flujo de caja obliga
             a muchos talleres a limitar sus compras o a negociar condiciones de
             pago individualmente con cada distribuidor.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Los marketplaces B2B pueden ofrecer soluciones de financiación
             integradas. En Recambio Directo, RD Pago permite a los talleres
             comprar ahora y pagar en 15 días, sin coste adicional. Esta línea
@@ -290,11 +290,11 @@ export default function ArticuloVentajasB2B() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             El modelo B2B digital está transformando el sector
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En otros sectores industriales — ferretería, material eléctrico,
             suministros médicos — la transición al marketplace B2B ya es una
             realidad consolidada. El sector de recambios de automoción en España
@@ -302,7 +302,7 @@ export default function ArticuloVentajasB2B() {
             digitales ahora tendrán una ventaja competitiva clara frente a los
             que sigan dependiendo del teléfono y la libreta.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             No se trata de eliminar la relación con el proveedor de toda la vida,
             sino de complementarla con una herramienta que ahorra tiempo,
             reduce errores y da visibilidad sobre precios y plazos. El
@@ -316,9 +316,9 @@ export default function ArticuloVentajasB2B() {
             textAlign: "center",
             marginTop: 40,
             padding: "32px 24px",
-            background: "rgba(37,99,235,0.1)",
+            background: "#EFF4FF",
             borderRadius: 20,
-            border: "1px solid rgba(96,165,250,0.2)",
+            border: "1px solid #BFD0EA",
           }}
         >
           <p
@@ -326,20 +326,20 @@ export default function ArticuloVentajasB2B() {
               fontSize: 20,
               fontWeight: 800,
               marginBottom: 12,
-              color: "white",
+              color: "#0B1222",
             }}
           >
             Prueba el marketplace B2B de recambios gratis
           </p>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 15,
               marginBottom: 20,
               lineHeight: 1.6,
             }}
           >
-            Primer mes gratis, sin permanencia. Compara precios, haz pedidos y
+            Gratis para talleres, sin permanencia. Compara precios, haz pedidos y
             gestiona tu logística desde un solo lugar.
           </p>
           <a
@@ -360,24 +360,24 @@ export default function ArticuloVentajasB2B() {
         </div>
 
         <div style={{ ...section, marginTop: 32 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "white" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}>
             Artículos relacionados
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <a href="/blog/como-elegir-recambios-oem-o-iam" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/como-elegir-recambios-oem-o-iam" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → Cómo elegir entre recambios OEM e IAM: guía para talleres
             </a>
-            <a href="/blog/guia-logistica-recambios-automocion" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/guia-logistica-recambios-automocion" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → Guía de logística para recambios de automoción en España
             </a>
           </div>
           <p style={{ color: "#64748b", fontSize: 14, marginTop: 16, lineHeight: 1.6 }}>
             Compra recambios B2B en tu ciudad:{" "}
-            <a href="/recambios-madrid" style={{ color: "#60a5fa", textDecoration: "none" }}>Madrid</a>{" · "}
-            <a href="/recambios-barcelona" style={{ color: "#60a5fa", textDecoration: "none" }}>Barcelona</a>{" · "}
-            <a href="/recambios-valencia" style={{ color: "#60a5fa", textDecoration: "none" }}>Valencia</a>{" · "}
-            <a href="/recambios-sevilla" style={{ color: "#60a5fa", textDecoration: "none" }}>Sevilla</a>{" · "}
-            <a href="/recambios-vizcaya" style={{ color: "#60a5fa", textDecoration: "none" }}>Bilbao</a>
+            <a href="/recambios-madrid" style={{ color: "#1D4ED8", textDecoration: "none" }}>Madrid</a>{" · "}
+            <a href="/recambios-barcelona" style={{ color: "#1D4ED8", textDecoration: "none" }}>Barcelona</a>{" · "}
+            <a href="/recambios-valencia" style={{ color: "#1D4ED8", textDecoration: "none" }}>Valencia</a>{" · "}
+            <a href="/recambios-sevilla" style={{ color: "#1D4ED8", textDecoration: "none" }}>Sevilla</a>{" · "}
+            <a href="/recambios-vizcaya" style={{ color: "#1D4ED8", textDecoration: "none" }}>Bilbao</a>
           </p>
         </div>
 
@@ -391,7 +391,7 @@ export default function ArticuloVentajasB2B() {
         >
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none" }}
+            style={{ color: "#1D4ED8", textDecoration: "none" }}
           >
             ← Volver al blog
           </a>

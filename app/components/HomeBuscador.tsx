@@ -74,7 +74,7 @@ export default function HomeBuscador() {
   return (
     <div style={{ width: "100%" }}>
       {/* ── BUSCADOR ── */}
-      <div style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 20, padding: "6px", display: "flex", gap: 0, marginBottom: 24 }}>
+      <div style={{ background: "#FFFFFF", border: "2px solid #22c55e", borderRadius: 16, padding: "6px", display: "flex", gap: 0, marginBottom: 20, boxShadow: "0 10px 30px rgba(11,18,34,0.08)" }}>
         <input
           type="text"
           value={query}
@@ -90,8 +90,9 @@ export default function HomeBuscador() {
             background: "transparent",
             border: "none",
             outline: "none",
-            color: "white",
-            fontSize: 16,
+            color: "#0B1222",
+            fontSize: 17,
+            fontWeight: 600,
             minWidth: 0,
             padding: "14px 18px",
             fontFamily: "inherit",
@@ -100,12 +101,12 @@ export default function HomeBuscador() {
         <button
           onClick={buscar}
           disabled={loading || query.trim().length < 3}
-          className="home-buscador-btn"
+          className="home-buscador-btn rdh-busca-btn"
           style={{
             background: "linear-gradient(135deg,#2563eb,#1d4ed8)",
             color: "white",
             border: "none",
-            borderRadius: 16,
+            borderRadius: 11,
             padding: "14px 28px",
             fontSize: 15,
             fontWeight: 800,
@@ -128,8 +129,8 @@ export default function HomeBuscador() {
                   <div
                     key={i}
                     style={{
-                      background: "rgba(30,41,59,0.8)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "#FFFFFF",
+                      border: "1px solid #D5DCE7",
                       borderRadius: 14,
                       padding: "14px 18px",
                       display: "flex",
@@ -140,19 +141,19 @@ export default function HomeBuscador() {
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                        <span style={{ fontWeight: 800, fontSize: 15, color: "white", fontFamily: "monospace" }}>{r.referencia}</span>
-                        <span style={{ background: r.tipo === "OEM" ? "rgba(37,99,235,0.2)" : "rgba(22,163,74,0.2)", color: r.tipo === "OEM" ? "#60a5fa" : "#4ade80", padding: "2px 8px", borderRadius: 6, fontSize: 11, fontWeight: 700 }}>{r.tipo}</span>
+                        <span style={{ fontWeight: 800, fontSize: 15, color: "#0B1222", fontFamily: "monospace" }}>{r.referencia}</span>
+                        <span style={{ background: r.tipo === "OEM" ? "#DBEAFE" : "#DCFCE7", color: r.tipo === "OEM" ? "#1E40AF" : "#166534", padding: "2px 8px", borderRadius: 6, fontSize: 11, fontWeight: 700 }}>{r.tipo}</span>
                       </div>
-                      {r.marca && <div style={{ color: "#94a3b8", fontSize: 13, marginTop: 2 }}>{r.marca}{r.descripcion ? ` · ${r.descripcion}` : ""}</div>}
+                      {r.marca && <div style={{ color: "#55627A", fontSize: 13, marginTop: 2 }}>{r.marca}{r.descripcion ? ` · ${r.descripcion}` : ""}</div>}
                     </div>
                     <div style={{ textAlign: "center", flexShrink: 0 }}>
-                      <div style={{ fontSize: 20, fontWeight: 900, color: "#4ade80" }}>{r.num_proveedores}</div>
-                      <div style={{ fontSize: 10, color: "#94a3b8" }}>proveedor{r.num_proveedores !== 1 ? "es" : ""}</div>
+                      <div style={{ fontSize: 20, fontWeight: 900, color: "#16A34A" }}>{r.num_proveedores}</div>
+                      <div style={{ fontSize: 11, color: "#55627A" }}>proveedor{r.num_proveedores !== 1 ? "es" : ""}</div>
                     </div>
                   </div>
                 ))}
               </div>
-              {total > 20 && <p style={{ color: "#94a3b8", fontSize: 13, marginTop: 10, textAlign: "center" }}>Mostrando 20 de {total} resultados</p>}
+              {total > 20 && <p style={{ color: "#55627A", fontSize: 13, marginTop: 10, textAlign: "center" }}>Mostrando 20 de {total} resultados</p>}
               <div style={{ textAlign: "center", marginTop: 16 }}>
                 <a
                   href="/registro"
@@ -177,8 +178,8 @@ export default function HomeBuscador() {
           ) : (
             !loading && (
               <div style={{ textAlign: "center", padding: "24px 0" }}>
-                <p style={{ color: "#94a3b8", fontSize: 15 }}>No se encontraron resultados para &quot;{query}&quot;</p>
-                <p style={{ color: "#64748b", fontSize: 13 }}>Regístrate para buscar por matrícula, bastidor o aplicación de vehículo</p>
+                <p style={{ color: "#334155", fontSize: 15 }}>No se encontraron resultados para &quot;{query}&quot;</p>
+                <p style={{ color: "#55627A", fontSize: 13 }}>Regístrate para buscar por matrícula, bastidor o aplicación de vehículo</p>
               </div>
             )
           )}
@@ -190,24 +191,24 @@ export default function HomeBuscador() {
       {stats.referencias > 0 && (
         <div className="home-contadores">
           {[
-            { label: "Piezas en catálogo", value: stats.referencias, color: "#60a5fa" },
-            { label: "Marcas", value: stats.marcas, color: "#4ade80" },
-            { label: "Equivalencias OEM/IAM", value: stats.equivalencias, color: "#fbbf24" },
+            { label: "Piezas en catálogo", value: stats.referencias, color: "#0B1222" },
+            { label: "Marcas", value: stats.marcas, color: "#0B1222" },
+            { label: "Equivalencias OEM/IAM", value: stats.equivalencias, color: "#0B1222" },
           ].map(({ label, value, color }) => (
             <div
               key={label}
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "#FFFFFF",
+                border: "1px solid #D5DCE7",
                 borderRadius: 14,
-                padding: "16px 12px",
-                textAlign: "center",
+                padding: "16px 14px",
+                textAlign: "left",
               }}
             >
               <div style={{ fontSize: "clamp(20px, 2.2vw, 28px)", fontWeight: 900, color, fontVariantNumeric: "tabular-nums" }}>
                 <AnimNum target={value} />
               </div>
-              <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 4 }}>{label}</div>
+              <div style={{ fontSize: 13, color: "#55627A", marginTop: 4, fontWeight: 600 }}>{label}</div>
             </div>
           ))}
         </div>

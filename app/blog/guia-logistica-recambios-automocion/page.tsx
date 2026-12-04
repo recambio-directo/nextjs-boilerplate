@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 const badge: React.CSSProperties = {
   display: "inline-block",
-  background: "rgba(37,99,235,0.15)",
-  color: "#60a5fa",
+  background: "#DBEAFE",
+  color: "#1D4ED8",
   padding: "8px 18px",
   borderRadius: 999,
   fontWeight: 700,
@@ -23,10 +23,10 @@ const badge: React.CSSProperties = {
 };
 
 const section: React.CSSProperties = {
-  background: "rgba(15,23,42,0.92)",
+  background: "#FFFFFF",
   borderRadius: 24,
   padding: 32,
-  border: "1px solid rgba(255,255,255,0.06)",
+  border: "1px solid #D5DCE7",
   marginBottom: 24,
 };
 
@@ -65,8 +65,8 @@ export default function ArticuloLogistica() {
     <main
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(135deg,#020617,#020b2d)",
-        color: "white",
+        background: "#F2F4F8",
+        color: "#0B1222",
         padding: "60px 20px",
       }}
     >
@@ -74,7 +74,7 @@ export default function ArticuloLogistica() {
         <div style={{ marginBottom: 32 }}>
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14 }}
+            style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14 }}
           >
             ← Volver al blog
           </a>
@@ -100,7 +100,7 @@ export default function ArticuloLogistica() {
         <div style={section}>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 16,
               lineHeight: 1.8,
               margin: 0,
@@ -119,11 +119,11 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             El reto logístico del recambio de automoción
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             El recambio de automoción tiene características que lo hacen
             especialmente complejo de gestionar logísticamente. Hay millones de
             referencias activas (solo un catálogo como TecDoc contiene más de 10
@@ -132,7 +132,7 @@ export default function ArticuloLogistica() {
             la urgencia es alta: el coche está en el elevador y el cliente
             necesita su vehículo.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En España, el modelo tradicional se basa en repartidores propios del
             distribuidor local que cubren un radio de 30-50 km con furgonetas.
             Esto funciona bien para entregas el mismo día dentro de una zona
@@ -145,11 +145,11 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Principales agencias de transporte para recambios en España
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Las agencias de paquetería que dominan el transporte de recambios
             B2B en España peninsular son GLS, MRW, NACEX, SEUR, Correos Express
             y CTT Express. Cada una tiene sus fortalezas:
@@ -159,7 +159,7 @@ export default function ArticuloLogistica() {
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
-                color: "#94a3b8",
+                color: "#55627A",
                 fontSize: 15,
                 marginTop: 12,
               }}
@@ -167,13 +167,13 @@ export default function ArticuloLogistica() {
               <thead>
                 <tr
                   style={{
-                    borderBottom: "1px solid rgba(255,255,255,0.1)",
+                    borderBottom: "1px solid #D5DCE7",
                     textAlign: "left",
                   }}
                 >
-                  <th style={{ padding: "12px 8px", color: "white" }}>Agencia</th>
-                  <th style={{ padding: "12px 8px", color: "white" }}>Plazo peninsular</th>
-                  <th style={{ padding: "12px 8px", color: "white" }}>Punto fuerte</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>Agencia</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>Plazo peninsular</th>
+                  <th style={{ padding: "12px 8px", color: "#0B1222" }}>Punto fuerte</th>
                 </tr>
               </thead>
               <tbody>
@@ -188,10 +188,10 @@ export default function ArticuloLogistica() {
                   <tr
                     key={agencia}
                     style={{
-                      borderBottom: "1px solid rgba(255,255,255,0.05)",
+                      borderBottom: "1px solid #D5DCE7",
                     }}
                   >
-                    <td style={{ padding: "10px 8px", fontWeight: 600, color: "#e2e8f0" }}>
+                    <td style={{ padding: "10px 8px", fontWeight: 600, color: "#0B1222" }}>
                       {agencia}
                     </td>
                     <td style={{ padding: "10px 8px" }}>{plazo}</td>
@@ -203,7 +203,7 @@ export default function ArticuloLogistica() {
           </div>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 16,
               lineHeight: 1.8,
               marginTop: 16,
@@ -221,11 +221,11 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Etiquetas automáticas y preparación de envíos
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Uno de los cuellos de botella más comunes en la logística de
             recambios es la preparación del envío por parte del proveedor. En el
             modelo tradicional, el distribuidor tiene que generar la etiqueta
@@ -234,7 +234,7 @@ export default function ArticuloLogistica() {
             30 minutos por pedido y es fuente frecuente de errores en la
             dirección de entrega.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En Recambio Directo, cuando un proveedor confirma un pedido, la
             plataforma genera automáticamente la etiqueta de envío con la
             agencia correspondiente, incluyendo los datos del taller, el peso
@@ -247,18 +247,18 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Tracking en tiempo real: por qué importa
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Saber dónde está la pieza no es un lujo — es una necesidad
             operativa. Cuando el taller puede ver que el paquete está «en
             reparto» puede avisar al cliente de que el coche estará listo por la
             tarde. Cuando ve que hay un retraso puede reorganizar el trabajo del
             día y dedicar esa bahía a otro vehículo mientras espera.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Los marketplaces B2B integran el tracking de las agencias de
             transporte directamente en la plataforma, de modo que el taller no
             tiene que entrar en la web de GLS, MRW o NACEX por separado.
@@ -273,11 +273,11 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Gestión de devoluciones y garantías
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Las devoluciones son inevitables en el sector de recambios — una
             pieza que no era compatible, un diagnóstico que cambió a mitad de
             reparación o un artículo que llegó defectuoso. La logística inversa
@@ -285,7 +285,7 @@ export default function ArticuloLogistica() {
             marca la diferencia entre un taller que confía en su proveedor y uno
             que busca alternativas.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             En un marketplace, la devolución se gestiona desde la misma
             plataforma: el taller solicita la devolución, el sistema genera una
             etiqueta de recogida inversa con la misma agencia que hizo la
@@ -299,18 +299,18 @@ export default function ArticuloLogistica() {
 
         <div style={section}>
           <h2
-            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "white" }}
+            style={{ fontSize: 22, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}
           >
             Consejos para optimizar la logística de tu taller
           </h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Agrupa pedidos siempre que sea posible. Si necesitas tres piezas del
             mismo proveedor, es más eficiente y barato hacer un solo pedido que
             tres separados. Verifica la dirección de entrega y el horario de
             recepción en tu perfil: muchos retrasos se deben a que la agencia
             intentó entregar fuera de horario o en una dirección desactualizada.
           </p>
-          <p style={{ color: "#94a3b8", fontSize: 16, lineHeight: 1.8 }}>
+          <p style={{ color: "#55627A", fontSize: 16, lineHeight: 1.8 }}>
             Haz los pedidos antes de la hora de corte del proveedor. La mayoría
             de los distribuidores tienen un corte entre las 14:00 y las 16:00
             para envíos del mismo día. Un pedido a las 14:30 puede significar un
@@ -326,9 +326,9 @@ export default function ArticuloLogistica() {
             textAlign: "center",
             marginTop: 40,
             padding: "32px 24px",
-            background: "rgba(37,99,235,0.1)",
+            background: "#EFF4FF",
             borderRadius: 20,
-            border: "1px solid rgba(96,165,250,0.2)",
+            border: "1px solid #BFD0EA",
           }}
         >
           <p
@@ -336,14 +336,14 @@ export default function ArticuloLogistica() {
               fontSize: 20,
               fontWeight: 800,
               marginBottom: 12,
-              color: "white",
+              color: "#0B1222",
             }}
           >
             Logística de recambios simplificada
           </p>
           <p
             style={{
-              color: "#94a3b8",
+              color: "#55627A",
               fontSize: 15,
               marginBottom: 20,
               lineHeight: 1.6,
@@ -370,24 +370,24 @@ export default function ArticuloLogistica() {
         </div>
 
         <div style={{ ...section, marginTop: 32 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "white" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "#0B1222" }}>
             Artículos relacionados
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <a href="/blog/como-elegir-recambios-oem-o-iam" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/como-elegir-recambios-oem-o-iam" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → Cómo elegir entre recambios OEM e IAM: guía para talleres
             </a>
-            <a href="/blog/ventajas-marketplace-b2b-recambios" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
+            <a href="/blog/ventajas-marketplace-b2b-recambios" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 15, lineHeight: 1.6 }}>
               → 5 ventajas de usar un marketplace B2B para comprar recambios
             </a>
           </div>
           <p style={{ color: "#64748b", fontSize: 14, marginTop: 16, lineHeight: 1.6 }}>
             Recambios con envío 24h en tu ciudad:{" "}
-            <a href="/recambios-madrid" style={{ color: "#60a5fa", textDecoration: "none" }}>Madrid</a>{" · "}
-            <a href="/recambios-barcelona" style={{ color: "#60a5fa", textDecoration: "none" }}>Barcelona</a>{" · "}
-            <a href="/recambios-valencia" style={{ color: "#60a5fa", textDecoration: "none" }}>Valencia</a>{" · "}
-            <a href="/recambios-sevilla" style={{ color: "#60a5fa", textDecoration: "none" }}>Sevilla</a>{" · "}
-            <a href="/recambios-vizcaya" style={{ color: "#60a5fa", textDecoration: "none" }}>Bilbao</a>
+            <a href="/recambios-madrid" style={{ color: "#1D4ED8", textDecoration: "none" }}>Madrid</a>{" · "}
+            <a href="/recambios-barcelona" style={{ color: "#1D4ED8", textDecoration: "none" }}>Barcelona</a>{" · "}
+            <a href="/recambios-valencia" style={{ color: "#1D4ED8", textDecoration: "none" }}>Valencia</a>{" · "}
+            <a href="/recambios-sevilla" style={{ color: "#1D4ED8", textDecoration: "none" }}>Sevilla</a>{" · "}
+            <a href="/recambios-vizcaya" style={{ color: "#1D4ED8", textDecoration: "none" }}>Bilbao</a>
           </p>
         </div>
 
@@ -401,7 +401,7 @@ export default function ArticuloLogistica() {
         >
           <a
             href="/blog"
-            style={{ color: "#60a5fa", textDecoration: "none" }}
+            style={{ color: "#1D4ED8", textDecoration: "none" }}
           >
             ← Volver al blog
           </a>

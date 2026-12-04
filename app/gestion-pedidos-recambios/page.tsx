@@ -50,9 +50,9 @@ const jsonLd = {
   ],
 };
 
-const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 32, border: "1px solid rgba(255,255,255,0.06)", marginTop: 24 };
-const texto: React.CSSProperties = { color: "#94a3b8", fontSize: 15, lineHeight: 1.8, margin: "0 0 14px" };
-const enlace: React.CSSProperties = { color: "#60a5fa", textDecoration: "none" };
+const card: React.CSSProperties = { background: "#FFFFFF", borderRadius: 24, padding: 32, border: "1px solid #D5DCE7", marginTop: 24 };
+const texto: React.CSSProperties = { color: "#55627A", fontSize: 15, lineHeight: 1.8, margin: "0 0 14px" };
+const enlace: React.CSSProperties = { color: "#1D4ED8", textDecoration: "none" };
 
 const pasos = [
   { t: "1. Tu stock, siempre al día", d: "Conecta tu catálogo por FTP, CSV o API. Cada referencia se cruza automáticamente con sus equivalencias OEM e IAM, así que los talleres te encuentran aunque busquen por la referencia original del fabricante." },
@@ -64,23 +64,23 @@ const pasos = [
 
 export default function GestionPedidosRecambiosPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "60px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "60px 20px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
         <nav aria-label="Migas de pan" style={{ marginBottom: 32, fontSize: 13, color: "#64748b" }}>
           <a href="/" style={enlace}>Inicio</a>{" › "}
           <a href="/para-proveedores" style={enlace}>Para proveedores</a>{" › "}
-          <span style={{ color: "#94a3b8" }}>Gestión de pedidos de recambios</span>
+          <span style={{ color: "#55627A" }}>Gestión de pedidos de recambios</span>
         </nav>
 
         <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <div style={{ display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13, letterSpacing: "0.05em" }}>
+          <div style={{ display: "inline-block", background: "#DBEAFE", color: "#1D4ED8", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13, letterSpacing: "0.05em" }}>
             PARA DISTRIBUIDORES Y RECAMBISTAS
           </div>
           <h1 style={{ fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 900, marginBottom: 16, lineHeight: 1.1 }}>
             Gestión de pedidos de recambios para distribuidores
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: 18, maxWidth: 680, margin: "0 auto", lineHeight: 1.7 }}>
+          <p style={{ color: "#55627A", fontSize: 18, maxWidth: 680, margin: "0 auto", lineHeight: 1.7 }}>
             Recibe pedidos de talleres de toda España, prepáralos y envíalos desde un solo panel, con tu stock sincronizado y sin cambiar tu programa de gestión.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function GestionPedidosRecambiosPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {pasos.map((p) => (
               <div key={p.t}>
-                <h3 style={{ fontSize: 18, fontWeight: 800, margin: "0 0 6px", color: "#e2e8f0" }}>{p.t}</h3>
+                <h3 style={{ fontSize: 18, fontWeight: 800, margin: "0 0 6px", color: "#0B1222" }}>{p.t}</h3>
                 <p style={{ ...texto, margin: 0 }}>{p.d}</p>
               </div>
             ))}
@@ -125,7 +125,7 @@ export default function GestionPedidosRecambiosPage() {
           <h2 style={{ fontSize: 26, fontWeight: 900, margin: "0 0 18px" }}>Preguntas frecuentes</h2>
           {faqs.map((f) => (
             <div key={f.q} style={{ marginBottom: 18 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 800, margin: "0 0 6px", color: "#e2e8f0" }}>{f.q}</h3>
+              <h3 style={{ fontSize: 17, fontWeight: 800, margin: "0 0 6px", color: "#0B1222" }}>{f.q}</h3>
               <p style={{ ...texto, margin: 0 }}>{f.a}</p>
             </div>
           ))}
@@ -133,7 +133,7 @@ export default function GestionPedidosRecambiosPage() {
 
         <div style={{ textAlign: "center", marginTop: 48 }}>
           <h2 style={{ fontSize: 28, fontWeight: 900, marginBottom: 16 }}>Empieza a recibir pedidos de talleres</h2>
-          <p style={{ color: "#94a3b8", marginBottom: 24, fontSize: 16 }}>Primer mes gratis. Sin permanencia. 25 €/mes después, sin comisiones.</p>
+          <p style={{ color: "#55627A", marginBottom: 24, fontSize: 16 }}>Primer mes gratis. Sin permanencia. 25 €/mes después, sin comisiones.</p>
           <a href="/registro?tipo=proveedor" style={{ display: "inline-block", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "18px 48px", borderRadius: 14, fontWeight: 800, textDecoration: "none", fontSize: 17 }}>
             DARME DE ALTA COMO PROVEEDOR →
           </a>

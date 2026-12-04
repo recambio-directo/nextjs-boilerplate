@@ -138,9 +138,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 28, border: "1px solid rgba(255,255,255,0.06)", marginTop: 24 };
-const enlace: React.CSSProperties = { color: "#60a5fa", textDecoration: "none" };
-const celda: React.CSSProperties = { padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)", fontSize: 14, textAlign: "left" };
+const card: React.CSSProperties = { background: "#FFFFFF", borderRadius: 24, padding: 28, border: "1px solid #D5DCE7", marginTop: 24 };
+const enlace: React.CSSProperties = { color: "#1D4ED8", textDecoration: "none" };
+const celda: React.CSSProperties = { padding: "10px 12px", borderBottom: "1px solid #D5DCE7", fontSize: 14, textAlign: "left" };
 
 export default async function ReferenciaPage({ params }: Props) {
   const { marca, ref } = await params;
@@ -189,24 +189,24 @@ export default async function ReferenciaPage({ params }: Props) {
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "48px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "48px 20px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <nav aria-label="Migas de pan" style={{ marginBottom: 28, fontSize: 13, color: "#64748b" }}>
           <a href="/" style={enlace}>Inicio</a>{" › "}
           <a href="/referencia" style={enlace}>Referencias</a>{" › "}
           <a href={`/referencia/${r.marca_slug}`} style={enlace}>{r.marca}</a>{" › "}
-          <span style={{ color: "#94a3b8" }}>{r.referencia}</span>
+          <span style={{ color: "#55627A" }}>{r.referencia}</span>
         </nav>
 
-        <div style={{ display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "6px 14px", borderRadius: 999, fontWeight: 700, fontSize: 12, letterSpacing: "0.05em", marginBottom: 14 }}>
+        <div style={{ display: "inline-block", background: "#DBEAFE", color: "#1D4ED8", padding: "6px 14px", borderRadius: 999, fontWeight: 700, fontSize: 12, letterSpacing: "0.05em", marginBottom: 14 }}>
           REFERENCIA {r.tipo} · {r.marca.toUpperCase()}
         </div>
         <h1 style={{ fontSize: "clamp(30px, 4.5vw, 46px)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 12px" }}>
           {r.marca} {r.referencia}{r.descripcion ? ` — ${desc}` : ""}
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
-          {desc} de {r.marca} con referencia <strong style={{ color: "#e2e8f0" }}>{r.referencia}</strong>
+        <p style={{ color: "#55627A", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
+          {desc} de {r.marca} con referencia <strong style={{ color: "#0B1222" }}>{r.referencia}</strong>
           {r.tipo === "OEM" ? " (recambio original)" : " (recambio aftermarket)"}.{" "}
           {r.num_proveedores === 1 ? "1 proveedor la tiene" : `${r.num_proveedores} proveedores la tienen`} en stock en Recambio Directo
           {iamConStock > 0 ? `, y hay ${iamConStock} ${iamConStock === 1 ? "equivalencia" : "equivalencias"} de otras marcas disponibles` : ""}.
@@ -214,12 +214,12 @@ export default async function ReferenciaPage({ params }: Props) {
 
         <div style={{ ...card, display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
           <div>
-            <div style={{ fontSize: 34, fontWeight: 900, color: "#22c55e" }}>{r.num_proveedores}</div>
-            <div style={{ color: "#94a3b8", fontSize: 14 }}>{r.num_proveedores === 1 ? "proveedor con stock" : "proveedores con stock"}</div>
+            <div style={{ fontSize: 34, fontWeight: 900, color: "#16A34A" }}>{r.num_proveedores}</div>
+            <div style={{ color: "#55627A", fontSize: 14 }}>{r.num_proveedores === 1 ? "proveedor con stock" : "proveedores con stock"}</div>
           </div>
           <div>
-            <div style={{ fontSize: 34, fontWeight: 900, color: "#60a5fa" }}>{equivalencias.length}</div>
-            <div style={{ color: "#94a3b8", fontSize: 14 }}>equivalencias OEM e IAM</div>
+            <div style={{ fontSize: 34, fontWeight: 900, color: "#1D4ED8" }}>{equivalencias.length}</div>
+            <div style={{ color: "#55627A", fontSize: 14 }}>equivalencias OEM e IAM</div>
           </div>
           <a href="/registro" style={{ display: "inline-block", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "16px 30px", borderRadius: 14, fontWeight: 800, textDecoration: "none", fontSize: 16 }}>
             Ver precios y pedir →
@@ -232,7 +232,7 @@ export default async function ReferenciaPage({ params }: Props) {
         {mostrar.length > 0 && (
           <section style={card}>
             <h2 style={{ fontSize: 24, fontWeight: 900, margin: "0 0 6px" }}>Equivalencias de {r.marca} {r.referencia}</h2>
-            <p style={{ color: "#94a3b8", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>
+            <p style={{ color: "#55627A", fontSize: 14, margin: "0 0 16px", lineHeight: 1.6 }}>
               {oem.length > 0 && `${oem.length} ${oem.length === 1 ? "referencia original (OEM)" : "referencias originales (OEM)"}`}
               {oem.length > 0 && iam.length > 0 && " y "}
               {iam.length > 0 && `${iam.length} ${iam.length === 1 ? "referencia aftermarket (IAM)" : "referencias aftermarket (IAM)"}`} intercambiables con esta pieza.
@@ -250,16 +250,16 @@ export default async function ReferenciaPage({ params }: Props) {
                 <tbody>
                   {mostrar.map((e) => (
                     <tr key={`${e.marca_slug}-${e.ref_norm}`}>
-                      <td style={{ ...celda, color: "#cbd5e1" }}>{e.marca}</td>
+                      <td style={{ ...celda, color: "#334155" }}>{e.marca}</td>
                       <td style={celda}>
                         {e.conStock ? (
                           <a href={`/referencia/${e.marca_slug}/${e.ref_norm}`} style={{ ...enlace, fontWeight: 700 }}>{e.referencia}</a>
                         ) : (
-                          <span style={{ color: "#e2e8f0" }}>{e.referencia}</span>
+                          <span style={{ color: "#0B1222" }}>{e.referencia}</span>
                         )}
                       </td>
-                      <td style={{ ...celda, color: e.tipo === "OEM" ? "#fbbf24" : "#94a3b8" }}>{e.tipo}</td>
-                      <td style={{ ...celda, color: e.conStock ? "#22c55e" : "#64748b" }}>{e.conStock ? "Con stock" : "—"}</td>
+                      <td style={{ ...celda, color: e.tipo === "OEM" ? "#B45309" : "#55627A" }}>{e.tipo}</td>
+                      <td style={{ ...celda, color: e.conStock ? "#16A34A" : "#64748b" }}>{e.conStock ? "Con stock" : "—"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -275,7 +275,7 @@ export default async function ReferenciaPage({ params }: Props) {
 
         <section style={card}>
           <h2 style={{ fontSize: 22, fontWeight: 900, margin: "0 0 12px" }}>Cómo comprar {r.marca} {r.referencia} para tu taller</h2>
-          <ol style={{ color: "#cbd5e1", fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
+          <ol style={{ color: "#334155", fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
             <li>Regístrate gratis como taller (empresa o autónomo).</li>
             <li>Busca <strong>{r.referencia}</strong>, la matrícula o el bastidor: verás el precio de cada proveedor y sus equivalencias.</li>
             <li>Haz el pedido y recíbelo en 24-48 h en toda España peninsular, con albarán y factura en tu panel.</li>

@@ -8,13 +8,13 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(180deg,#020617,#0f172a)", color: "white", padding: "60px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "60px 20px" }}>
       <div style={{ maxWidth: 800, margin: "0 auto" }}>
-        <a href="/" style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14, fontWeight: 600 }}>← Volver al inicio</a>
-        <div style={{ background: "rgba(15,23,42,0.92)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 24, padding: "48px", marginTop: 24 }}>
-          <div style={{ display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#60a5fa", padding: "8px 16px", borderRadius: 999, fontWeight: 700, fontSize: 13, marginBottom: 24 }}>LEGAL</div>
+        <a href="/" style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14, fontWeight: 600 }}>← Volver al inicio</a>
+        <div style={{ background: "#FFFFFF", border: "1px solid #D5DCE7", borderRadius: 24, padding: "48px", marginTop: 24 }}>
+          <div style={{ display: "inline-block", background: "#DBEAFE", color: "#1D4ED8", padding: "8px 16px", borderRadius: 999, fontWeight: 700, fontSize: 13, marginBottom: 24 }}>LEGAL</div>
           <h1 style={{ fontSize: 36, fontWeight: 900, marginBottom: 8 }}>Política de Privacidad</h1>
-          <p style={{ color: "#94a3b8", fontSize: 14, marginBottom: 40 }}>Última actualización: Junio 2026</p>
+          <p style={{ color: "#55627A", fontSize: 14, marginBottom: 40 }}>Última actualización: Junio 2026</p>
 
           <Section title="1. RESPONSABLE DEL TRATAMIENTO">
             <strong>Vicente de Paco Cabeza</strong> — NIF: 77856096S<br />
@@ -49,7 +49,7 @@ export default function PrivacidadPage() {
             Aplicamos medidas técnicas para proteger sus datos: cifrado SSL, autenticación segura y control de accesos mediante políticas de seguridad a nivel de fila (RLS) en nuestra base de datos.
           </Section>
 
-          <div style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", gap: 16, flexWrap: "wrap" as const }}>
+          <div style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid #D5DCE7", display: "flex", gap: 16, flexWrap: "wrap" as const }}>
             <a href="/terminos" style={legalLink}>Términos y Condiciones</a>
             <a href="/cookies" style={legalLink}>Política de Cookies</a>
             <a href="/aviso-legal" style={legalLink}>Aviso Legal</a>
@@ -64,10 +64,10 @@ export default function PrivacidadPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 32 }}>
-      <h2 style={{ fontSize: 16, fontWeight: 800, color: "#60a5fa", marginBottom: 12, textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>{title}</h2>
-      <p style={{ color: "#cbd5e1", fontSize: 15, lineHeight: 1.8 }}>{children}</p>
+      <h2 style={{ fontSize: 16, fontWeight: 800, color: "#1D4ED8", marginBottom: 12, textTransform: "uppercase" as const, letterSpacing: "0.05em" }}>{title}</h2>
+      <p style={{ color: "#334155", fontSize: 15, lineHeight: 1.8 }}>{children}</p>
     </div>
   );
 }
 
-const legalLink = { color: "#94a3b8", fontSize: 13, textDecoration: "none", fontWeight: 600 };
+const legalLink = { color: "#55627A", fontSize: 13, textDecoration: "none", fontWeight: 600 };

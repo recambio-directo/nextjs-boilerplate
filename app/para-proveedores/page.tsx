@@ -32,24 +32,24 @@ const jsonLd = {
   },
 };
 
-const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 32, border: "1px solid rgba(255,255,255,0.06)", marginBottom: 24 };
+const card: React.CSSProperties = { background: "#FFFFFF", borderRadius: 24, padding: 32, border: "1px solid #D5DCE7", marginBottom: 24 };
 const stat: React.CSSProperties = { textAlign: "center" as const, flex: "1 1 140px" };
-const statNum: React.CSSProperties = { fontSize: 40, fontWeight: 900, color: "#60a5fa", lineHeight: 1 };
-const statLabel: React.CSSProperties = { color: "#94a3b8", fontSize: 14, marginTop: 8 };
+const statNum: React.CSSProperties = { fontSize: 40, fontWeight: 900, color: "#1D4ED8", lineHeight: 1 };
+const statLabel: React.CSSProperties = { color: "#55627A", fontSize: 14, marginTop: 8 };
 
 export default function ParaProveedoresPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "60px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "60px 20px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
 
         {/* Hero */}
         <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <div style={{ display: "inline-block", background: "rgba(34,197,94,0.15)", color: "#4ade80", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13, letterSpacing: "0.05em" }}>PARA PROVEEDORES Y DISTRIBUIDORES</div>
+          <div style={{ display: "inline-block", background: "#DCFCE7", color: "#15803D", padding: "8px 18px", borderRadius: 999, fontWeight: 700, marginBottom: 20, fontSize: 13, letterSpacing: "0.05em" }}>PARA PROVEEDORES Y DISTRIBUIDORES</div>
           <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 900, marginBottom: 20, lineHeight: 1.1 }}>
             Vende recambios a talleres de toda España
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: 18, maxWidth: 650, margin: "0 auto", lineHeight: 1.7 }}>
+          <p style={{ color: "#55627A", fontSize: 18, maxWidth: 650, margin: "0 auto", lineHeight: 1.7 }}>
             Recambio Directo es el marketplace B2B donde los talleres buscan y compran recambios. Sube tu catálogo, recibe pedidos y gestiona todo desde un solo panel.
           </p>
           <div style={{ marginTop: 32, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
@@ -66,7 +66,7 @@ export default function ParaProveedoresPage() {
             <div style={statLabel}>Referencias en la plataforma</div>
           </div>
           <div style={stat}>
-            <div style={statNum}>60+</div>
+            <div style={statNum}>350+</div>
             <div style={statLabel}>Talleres registrados</div>
           </div>
           <div style={stat}>
@@ -94,8 +94,8 @@ export default function ParaProveedoresPage() {
               <div key={title} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
                 <span style={{ fontSize: 28, flexShrink: 0, lineHeight: 1.2 }}>{icon}</span>
                 <div>
-                  <strong style={{ color: "white", fontSize: 16 }}>{title}</strong>
-                  <p style={{ color: "#94a3b8", fontSize: 15, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{desc}</p>
+                  <strong style={{ color: "#0B1222", fontSize: 16 }}>{title}</strong>
+                  <p style={{ color: "#55627A", fontSize: 15, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -113,10 +113,10 @@ export default function ParaProveedoresPage() {
               { n: "4", t: "Envía y cobra", d: "Preparas el envío, marcas como enviado en la plataforma y el taller recibe la pieza. El pago queda registrado y gestionado." },
             ].map(({ n, t, d }) => (
               <div key={n} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-                <div style={{ width: 44, height: 44, borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 20, flexShrink: 0 }}>{n}</div>
+                <div style={{ width: 44, height: 44, borderRadius: "50%", color: "#FFFFFF", background: "linear-gradient(135deg,#22c55e,#16a34a)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 20, flexShrink: 0 }}>{n}</div>
                 <div>
-                  <strong style={{ color: "white", fontSize: 16 }}>{t}</strong>
-                  <p style={{ color: "#94a3b8", fontSize: 15, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{d}</p>
+                  <strong style={{ color: "#0B1222", fontSize: 16 }}>{t}</strong>
+                  <p style={{ color: "#55627A", fontSize: 15, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{d}</p>
                 </div>
               </div>
             ))}
@@ -135,8 +135,8 @@ export default function ParaProveedoresPage() {
               "Miembros de grupos de compra (DIPART, ANCERA, AD Parts…) que quieren complementar su canal habitual",
             ].map((item) => (
               <div key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                <span style={{ color: "#22c55e", fontWeight: 900, fontSize: 18, flexShrink: 0 }}>✓</span>
-                <span style={{ color: "#cbd5e1", fontSize: 15, lineHeight: 1.6 }}>{item}</span>
+                <span style={{ color: "#16A34A", fontWeight: 900, fontSize: 18, flexShrink: 0 }}>✓</span>
+                <span style={{ color: "#334155", fontSize: 15, lineHeight: 1.6 }}>{item}</span>
               </div>
             ))}
           </div>
@@ -144,9 +144,9 @@ export default function ParaProveedoresPage() {
 
         <div style={card}>
           <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 12 }}>Gestión de pedidos desde un solo panel</h2>
-          <p style={{ color: "#94a3b8", fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          <p style={{ color: "#55627A", fontSize: 15, lineHeight: 1.8, margin: 0 }}>
             Stock sincronizado por FTP, CSV o API, albaranes, etiquetas de 6 agencias y devoluciones, sin cambiar tu programa de gestión.{" "}
-            <a href="/gestion-pedidos-recambios" style={{ color: "#60a5fa", textDecoration: "none", fontWeight: 700 }}>Ver cómo funciona la gestión de pedidos →</a>
+            <a href="/gestion-pedidos-recambios" style={{ color: "#1D4ED8", textDecoration: "none", fontWeight: 700 }}>Ver cómo funciona la gestión de pedidos →</a>
           </p>
         </div>
 
@@ -163,17 +163,17 @@ export default function ParaProveedoresPage() {
               { q: "¿Hay exclusividad?", a: "No. Puedes seguir vendiendo por tus canales habituales. Recambio Directo es un canal adicional." },
             ].map(({ q, a }) => (
               <div key={q}>
-                <strong style={{ color: "white", fontSize: 15 }}>{q}</strong>
-                <p style={{ color: "#94a3b8", fontSize: 14, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{a}</p>
+                <strong style={{ color: "#0B1222", fontSize: 15 }}>{q}</strong>
+                <p style={{ color: "#55627A", fontSize: 14, lineHeight: 1.7, marginTop: 4, marginBottom: 0 }}>{a}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA final */}
-        <div style={{ ...card, background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.3)", textAlign: "center" }}>
+        <div style={{ ...card, background: "#F0FDF4", border: "1px solid #BBF7D0", textAlign: "center" }}>
           <h2 style={{ fontSize: 28, fontWeight: 900, marginBottom: 12 }}>Empieza a vender hoy</h2>
-          <p style={{ color: "#94a3b8", fontSize: 16, marginBottom: 24, maxWidth: 500, margin: "0 auto 24px" }}>
+          <p style={{ color: "#55627A", fontSize: 16, marginBottom: 24, maxWidth: 500, margin: "0 auto 24px" }}>
             Date de alta gratis, sube tu catálogo y empieza a recibir pedidos de talleres de toda España.
           </p>
           <a href="/registro" style={{ display: "inline-block", background: "linear-gradient(135deg,#22c55e,#16a34a)", color: "white", padding: "18px 48px", borderRadius: 14, fontWeight: 800, textDecoration: "none", fontSize: 17 }}>
@@ -183,7 +183,7 @@ export default function ParaProveedoresPage() {
         </div>
 
         <div style={{ textAlign: "center", marginTop: 32, color: "#64748b", fontSize: 13 }}>
-          <a href="/" style={{ color: "#60a5fa", textDecoration: "none" }}>← Volver a Recambio Directo</a>
+          <a href="/" style={{ color: "#1D4ED8", textDecoration: "none" }}>← Volver a Recambio Directo</a>
         </div>
       </div>
     </main>

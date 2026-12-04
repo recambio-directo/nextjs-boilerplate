@@ -53,8 +53,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   };
 }
 
-const enlace: React.CSSProperties = { color: "#60a5fa", textDecoration: "none" };
-const card: React.CSSProperties = { background: "rgba(15,23,42,0.92)", borderRadius: 24, padding: 28, border: "1px solid rgba(255,255,255,0.06)", marginTop: 24 };
+const enlace: React.CSSProperties = { color: "#1D4ED8", textDecoration: "none" };
+const card: React.CSSProperties = { background: "#FFFFFF", borderRadius: 24, padding: 28, border: "1px solid #D5DCE7", marginTop: 24 };
 
 export default async function MarcaReferenciasPage({ params, searchParams }: Props) {
   const { marca } = await params;
@@ -115,19 +115,19 @@ export default async function MarcaReferenciasPage({ params, searchParams }: Pro
   };
 
   return (
-    <main style={{ minHeight: "100vh", background: "linear-gradient(135deg,#020617,#020b2d)", color: "white", padding: "48px 20px" }}>
+    <main style={{ minHeight: "100vh", background: "#F2F4F8", color: "#0B1222", padding: "48px 20px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <nav aria-label="Migas de pan" style={{ marginBottom: 28, fontSize: 13, color: "#64748b" }}>
           <a href="/" style={enlace}>Inicio</a>{" › "}
           <a href="/referencia" style={enlace}>Referencias</a>{" › "}
-          <span style={{ color: "#94a3b8" }}>{m.marca}</span>
+          <span style={{ color: "#55627A" }}>{m.marca}</span>
         </nav>
 
         <h1 style={{ fontSize: "clamp(30px, 4.5vw, 46px)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 12px" }}>
           Referencias {m.marca} con stock
         </h1>
-        <p style={{ color: "#94a3b8", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
+        <p style={{ color: "#55627A", fontSize: 17, lineHeight: 1.7, margin: 0 }}>
           {m.num_refs.toLocaleString("es-ES")} referencias de {m.marca} disponibles en proveedores de Recambio Directo. Entra en cada una para ver sus
           equivalencias OEM e IAM; los precios y el pedido están dentro de la plataforma, gratis para talleres.
         </p>
@@ -150,9 +150,9 @@ export default async function MarcaReferenciasPage({ params, searchParams }: Pro
               <span key={p} style={{ display: "contents" }}>
                 {i > 0 && p - paginas[i - 1] > 1 && <span style={{ color: "#64748b" }}>…</span>}
                 {p === pagina ? (
-                  <span style={{ padding: "8px 14px", borderRadius: 10, background: "#2563eb", fontWeight: 800 }}>{p}</span>
+                  <span style={{ padding: "8px 14px", borderRadius: 10, color: "#FFFFFF", background: "#2563eb", fontWeight: 800 }}>{p}</span>
                 ) : (
-                  <a href={hrefPagina(p)} style={{ ...enlace, padding: "8px 14px", border: "1px solid rgba(96,165,250,0.3)", borderRadius: 10 }}>{p}</a>
+                  <a href={hrefPagina(p)} style={{ ...enlace, padding: "8px 14px", border: "1px solid #BFD0EA", borderRadius: 10 }}>{p}</a>
                 )}
               </span>
             ))}
@@ -162,7 +162,7 @@ export default async function MarcaReferenciasPage({ params, searchParams }: Pro
 
         <div style={{ ...card, textAlign: "center" }}>
           <h2 style={{ fontSize: 24, fontWeight: 900, margin: "0 0 10px" }}>Compra recambios {m.marca} al mejor precio</h2>
-          <p style={{ color: "#94a3b8", margin: "0 0 20px" }}>Compara el precio de varios proveedores a la vez y recibe en 24-48 h.</p>
+          <p style={{ color: "#55627A", margin: "0 0 20px" }}>Compara el precio de varios proveedores a la vez y recibe en 24-48 h.</p>
           <a href="/registro" style={{ display: "inline-block", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", padding: "16px 36px", borderRadius: 14, fontWeight: 800, textDecoration: "none" }}>
             REGISTRARME GRATIS →
           </a>
