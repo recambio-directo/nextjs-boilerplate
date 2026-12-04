@@ -121,24 +121,9 @@ async function buscarStockIAM(
     return [];
   }
   const piezas = (data as PiezaPublicada[]) || [];
-  // Filtrar por referencia Y marca para evitar cruzar piezas distintas
-  // que coinciden en número de referencia pero son de marcas diferentes
-  // Ej: FISPA 110025 (filtro) vs AMC 110025 (soporte de goma)
   return piezas.filter((pieza) => {
     const refPieza = normalizar(pieza.referencia);
-    const marcaPieza = (pieza.marca || "").toUpperCase();
-    const tokensPieza = marcaPieza.split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
-    const marcaPiezaNorm = normalizar(pieza.marca || "");
-    return equivalencias.some((eq) => {
-      if (normalizar(eq.articulo_no) !== refPieza) return false;
-      // Comprobar que la marca también coincide
-      const marcaEqNorm = normalizar(eq.marca);
-      // Coincidencia directa
-      if (marcaEqNorm.includes(marcaPiezaNorm) || marcaPiezaNorm.includes(marcaEqNorm)) return true;
-      // Coincidencia por tokens
-      const tokensEq = (eq.marca || "").toUpperCase().split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
-      return tokensPieza.some((p: string) => tokensEq.some((q: string) => p.includes(q) || q.includes(p)));
-    });
+    return equivalencias.some((eq) => normalizar(eq.articulo_no) === refPieza);
   });
 }
 
@@ -286,25 +271,23 @@ export async function GET(request: NextRequest) {
   ].sort((a, b) => a.precio - b.precio);
 
   const stockIAMEnriquecido = stockIAM.map((pieza) => {
-    const marcaPiezaNorm = normalizar(pieza.marca || "");
-    // Extraer tokens ANTES de quitar separadores para comparar partes individuales
-    // Ej: "MAN-MANN" → ["MAN","MANN"], "PURFLUX" → ["PURFLUX"]
-    const tokensPieza = (pieza.marca || "").toUpperCase().split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
+    const marcaPieza = normalizar(pieza.marca || "");
+    // Extraer palabras significativas de la marca (3+ chars) para comparación flexible
+    const palabrasMarcaPieza = marcaPieza.match(/[A-Z0-9]{3,}/g) || [];
     const infoEquivalencia = equivalenciasIAM.find((e) => {
       const refCoincide =
         normalizar(e.articulo_no) === normalizar(pieza.referencia);
       if (!refCoincide) return false;
-      const marcaEqNorm = normalizar(e.marca);
-      // Coincidencia directa normalizada (una contiene a la otra)
-      if (marcaEqNorm.includes(marcaPiezaNorm) || marcaPiezaNorm.includes(marcaEqNorm)) return true;
-      // Coincidencia por tokens: extraer partes de ambas marcas y buscar
-      // si algún token de 3+ chars de una aparece como substring en alguno de la otra
-      // Ej: "MAN-MANN" tokens ["MAN","MANN"] vs "MANN-FILTER" tokens ["MANN","FILTER"] → "MANN" coincide
-      // Ej: "PUR-PURFL" tokens ["PUR","PURFL"] vs "PURFLUX" tokens ["PURFLUX"] → "PURFL" está en "PURFLUX"
-      const tokensEq = (e.marca || "").toUpperCase().split(/[\s\-_./()]+/).filter((t: string) => t.length >= 3);
-      return tokensPieza.some((p: string) => tokensEq.some((q: string) => p.includes(q) || q.includes(p)));
+      const marcaEquivalencia = normalizar(e.marca);
+      // Coincidencia directa (includes)
+      if (marcaEquivalencia.includes(marcaPieza) || marcaPieza.includes(marcaEquivalencia)) return true;
+      // Coincidencia por palabras: si alguna palabra significativa de la marca de la pieza
+      // aparece en la marca de IPDA o viceversa
+      const palabrasMarcaEq = marcaEquivalencia.match(/[A-Z0-9]{3,}/g) || [];
+      return palabrasMarcaPieza.some((p) => palabrasMarcaEq.some((q) => p.includes(q) || q.includes(p)));
     });
-    // Sin fallback por referencia sola: mejor sin foto que foto equivocada
+    // Sin fallback: solo usar info de equivalencia si la marca coincide.
+    // Mostrar foto equivocada es peor que no mostrar foto.
     const infoFinal = infoEquivalencia || null;
     // Construir URLs de imágenes desde los tokens de IPDA
     const imagenes: string[] = [];
