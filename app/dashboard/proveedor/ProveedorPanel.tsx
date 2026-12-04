@@ -501,24 +501,48 @@ export default function ProveedorDashboard() {
     else alert("Error al abrir el chat");
   }
 
-  const estadoColor: Record<string, string> = { entregado: "#16A34A", enviado: "#2563EB", en_transito: "#0284C7", recogido: "#818cf8", preparando: "#7C3AED", pendiente: "#f59e0b", anulado: "#DC2626" };
-  const estadoEmoji: Record<string, string> = { entregado: "✅", enviado: "🚚", en_transito: "📍", recogido: "📦", preparando: "🔧", pendiente: "⏳", anulado: "❌" };
 
   /* ── RENDER SECCIÓN ACTIVA ── */
   function renderContenido() {
     switch (seccionActiva) {
-      case "dashboard":
+      case "dashboard": {
+        const enCamino = pedidos.filter(p => !p.anulado && ["enviado", "en_transito", "recogido"].includes(p.estado_envio || "")).length;
+        const preparando = pedidos.filter(p => !p.anulado && p.estado_envio === "preparando").length;
+        const tarea = (emoji: string, titulo: string, numero: number | null, texto: string, boton: string, color: string, onClick: () => void) => (
+          <div style={{ background: "#FFFFFF", border: "1px solid #C9D3E0", borderTop: `4px solid ${color}`, borderRadius: 14, boxShadow: "0 1px 3px rgba(11,18,34,0.07)", padding: 18, display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 14, fontWeight: 800, color }}>{emoji} {titulo}</span>
+              {numero !== null && <span style={{ fontSize: 28, fontWeight: 900, color: "#0B1222", fontVariantNumeric: "tabular-nums" }}>{numero}</span>}
+            </div>
+            <span style={{ fontSize: 13, color: "#475569" }}>{texto}</span>
+            <button onClick={onClick} style={{ alignSelf: "flex-start", marginTop: 4, background: color, color: "#FFFFFF", border: "none", borderRadius: 8, padding: "9px 16px", fontWeight: 800, fontSize: 14, cursor: "pointer" }}>{boton}</button>
+          </div>
+        );
+        const ultimos = pedidos.slice(0, 5);
         return (
           <div>
-            <div style={S.badge}>PANEL DE PROVEEDOR</div>
-            <h1 style={S.title}>Bienvenido, {displayName}</h1>
-            <p style={S.desc}>Gestiona tu stock, pedidos y configuración desde aquí.</p>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: 10, flexWrap: "wrap", marginBottom: 18 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h1 style={{ ...S.title, fontSize: isMobile ? 20 : 26 }}>Hola, {displayName}</h1>
+                <p style={{ ...S.desc, marginBottom: 0 }}>Gestiona tu stock, pedidos y configuración desde aquí.</p>
+              </div>
+              <button style={S.importButton} onClick={() => setSeccionActiva("importar")}>Importar stock</button>
+              <button style={S.addButton} onClick={() => setSeccionActiva("publicar")}>+ Publicar referencia</button>
+            </div>
+
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1222", marginBottom: 10 }}>Lo que tienes pendiente</div>
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, minmax(0, 1fr))", gap: 14, marginBottom: 18 }}>
+              {tarea("📦", "Pedidos por preparar", pedidosPendientes + preparando, pedidosPendientes + preparando > 0 ? "Hay talleres esperando. Genera el albarán y la etiqueta." : "No tienes pedidos pendientes de preparar.", "Ver pedidos", "#D97706", () => { setFiltroPedidos(pedidosPendientes > 0 ? "pendiente" : "preparando"); setSeccionActiva("pedidos"); })}
+              {tarea("🚚", "Envíos en camino", enCamino, "El seguimiento se actualiza solo con la agencia.", "Ver envíos", "#2563EB", () => { setFiltroPedidos("enviado"); setSeccionActiva("pedidos"); })}
+              {tarea("↩️", "Devoluciones", null, "Revisa las solicitudes de devolución de los talleres.", "Ver devoluciones", "#DC2626", () => setSeccionActiva("devoluciones"))}
+            </div>
+
             <div style={S.kpiGrid}>
               {[
-                { label: "REFERENCIAS", value: totalPiezas.toLocaleString("es-ES"), color: "#3b82f6" },
-                { label: "PEDIDOS", value: totalPedidos.toString(), color: "#22c55e" },
-                { label: "FACTURACIÓN", value: facturacion.toFixed(2) + "€", color: "#a855f7" },
-                { label: "PENDIENTES", value: pedidosPendientes.toString(), color: "#f59e0b" },
+                { label: "Referencias publicadas", value: totalPiezas.toLocaleString("es-ES"), color: "#1D4ED8" },
+                { label: "Pedidos", value: totalPedidos.toLocaleString("es-ES"), color: "#15803D" },
+                { label: "Facturación", value: euros(facturacion), color: "#7C3AED" },
+                { label: "Pendientes", value: pedidosPendientes.toString(), color: "#B45309" },
               ].map(kpi => (
                 <div key={kpi.label} style={S.kpiCard}>
                   <div style={{ ...S.kpiLabel, color: kpi.color }}>{kpi.label}</div>
@@ -526,7 +550,33 @@ export default function ProveedorDashboard() {
                 </div>
               ))}
             </div>
-            <div style={S.quickGrid}>
+
+            <div style={{ ...S.tableContainer, marginBottom: 22 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "#DCE3ED", borderBottom: "1px solid #C2CCDA" }}>
+                <span style={{ fontSize: 15, fontWeight: 800, color: "#0B1222" }}>Últimos pedidos</span>
+                <button onClick={() => { setFiltroPedidos("todos"); setSeccionActiva("pedidos"); }} style={{ background: "none", border: "none", color: "#1D4ED8", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>Ver todos los pedidos</button>
+              </div>
+              {ultimos.length === 0 && <p style={{ color: "#64748B", fontSize: 14, textAlign: "center", padding: 24, margin: 0 }}>Todavía no has recibido pedidos.</p>}
+              {ultimos.map((p, i) => {
+                const est = p.anulado ? "anulado" : (p.estado_envio || "pendiente");
+                const refs = (p.productos || []).map((pr: any) => pr.referencia).filter(Boolean).join(", ");
+                return (
+                  <div key={p.id} onClick={() => { setFiltroPedidos("todos"); setPedidoExpandido(p.id); setSeccionActiva("pedidos"); }} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr auto" : "100px minmax(0,1.4fr) minmax(0,1.2fr) 130px 110px", gap: 14, alignItems: "center", padding: "12px 16px", borderTop: i ? "1px solid #E3E8F0" : "none", background: i % 2 ? "#F8FAFC" : "#FFFFFF", cursor: "pointer" }}>
+                    {!isMobile && <span style={{ fontSize: 13, color: "#55627A" }}>{new Date(p.created_at).toLocaleDateString("es-ES")}</span>}
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontWeight: 800, fontSize: 14, color: "#0B1222" }}>{p.codigo || `#${p.id}`}</div>
+                      <div style={{ fontSize: 13, color: "#55627A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{refs || "—"}</div>
+                    </div>
+                    {!isMobile && <span style={{ fontSize: 14, color: "#1E293B", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.cliente_nombre || p.cliente_email || "—"}</span>}
+                    {!isMobile && <EstadoPedido estado={est} />}
+                    <span style={{ textAlign: "right", fontSize: 16, fontWeight: 900, color: "#0B1222", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{euros((Number(p.total) || 0) - (Number(p.coste_transporte) || 0))}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#0B1222", marginBottom: 10 }}>Accesos rápidos</div>
+            <div style={{ ...S.quickGrid, gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)" }}>
               {SECCIONES.filter(s => s.id !== "dashboard").map(s => (
                 <div key={s.id} style={S.quickCard} onClick={() => setSeccionActiva(s.id)}>
                   <div style={S.quickIcon}>{s.icon}</div>
@@ -536,6 +586,7 @@ export default function ProveedorDashboard() {
             </div>
           </div>
         );
+      }
 
       case "almacen":
         return (
@@ -557,22 +608,22 @@ export default function ProveedorDashboard() {
             <div style={S.tableContainer}>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
-                  <tr style={{ background: "rgba(15,23,42,0.03)" }}>
+                  <tr>
                     {["Referencia", "Descripción", "Marca", "Precio", "Stock", "Tipo", ""].map(h => (
-                      <th key={h} style={S.thStyle}>{h}</th>
+                      <th key={h} style={{ ...S.thStyle, textAlign: h === "Precio" ? "right" : "left" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {piezas.map(p => (
-                    <tr key={p.id} style={{ borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
-                      <td style={{ ...S.tdStyle, fontWeight: 700 }}>{p.referencia}</td>
+                  {piezas.map((p, i) => (
+                    <tr key={p.id} style={{ borderTop: "1px solid #E3E8F0", background: i % 2 ? "#F8FAFC" : "#FFFFFF" }}>
+                      <td style={{ ...S.tdStyle, fontWeight: 800, color: "#0B1222" }}>{p.referencia}</td>
                       <td style={S.tdStyle}>{(p.descripcion || "").substring(0, 40)}</td>
                       <td style={S.tdStyle}>{p.marca}</td>
-                      <td style={{ ...S.tdStyle, color: "#15803D" }}>{Number(p.precio).toFixed(2)}€</td>
-                      <td style={S.tdStyle}>{p.stock}</td>
+                      <td style={{ ...S.tdStyle, textAlign: "right", fontWeight: 900, color: "#0B1222", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{euros(p.precio)}</td>
+                      <td style={S.tdStyle}><StockPieza stock={p.stock} /></td>
                       <td style={S.tdStyle}><span style={{ background: p.tipo === "OEM" ? "rgba(37,99,235,0.15)" : "rgba(168,85,247,0.15)", color: p.tipo === "OEM" ? "#2563EB" : "#9333EA", padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700 }}>{p.tipo}</span></td>
-                      <td style={S.tdStyle}><button onClick={() => eliminarPieza(p.id)} style={{ background: "none", border: "none", color: "#DC2626", cursor: "pointer", fontSize: 14 }}>🗑️</button></td>
+                      <td style={{ ...S.tdStyle, textAlign: "right" }}><button onClick={() => eliminarPieza(p.id)} aria-label="Eliminar referencia" title="Eliminar" style={{ width: 34, height: 34, borderRadius: 8, border: "1px solid #FECACA", background: "#FEF2F2", color: "#DC2626", cursor: "pointer", fontSize: 14 }}>🗑️</button></td>
                     </tr>
                   ))}
                   {piezas.length === 0 && <tr><td colSpan={7} style={{ ...S.tdStyle, textAlign: "center", color: "#64748b" }}>Sin resultados</td></tr>}
@@ -652,12 +703,12 @@ export default function ProveedorDashboard() {
         return (
           <div>
             <h2 style={{ ...S.title, marginBottom: 4 }}>Pedidos recibidos</h2>
-            <p style={{ ...S.desc, marginBottom: 10 }}>{totalPedidos} pedidos · {facturacion.toFixed(2)}€ facturados</p>
+            <p style={{ ...S.desc, marginBottom: 10 }}>{totalPedidos} pedidos · {euros(facturacion)} facturados</p>
             <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
               <input style={S.searchInput} placeholder="Buscar código, referencia, cliente..." value={busquedaPedidos} onChange={e => setBusquedaPedidos(e.target.value)} />
             </div>
             <div style={{ display: "flex", gap: 4, marginBottom: 10, flexWrap: "wrap" }}>
-              {[{ key: "todos", label: `Todos (${contadores.todos})` }, { key: "pendiente", label: `⏳ (${contadores.pendiente})` }, { key: "preparando", label: `🔧 (${contadores.preparando})` }, { key: "enviado", label: `🚚 (${contadores.enviado})` }, { key: "entregado", label: `✅ (${contadores.entregado})` }, { key: "anulado", label: `❌ (${contadores.anulado})` }].map(({ key, label }) => (
+              {[{ key: "todos", label: `Todos (${contadores.todos})` }, { key: "pendiente", label: `Pendientes (${contadores.pendiente})` }, { key: "preparando", label: `Preparando (${contadores.preparando})` }, { key: "enviado", label: `Enviados (${contadores.enviado})` }, { key: "entregado", label: `Entregados (${contadores.entregado})` }, { key: "anulado", label: `Anulados (${contadores.anulado})` }].map(({ key, label }) => (
                 <button key={key} style={filtroPedidos === key ? S.tabActive : S.tabInactive} onClick={() => setFiltroPedidos(key)}>
                   {label}
                 </button>
@@ -677,9 +728,9 @@ export default function ProveedorDashboard() {
                 const productos = p.productos || [];
                 const refs = productos.map((pr: any) => pr.referencia).filter(Boolean).join(", ");
                 return (
-                  <div key={p.id} style={{ background: "rgba(15,23,42,0.03)", border: `1px solid ${expanded ? "rgba(37,99,235,0.3)" : "rgba(15,23,42,0.08)"}`, borderRadius: 14, overflow: "hidden", transition: "border-color 0.15s" }}>
+                  <div key={p.id} style={{ background: expanded ? "#F3F7FF" : "#FFFFFF", border: `1px solid ${expanded ? "#93C5FD" : "#C9D3E0"}`, borderRadius: 12, overflow: "hidden", transition: "border-color 0.15s", boxShadow: expanded ? "inset 3px 0 0 #2563EB, 0 1px 3px rgba(11,18,34,0.08)" : "0 1px 2px rgba(11,18,34,0.05)" }}>
                     {/* Fila principal — clic para expandir */}
-                    <div onClick={() => setPedidoExpandido(expanded ? null : p.id)} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr auto" : "100px 1.2fr 1.2fr 80px 100px auto", gap: 8, alignItems: "center", padding: "12px 16px", cursor: "pointer" }}>
+                    <div onClick={() => setPedidoExpandido(expanded ? null : p.id)} style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr auto" : "100px minmax(0,1.4fr) minmax(0,1.2fr) 110px 130px 24px", gap: 14, alignItems: "center", padding: "13px 16px", cursor: "pointer" }}>
                       {isMobile ? (
                         <>
                           <div>
@@ -688,17 +739,20 @@ export default function ProveedorDashboard() {
                             <div style={{ fontSize: 11, color: "#64748B" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
                           </div>
                           <div style={{ textAlign: "right" }}>
-                            <div style={{ color: "#15803D", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
-                            <span style={{ background: `${estadoColor[estado]}22`, color: estadoColor[estado], padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700 }}>{estadoEmoji[estado]} {estado.toUpperCase()}</span>
+                            <div style={{ color: "#0B1222", fontWeight: 900, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>{euros((Number(p.total) || 0) - (Number(p.coste_transporte) || 0))}</div>
+                            <EstadoPedido estado={estado} />
                           </div>
                         </>
                       ) : (
                         <>
-                          <div style={{ fontSize: 12, color: "#64748B" }}>{new Date(p.created_at).toLocaleDateString("es-ES")}</div>
-                          <div style={{ fontWeight: 700, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.codigo || `#${p.id}`} — {refs || "—"}</div>
-                          <div style={{ fontSize: 12, color: "#334155" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
-                          <div style={{ color: "#15803D", fontWeight: 700, fontSize: 13 }}>{((Number(p.total) || 0) - (Number(p.coste_transporte) || 0)).toFixed(2)}€</div>
-                          <span style={{ background: `${estadoColor[estado]}22`, color: estadoColor[estado], padding: "2px 8px", borderRadius: 999, fontSize: 10, fontWeight: 700, textAlign: "center" }}>{estadoEmoji[estado]} {estado.toUpperCase()}</span>
+                          <div style={{ fontSize: 13, color: "#55627A" }}>{new Date(p.created_at).toLocaleDateString("es-ES")}</div>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontWeight: 800, fontSize: 14, color: "#0B1222" }}>{p.codigo || `#${p.id}`}</div>
+                            <div style={{ fontSize: 13, color: "#55627A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{refs || "—"}</div>
+                          </div>
+                          <div style={{ fontSize: 14, color: "#1E293B", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.cliente_nombre || p.cliente_email || "—"}</div>
+                          <div style={{ textAlign: "right", fontSize: 16, fontWeight: 900, color: "#0B1222", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{euros((Number(p.total) || 0) - (Number(p.coste_transporte) || 0))}</div>
+                          <EstadoPedido estado={estado} />
                           <span style={{ color: "#64748b", fontSize: 16 }}>{expanded ? "▲" : "▼"}</span>
                         </>
                       )}
@@ -712,7 +766,7 @@ export default function ProveedorDashboard() {
                           {productos.map((pr: any, i: number) => (
                             <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: 12, borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
                               <span>{pr.referencia} {pr.descripcion ? `— ${pr.descripcion}` : ""} {pr.marca ? `(${pr.marca})` : ""} x{pr.cantidad || 1}</span>
-                              <span style={{ color: "#15803D", fontWeight: 700 }}>{Number(pr.precio || 0).toFixed(2)}€</span>
+                              <span style={{ color: "#0B1222", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{euros(pr.precio || 0)}</span>
                             </div>
                           ))}
                         </div>
@@ -1156,9 +1210,9 @@ export default function ProveedorDashboard() {
         <div style={{ display: "flex", overflowX: "auto", gap: 2, padding: "6px 10px", borderBottom: "1px solid rgba(15,23,42,0.08)" }}>
           {SECCIONES.map(s => (
             <button key={s.id} onClick={() => setSeccionActiva(s.id)} style={{
-              background: seccionActiva === s.id ? "rgba(37,99,235,0.15)" : "transparent",
-              color: seccionActiva === s.id ? "#2563EB" : "#64748B",
-              border: "none", borderRadius: 6, padding: "6px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0,
+              background: seccionActiva === s.id ? "#2563EB" : "#FFFFFF",
+              color: seccionActiva === s.id ? "#FFFFFF" : "#1E293B",
+              border: seccionActiva === s.id ? "1px solid #2563EB" : "1px solid #C2CCDA", borderRadius: 999, padding: "7px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0,
             }}>
               {s.icon} {s.label}
             </button>
@@ -1174,35 +1228,38 @@ export default function ProveedorDashboard() {
 
   /* Desktop */
   return (
-    <div style={{ display: "flex", height: "calc(100dvh - 72px)", background: "#FFFFFF", color: "#0F172A", overflow: "hidden" }}>
+    <div style={{ display: "flex", height: "calc(100dvh - 72px)", background: "#E8EDF4", color: "#0F172A", overflow: "hidden" }}>
       {/* Sidebar */}
       <aside style={S.sidebar}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 6px 14px", marginBottom: 10, borderBottom: "1px solid #1C2740" }}>
           {logoUrl ? (
             <img src={logoUrl} alt={displayName} style={{ width: 36, height: 36, borderRadius: 10, objectFit: "cover", flexShrink: 0 }} />
           ) : (
             <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#2563eb,#7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, flexShrink: 0 }}>{inicial}</div>
           )}
           <div style={{ overflow: "hidden" }}>
-            <div style={{ fontWeight: 800, fontSize: 13, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{displayName}</div>
-            <div style={{ fontSize: 10, color: "#64748b" }}>Proveedor</div>
+            <div style={{ fontWeight: 800, fontSize: 14, color: "#FFFFFF", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{displayName}</div>
+            <div style={{ fontSize: 12, color: "#8B98B0" }}>Proveedor</div>
           </div>
         </div>
         <nav style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {SECCIONES.map(s => (
             <button key={s.id} onClick={() => setSeccionActiva(s.id)} style={{
-              display: "flex", alignItems: "center", gap: 8,
-              background: seccionActiva === s.id ? "rgba(37,99,235,0.15)" : "transparent",
-              color: seccionActiva === s.id ? "#2563EB" : "#334155",
-              border: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: seccionActiva === s.id ? 700 : 500, cursor: "pointer", textAlign: "left", width: "100%",
-              transition: "all 0.15s",
+              display: "flex", alignItems: "center", gap: 12,
+              background: seccionActiva === s.id ? "#172447" : "transparent",
+              color: seccionActiva === s.id ? "#FFFFFF" : "#A9B4C8",
+              boxShadow: seccionActiva === s.id ? "inset 3px 0 0 #3B82F6" : "none",
+              border: "none", borderRadius: 8, padding: "11px 12px", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "left", width: "100%",
+              transition: "background 0.15s",
             }}>
-              <span style={{ fontSize: 14 }}>{s.icon}</span> {s.label}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><path d={ICONOS_SECCION[s.id]} /></svg>
+              <span style={{ flex: 1 }}>{s.label}</span>
+              {s.id === "pedidos" && pedidosPendientes > 0 && <span style={{ background: "#F59E0B", color: "#0B1222", fontSize: 11, fontWeight: 800, borderRadius: 999, padding: "1px 7px" }}>{pedidosPendientes}</span>}
             </button>
           ))}
         </nav>
         <div style={{ marginTop: "auto", paddingTop: 12 }}>
-          <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.08)", color: "#DC2626", border: "1px solid rgba(239,68,68,0.15)", borderRadius: 8, padding: "7px 10px", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Cerrar sesión</button>
+          <button onClick={cerrarSesion} style={{ width: "100%", background: "rgba(239,68,68,0.12)", color: "#F87171", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 8, padding: "10px 12px", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>Cerrar sesión</button>
         </div>
       </aside>
       {/* Contenido */}
@@ -1216,32 +1273,75 @@ export default function ProveedorDashboard() {
 /* ═══════════════════════════════════════════
    ESTILOS COMPACTOS — todo en viewport
    ═══════════════════════════════════════════ */
+// ── Utilidades de presentación (solo aspecto) ──
+function euros(n: number | string | undefined) {
+  return (Number(n) || 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+const ESTADO_UI: Record<string, { label: string; bg: string; fg: string; bd: string }> = {
+  pendiente: { label: "Pendiente", bg: "#FEF3C7", fg: "#92400E", bd: "#FDE68A" },
+  preparando: { label: "Preparando", bg: "#EDE9FE", fg: "#5B21B6", bd: "#DDD6FE" },
+  recogido: { label: "Recogido", bg: "#E0E7FF", fg: "#3730A3", bd: "#C7D2FE" },
+  enviado: { label: "Enviado", bg: "#DBEAFE", fg: "#1E40AF", bd: "#BFDBFE" },
+  en_transito: { label: "En tránsito", bg: "#E0F2FE", fg: "#075985", bd: "#BAE6FD" },
+  entregado: { label: "Entregado", bg: "#DCFCE7", fg: "#166534", bd: "#BBF7D0" },
+  anulado: { label: "Anulado", bg: "#FEE2E2", fg: "#991B1B", bd: "#FECACA" },
+};
+function EstadoPedido({ estado }: { estado: string }) {
+  const e = ESTADO_UI[estado] || { label: estado, bg: "#F1F5F9", fg: "#334155", bd: "#E2E8F0" };
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 26, padding: "0 10px", borderRadius: 999, background: e.bg, color: e.fg, border: `1px solid ${e.bd}`, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", justifySelf: "start" }}>
+      <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: e.fg }} />{e.label}
+    </span>
+  );
+}
+function StockPieza({ stock }: { stock: number | string }) {
+  const n = Number(stock) || 0;
+  const pocas = n > 0 && n < 5;
+  const c = n === 0 ? { bg: "#F1F5F9", fg: "#64748B", bd: "#E2E8F0", dot: "#94A3B8" } : pocas ? { bg: "#FEF3C7", fg: "#92400E", bd: "#FDE68A", dot: "#D97706" } : { bg: "#DCFCE7", fg: "#166534", bd: "#BBF7D0", dot: "#16A34A" };
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 26, padding: "0 10px", borderRadius: 999, background: c.bg, color: c.fg, border: `1px solid ${c.bd}`, fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}>
+      <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: "50%", background: c.dot }} />{n === 0 ? "Agotado" : `${n} uds${pocas ? " · últimas" : ""}`}
+    </span>
+  );
+}
+const ICONOS_SECCION: Record<string, string> = {
+  dashboard: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z",
+  almacen: "M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
+  publicar: "M12 5v14M5 12h14",
+  pedidos: "M3 4h2l2.5 11h10L20 8H6.5M9 20h.01M17 20h.01",
+  devoluciones: "M3 12a9 9 0 1 0 3-6.7M3 4v5h5",
+  importar: "M12 3v12M7 10l5 5 5-5M4 21h16",
+  horarios: "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z",
+  exclusiones: "M5.6 5.6l12.8 12.8M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z",
+  cuenta: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+};
+
 const S: Record<string, React.CSSProperties> = {
-  sidebar: { width: 220, background: "#FFFFFF", borderRight: "1px solid rgba(15,23,42,0.08)", padding: "18px 14px", display: "flex", flexDirection: "column", flexShrink: 0 },
-  content: { flex: 1, padding: "28px 36px", overflowY: "auto" },
-  badge: { display: "inline-block", background: "rgba(37,99,235,0.15)", color: "#2563EB", padding: "6px 14px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 10, letterSpacing: "0.05em" },
-  title: { fontSize: 28, fontWeight: 900, marginBottom: 6, lineHeight: 1.15 },
-  desc: { color: "#64748B", fontSize: 15, marginBottom: 22 },
-  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 28 },
-  kpiCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 16, padding: "20px 22px" },
-  kpiLabel: { fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", marginBottom: 8 },
-  kpiNumber: { fontSize: 32, fontWeight: 900 },
-  quickGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 },
-  quickCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 14, padding: "20px 16px", cursor: "pointer", textAlign: "center" as const, transition: "all 0.15s" },
-  quickIcon: { fontSize: 28, marginBottom: 6 },
-  quickTitle: { fontSize: 14, fontWeight: 600 },
-  addButton: { background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
-  importButton: { background: "rgba(22,163,74,0.15)", color: "#16A34A", border: "1px solid rgba(22,163,74,0.3)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontSize: 13, fontWeight: 700 },
-  tableContainer: { borderRadius: 14, border: "1px solid rgba(15,23,42,0.08)", overflow: "hidden" },
-  thStyle: { padding: "10px 14px", textAlign: "left" as const, fontSize: 11, fontWeight: 700, color: "#64748b", textTransform: "uppercase" as const, letterSpacing: "0.05em" },
-  tdStyle: { padding: "9px 14px", fontSize: 13, color: "#1E293B" },
-  searchInput: { background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", flex: 1, maxWidth: 400 },
-  tabActive: { background: "rgba(37,99,235,0.15)", color: "#2563EB", border: "1px solid rgba(37,99,235,0.3)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 700, cursor: "pointer" },
-  tabInactive: { background: "transparent", color: "#64748B", border: "1px solid rgba(15,23,42,0.104)", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 500, cursor: "pointer" },
-  formCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 16, padding: 24, maxWidth: 750 },
+  sidebar: { width: 230, background: "#0B1222", color: "#FFFFFF", borderRight: "1px solid #1C2740", padding: "16px 12px", display: "flex", flexDirection: "column", flexShrink: 0, overflowY: "auto" },
+  content: { flex: 1, padding: "24px 28px", overflowY: "auto", background: "#E8EDF4" },
+  badge: { display: "inline-block", background: "#DBEAFE", color: "#1E40AF", padding: "4px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, marginBottom: 8 },
+  title: { fontSize: 24, fontWeight: 900, marginBottom: 4, lineHeight: 1.2, color: "#0B1222", letterSpacing: "-0.02em" },
+  desc: { color: "#55627A", fontSize: 14, marginBottom: 18 },
+  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, marginBottom: 22 },
+  kpiCard: { background: "#FFFFFF", border: "1px solid #C9D3E0", borderRadius: 14, padding: "16px 20px", boxShadow: "0 1px 3px rgba(11,18,34,0.07)" },
+  kpiLabel: { fontSize: 13, fontWeight: 700, marginBottom: 6 },
+  kpiNumber: { fontSize: 26, fontWeight: 900, color: "#0B1222", fontVariantNumeric: "tabular-nums" },
+  quickGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 },
+  quickCard: { background: "#FFFFFF", border: "1px solid #C9D3E0", borderRadius: 12, padding: "14px 16px", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, boxShadow: "0 1px 2px rgba(11,18,34,0.05)", transition: "border-color 0.15s" },
+  quickIcon: { fontSize: 20 },
+  quickTitle: { fontSize: 14, fontWeight: 700, color: "#0B1222" },
+  addButton: { background: "#2563EB", color: "#FFFFFF", border: "1px solid #2563EB", borderRadius: 8, padding: "9px 16px", cursor: "pointer", fontSize: 14, fontWeight: 700 },
+  importButton: { background: "#FFFFFF", color: "#0B1222", border: "1px solid #C2CCDA", borderRadius: 8, padding: "9px 16px", cursor: "pointer", fontSize: 14, fontWeight: 700 },
+  tableContainer: { borderRadius: 14, border: "1px solid #C2CCDA", overflow: "hidden", background: "#FFFFFF", boxShadow: "0 1px 3px rgba(11,18,34,0.08)" },
+  thStyle: { padding: "11px 14px", textAlign: "left" as const, fontSize: 12, fontWeight: 800, color: "#334155", background: "#DCE3ED", borderBottom: "1px solid #C2CCDA" },
+  tdStyle: { padding: "11px 14px", fontSize: 14, color: "#1E293B", verticalAlign: "middle" as const },
+  searchInput: { background: "#FFFFFF", border: "1px solid #C2CCDA", borderRadius: 8, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", flex: 1, maxWidth: 420 },
+  tabActive: { background: "#2563EB", color: "#FFFFFF", border: "1px solid #2563EB", borderRadius: 999, padding: "8px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer" },
+  tabInactive: { background: "#FFFFFF", color: "#1E293B", border: "1px solid #C2CCDA", borderRadius: 999, padding: "8px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer" },
+  formCard: { background: "#FFFFFF", border: "1px solid #C9D3E0", borderRadius: 14, padding: 24, maxWidth: 750, boxShadow: "0 1px 3px rgba(11,18,34,0.07)" },
   formGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 },
-  formLabel: { display: "block", fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 5, textTransform: "uppercase" as const, letterSpacing: "0.03em" },
-  formInput: { width: "100%", background: "rgba(15,23,42,0.045)", border: "1px solid rgba(15,23,42,0.13)", borderRadius: 10, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", boxSizing: "border-box" as const },
-  publishButton: { width: "100%", background: "linear-gradient(135deg,#2563eb,#1d4ed8)", color: "white", border: "none", borderRadius: 10, padding: "12px 24px", fontSize: 14, fontWeight: 700, cursor: "pointer" },
-  cuentaCard: { background: "rgba(15,23,42,0.03)", border: "1px solid rgba(15,23,42,0.08)", borderRadius: 14, padding: 18 },
+  formLabel: { display: "block", fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 5 },
+  formInput: { width: "100%", background: "#FFFFFF", border: "1px solid #C2CCDA", borderRadius: 8, padding: "10px 14px", color: "#0F172A", fontSize: 14, outline: "none", boxSizing: "border-box" as const },
+  publishButton: { width: "100%", background: "#2563EB", color: "white", border: "none", borderRadius: 10, padding: "12px 24px", fontSize: 15, fontWeight: 800, cursor: "pointer" },
+  cuentaCard: { background: "#FFFFFF", border: "1px solid #C9D3E0", borderRadius: 14, padding: 18, boxShadow: "0 1px 2px rgba(11,18,34,0.05)" },
 };
